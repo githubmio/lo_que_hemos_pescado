@@ -521,12 +521,17 @@ const pending=()=>{const t=st.lastSync||0;return db.jornadas.filter(x=>x.updated
 function loadGis(){return new Promise((res,rej)=>{if(window.google?.accounts?.oauth2)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>res();s.onerror=()=>rej(new Error('No se pudo cargar el acceso de Google'));document.head.appendChild(s)})}
 async function getToken(){if(tokOk())return tok.t;if(!st.clientId)throw new Error('Falta el ID de cliente de Google (mira los pasos abajo)');await loadGis();
   return new Promise((res,rej)=>{const c=google.accounts.oauth2.initTokenClient({client_id:st.clientId,scope:SCOPE,
-    callback:r=>{if(r.error)return rej(new Error(r.error_description||r.error));tok={t:r.access_token,exp:Date.now()+r.expires_in*1000};ls(KT,JSON.stringify(tok));res(tok.t)},
+    callback:r=>{if(r.error)return rej(new Error(r.error_description||r.error));if(!google.accounts.oauth2.hasGrantedAllScopes(r,SCOPE)){st.connected=false;saveSt();return rej(new Error('No se marcó la casilla del permiso de Drive en la ventana de Google. Pulsa de nuevo «Guardar en Drive ahora» y márcala.'))}tok={t:r.access_token,exp:Date.now()+r.expires_in*1000};ls(KT,JSON.stringify(tok));res(tok.t)},
     error_callback:e=>rej(new Error(e.type==='popup_closed'?'Ventana de Google cerrada':e.message||'Acceso cancelado'))});
     c.requestAccessToken({prompt:st.connected?'':'consent'})})}
 async function api(url,opt={}){const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+tok.t}});
   if(r.status===401){tok=null;ls(KT,'null');const e=new Error('La sesión de Google caducó: toca «Guardar en Drive»');e.auth=1;throw e}
-  if(!r.ok){const e=new Error('Drive respondió '+r.status);e.status=r.status;throw e}return r}
+  if(!r.ok){let why='';try{const j=await r.json();const er=j.error||{};const rs=(er.errors&&er.errors[0]&&er.errors[0].reason)||er.status||'';
+    why=/accessNotConfigured|SERVICE_DISABLED|has not been used|is disabled/i.test(er.message+rs)?'La API de Google Drive no está activada en tu proyecto de Google Cloud (o se activó hace menos de unos minutos). Actívala en console.cloud.google.com › Google Drive API › Habilitar.'
+      :/insufficient|PERMISSION_DENIED|scope/i.test(er.message+rs)?'Google no ha dado permiso para Drive. Pulsa «Desconectar», luego «Guardar en Drive ahora» y marca la casilla de Drive.'
+      :(er.message||'')}catch(x){}
+    if(r.status===403&&/permiso/.test(why)){tok=null;ls(KT,'null');st.connected=false;saveSt()}
+    const e=new Error(`Drive respondió ${r.status}${why?': '+why:''}`);e.status=r.status;throw e}return r}
 async function findFile(name){const q=encodeURIComponent(`name='${name}' and trashed=false`);const r=await api(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&orderBy=modifiedTime%20desc&spaces=drive`);return(await r.json()).files?.[0]?.id||null}
 async function putFile(id,name,mime,body){
   if(id){try{await api(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':mime},body});return id}catch(e){if(e.status!==404)throw e}}
