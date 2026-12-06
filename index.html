@@ -182,6 +182,7 @@ const MAR=["60' antes/después PLEAMAR","120' antes/después PLEAMAR","60' antes
 const VIENTOS=['Norte','Noreste','Este','Sureste','Sur','Suroeste','Oeste','Noroeste'];
 const FUERZAS=['Nada','Flojo','Moderado','Fuerte','Muy fuerte'];
 const TAM=['Pequeño','Mediano','Grande'];
+const QUIENES=['Dani','Jose'];
 const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${p}</svg>`;
 const ICO={
@@ -225,6 +226,8 @@ function pd(f){if(!f)return null;const[y,m,d]=f.split('-').map(Number);return ne
 function fF(f,opt={weekday:'short',day:'numeric',month:'short',year:'numeric'}){const d=pd(f);return d?d.toLocaleDateString('es-ES',opt):'Sin fecha'}
 function fP(g){if(g==null||g==='')return '';g=+g;return g<1000?`${Math.round(g)} g`:`${(g/1000).toLocaleString('es-ES',{maximumFractionDigits:2})} kg`}
 const fL=v=>v==null||v===''?'':`${String(v).replace('.',',')} cm`;
+const num=(s,neg)=>{s=String(s??'').trim().replace(',','.');if(!s)return null;return (neg?/^-?\d+(\.\d+)?$/:/^\d+(\.\d+)?$/).test(s)?parseFloat(s):NaN};
+const dec=v=>v==null||v===''?'':String(v).replace('.',',');
 const fN=n=>Math.round(n).toLocaleString('es-ES');
 const arte=c=>c.senuelo?c.senuelo:c.cebo;
 
@@ -284,13 +287,13 @@ function jForm(j={}){
   const m=moon(j.fecha||today());
   const extra=j.viento||j.fuerzaViento||j.notas;
   return `<form class="jform" novalidate>
-  <div class="row">${field('fecha','Fecha',`<input type="date" name="fecha" value="${esc(j.fecha||today())}">`,{req:1})}
+  <div class="row">${field('fecha','Fecha',`<input type="date" name="fecha" max="${today()}" value="${esc(j.fecha||today())}">`,{req:1})}
   ${field('lugar','Lugar',combo('lugar','lugar',j.lugar,'¿Dónde pescáis?'),{req:1})}</div>
   ${field('entorno','Entorno',chips('entorno',ENTORNOS,j.entorno),{req:1})}
   ${field('momento','Momento',chips('momento',MOMENTOS,j.momento),{req:1})}
   ${field('tiempo','El tiempo',chips('tiempo',TIEMPOS,j.tiempo,{ico:1}),{req:1})}
   ${field('luna','Luna',chips('luna',LUNAS,j.id?j.luna:(j.luna||m.v),{ico:1}),{req:1,hint:m?m.t+(j.id?'':' · ya marcada, cámbiala si quieres'):'',hid:'lunaHint'})}
-  <div class="row">${field('temperatura','Temperatura (°C)',`<input type="number" name="temperatura" inputmode="decimal" step="0.5" value="${esc(j.temperatura??'')}">`,{opt:1})}</div>
+  <div class="row">${field('temperatura','Temperatura (°C)',`<input type="text" name="temperatura" inputmode="decimal" autocomplete="off" value="${esc(dec(j.temperatura))}" placeholder="—">`,{opt:1})}</div>
   ${field('momentoMar','Momento del mar',chips('momentoMar',MAR,j.momentoMar,{opt:1}),{opt:1})}
   <details ${extra?'open':''}><summary>Viento y notas</summary>
   ${field('viento','Dirección del viento',chips('viento',VIENTOS,j.viento,{opt:1}),{opt:1})}
@@ -300,13 +303,14 @@ function jForm(j={}){
 function readJ(form,base={}){
   const d=Object.fromEntries(new FormData(form));const e={};
   ['fecha','lugar','entorno','momento','tiempo','luna'].forEach(k=>{if(!String(d[k]||'').trim())e[k]='Obligatorio'});
+  if(d.fecha&&d.fecha>today())e.fecha='La fecha no puede ser futura';
   if(!setErr(form,e))return null;
-  const t=d.temperatura===''?null:parseFloat(String(d.temperatura).replace(',','.'));
+  const t=num(d.temperatura,1);if(t!=null&&(isNaN(t)||t<-30||t>50))e.temperatura='Temperatura no válida';if(!setErr(form,e))return null;
   return{...base,id:base.id||uid('j'),fecha:d.fecha,lugar:d.lugar.trim(),entorno:d.entorno,momento:d.momento,tiempo:d.tiempo,luna:d.luna,
-    temperatura:isNaN(t)?null:t,momentoMar:d.momentoMar||null,viento:d.viento||null,fuerzaViento:d.fuerzaViento||null,notas:d.notas.trim()||null}}
+    temperatura:t,momentoMar:d.momentoMar||null,viento:d.viento||null,fuerzaViento:d.fuerzaViento||null,notas:d.notas.trim()||null}}
 function hookJ(form){
   const di=$('[name=fecha]',form),lb=$('[data-name=luna]',form),ed=!!form.dataset.edit;
-  di.addEventListener('change',()=>{const m=moon(di.value);if(!m)return;$('#lunaHint',form).textContent=m.t;
+  di.addEventListener('change',()=>{if(di.value>today())$('[data-f=fecha] .err',form).textContent='La fecha no puede ser futura';const m=moon(di.value);if(!m)return;$('#lunaHint',form).textContent=m.t;
     if(!lb.dataset.touched&&!ed){$$('.chip',lb).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m.v));$('input',lb).value=m.v}});
   wire(form)}
 
@@ -314,11 +318,11 @@ function cForm(c={},jid){
   const tipo=c.cebo&&!c.senuelo?'cebo':(c.senuelo?'senuelo':(c.tipo||'senuelo'));
   const kg=c.pesoG>=1000;
   return `<form class="cform" novalidate><input type="hidden" name="tipo" value="${tipo}">
-  ${field('quien','Quién',combo('quien','quien',c.quien,'Nombre'),{req:1})}
+  ${field('quien','Quién',chips('quien',QUIENES,c.quien),{req:1})}
   ${field('pez','Pez',combo('pez','pez',c.pez,'Especie'),{req:1})}
   <div class="row">${field('cantidad','Cantidad',`<div class="stepper"><button type="button" data-step="-1" aria-label="Menos">−</button><input type="number" name="cantidad" inputmode="numeric" min="1" value="${esc(c.cantidad||1)}"><button type="button" data-step="1" aria-label="Más">+</button></div>`,{req:1})}
-  ${field('peso','Peso por pieza',`<div class="wrow"><input type="number" name="peso" inputmode="decimal" step="any" value="${c.pesoG!=null?(kg?c.pesoG/1000:c.pesoG):''}" placeholder="—"><input type="hidden" name="unit" value="${kg?'kg':'g'}"><div class="seg" style="margin:0"><button type="button" data-unit="g" aria-pressed="${!kg}">g</button><button type="button" data-unit="kg" aria-pressed="${kg}">kg</button></div></div>`,{opt:1})}
-  ${field('longitud','Longitud (cm)',`<input type="number" name="longitud" inputmode="decimal" step="0.5" value="${esc(c.longitudCm??'')}" placeholder="—">`,{opt:1})}</div>
+  ${field('peso','Peso por pieza',`<div class="wrow"><input type="text" name="peso" inputmode="decimal" autocomplete="off" value="${c.pesoG!=null?dec(kg?c.pesoG/1000:c.pesoG):''}" placeholder="p. ej. 5,5"><input type="hidden" name="unit" value="${kg?'kg':'g'}"><div class="seg" style="margin:0"><button type="button" data-unit="g" aria-pressed="${!kg}">g</button><button type="button" data-unit="kg" aria-pressed="${kg}">kg</button></div></div>`,{opt:1})}
+  ${field('longitud','Longitud (cm)',`<input type="text" name="longitud" inputmode="decimal" autocomplete="off" value="${esc(dec(c.longitudCm))}" placeholder="p. ej. 42,5">`,{opt:1})}</div>
   ${field('tamano','Tamaño',combo('tamano','tamano',c.tamano,'Pequeño, mediano…'),{req:1})}
   ${field('cana','Caña',combo('cana','cana',c.cana,'¿Qué caña?'),{req:1})}
   ${field('arte','Señuelo o cebo',`<div class="seg" role="group"><button type="button" data-tipo="senuelo" aria-pressed="${tipo==='senuelo'}">Señuelo</button><button type="button" data-tipo="cebo" aria-pressed="${tipo==='cebo'}">Cebo</button></div>
@@ -328,11 +332,11 @@ function cForm(c={},jid){
   </form>`}
 function readC(form,base={}){
   const d=Object.fromEntries(new FormData(form)),e={};
-  ['quien','pez','tamano','cana'].forEach(k=>{if(!d[k].trim())e[k]='Obligatorio'});
+  ['quien','pez','tamano','cana'].forEach(k=>{if(!d[k].trim())e[k]='Obligatorio'});if(d.quien&&!QUIENES.includes(d.quien))e.quien='Elige Dani o Jose';
   const n=parseInt(d.cantidad);if(!(n>=1))e.cantidad='Mínimo 1';
   const a=(d.tipo==='cebo'?d.cebo:d.senuelo).trim();if(!a)e.arte=d.tipo==='cebo'?'Escribe el cebo':'Escribe el señuelo';
-  let p=d.peso===''?null:parseFloat(String(d.peso).replace(',','.'));if(p!=null&&(isNaN(p)||p<=0))e.peso='Peso no válido';
-  let L=d.longitud===''?null:parseFloat(String(d.longitud).replace(',','.'));if(L!=null&&(isNaN(L)||L<=0||L>400))e.longitud='Longitud no válida';
+  let p=num(d.peso);if(p!=null&&(isNaN(p)||p<=0))e.peso='Escribe un número, p. ej. 5,5';
+  let L=num(d.longitud);if(L!=null&&(isNaN(L)||L<=0||L>400))e.longitud='Longitud no válida';
   if(!setErr(form,e))return null;
   if(p!=null&&d.unit==='kg')p*=1000;
   return{...base,id:base.id||uid('c'),quien:d.quien.trim(),pez:d.pez.trim(),cantidad:n,tamano:d.tamano.trim(),pesoG:p==null?null:Math.round(p),longitudCm:L,
@@ -372,7 +376,7 @@ function renderPescar(){
     v.innerHTML=`<h2>${pre.fecha?'Otro momento de la jornada':'Nueva jornada'}</h2><div class="card">${jForm(pre)}<button class="btn pri wide" id="startJ" type="button">Empezar a apuntar capturas</button></div>
     ${rec.length?`<h3 style="margin-top:20px">O sigue en una jornada reciente</h3>${rec.map(j=>`<button class="jo" type="button" data-cont="${esc(j.id)}"><div class="d"><b>${pd(j.fecha)?.getDate()??'?'}</b><span>${fF(j.fecha,{month:'short'})}</span></div><div class="b"><div class="p">${esc(j.lugar||'Sin lugar')}</div><div class="m">${esc([j.momento,j.entorno].filter(Boolean).join(' · '))}</div></div></button>`).join('')}`:''}`;
     const f=$('form',v);hookJ(f);
-    $('#startJ').onclick=()=>{const r=readJ(f);if(!r)return;
+    $('#startJ').onclick=()=>{keepAlive();const r=readJ(f);if(!r)return;
       const same=J().find(x=>x.fecha===r.fecha&&norm(x.lugar)===norm(r.lugar)&&x.momento===r.momento);
       if(same){st.active=same.id;toast('Esa jornada ya existía: sigues en ella')}else{put('jornadas',r);st.active=r.id}
       st.preJ=null;saveSt();render();scrollTo(0,0)};
@@ -380,19 +384,17 @@ function renderPescar(){
     return}
   const cs=C().filter(c=>c.jornadaId===a.id).sort((x,y)=>(y.createdAt||y.updatedAt)-(x.createdAt||x.updatedAt));
   const tot=cs.reduce((s,c)=>s+c.cantidad,0);
-  const last=cs[0]||{};const draft=st.draft&&st.draft.j===a.id?st.draft.c:{quien:last.quien,cana:last.cana,senuelo:last.senuelo,cebo:last.cebo};
+  const draft={};
   v.innerHTML=`<div class="card active"><div class="date">${fF(a.fecha,{weekday:'long',day:'numeric',month:'long'})}</div><div class="place">${esc(a.lugar||'Sin lugar')}</div><div class="tags">${jTags(a)}</div>
    <div class="btns"><button class="btn" id="eJ" type="button">${IC.edit} Editar</button><button class="btn" id="oM" type="button">Otro momento</button><button class="btn" id="fin" type="button">Terminar</button></div></div>
    <div class="grid2"><div class="card"><h3>Nueva captura</h3>${cForm(draft)}<button class="btn pri wide" id="saveC" type="button">Guardar captura</button></div>
    <div class="card"><h3>Capturas de hoy <span class="muted small">· ${tot} piezas</span></h3>${capList(cs,{dup:1})}</div></div>`;
   const f=$('.cform',v);wire(f);
-  $('[name=quien]',f).addEventListener('change',e=>{const p=cs.find(c=>norm(c.quien)===norm(e.target.value));if(!p)return;
-    $('[name=cana]',f).value=p.cana||'';if(p.cebo){setTipo(f,'cebo');$('[name=cebo]',f).value=p.cebo}else{setTipo(f,'senuelo');$('[name=senuelo]',f).value=p.senuelo||''}wire(f)});
-  $('#saveC').onclick=()=>{const r=readC(f);if(!r)return;r.jornadaId=a.id;r.createdAt=Date.now();put('capturas',r);
-    st.draft={j:a.id,c:{quien:r.quien,cana:r.cana,senuelo:r.senuelo,cebo:r.cebo}};saveSt();render();toast(`${r.cantidad} × ${r.pez} guardado`)};
+  $('#saveC').onclick=()=>{keepAlive();const r=readC(f);if(!r)return;r.jornadaId=a.id;r.createdAt=Date.now();put('capturas',r);
+    pendingRender=false;render();$('#v-pescar .cform').scrollIntoView({block:'start'});scrollBy(0,-80);toast(`${r.cantidad} × ${r.pez} guardado`)};
   $('#eJ').onclick=()=>editJ(a);
   $('#oM').onclick=()=>{st.preJ={fecha:a.fecha,lugar:a.lugar,entorno:a.entorno,tiempo:a.tiempo,luna:a.luna,temperatura:a.temperatura,viento:a.viento,fuerzaViento:a.fuerzaViento};st.active=null;saveSt();render();scrollTo(0,0)};
-  $('#fin').onclick=()=>{st.active=null;st.draft=null;saveSt();render();toast(`Jornada terminada: ${tot} piezas`)};
+  $('#fin').onclick=()=>{st.active=null;saveSt();render();toast(`Jornada terminada: ${tot} piezas`)};
   bindCaps(v)}
 
 /* ---------- vista Jornadas ---------- */
@@ -514,12 +516,12 @@ function paintA(){
   $$('#adt tbody tr',v).forEach(tr=>tr.onclick=()=>editC(db.capturas.find(c=>c.id===tr.dataset.c)))}
 
 /* ---------- Google Drive ---------- */
-const SCOPE='https://www.googleapis.com/auth/drive.file',FILE='lo-que-hemos-pescado.json',CSVF='Lo que hemos pescado.csv';
+const SCOPE='https://www.googleapis.com/auth/drive.file',FILE='lo-que-hemos-pescado.json',CSVF='Lo que hemos pescado.csv',FOLDER='Datos app Lo que hemos pescado',FMIME='application/vnd.google-apps.folder',DAPI='https://www.googleapis.com/drive/v3/files';
 let syncing=false,lastErr='';
 const tokOk=()=>tok&&tok.exp>Date.now()+60000;
 const pending=()=>{const t=st.lastSync||0;return db.jornadas.filter(x=>x.updatedAt>t).length+db.capturas.filter(x=>x.updatedAt>t).length};
 function loadGis(){return new Promise((res,rej)=>{if(window.google?.accounts?.oauth2)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>res();s.onerror=()=>rej(new Error('No se pudo cargar el acceso de Google'));document.head.appendChild(s)})}
-async function getToken(){if(tokOk())return tok.t;if(!st.clientId)throw new Error('Falta el ID de cliente de Google (mira los pasos abajo)');await loadGis();
+async function getToken(force){if(!force&&tokOk())return tok.t;if(!st.clientId)throw new Error('Falta el ID de cliente de Google (mira los pasos abajo)');await loadGis();
   return new Promise((res,rej)=>{const c=google.accounts.oauth2.initTokenClient({client_id:st.clientId,scope:SCOPE,
     callback:r=>{if(r.error)return rej(new Error(r.error_description||r.error));if(!google.accounts.oauth2.hasGrantedAllScopes(r,SCOPE)){st.connected=false;saveSt();return rej(new Error('No se marcó la casilla del permiso de Drive en la ventana de Google. Pulsa de nuevo «Guardar en Drive ahora» y márcala.'))}tok={t:r.access_token,exp:Date.now()+r.expires_in*1000};ls(KT,JSON.stringify(tok));res(tok.t)},
     error_callback:e=>rej(new Error(e.type==='popup_closed'?'Ventana de Google cerrada':e.message||'Acceso cancelado'))});
@@ -532,10 +534,18 @@ async function api(url,opt={}){const r=await fetch(url,{...opt,headers:{...(opt.
       :(er.message||'')}catch(x){}
     if(r.status===403&&/permiso/.test(why)){tok=null;ls(KT,'null');st.connected=false;saveSt()}
     const e=new Error(`Drive respondió ${r.status}${why?': '+why:''}`);e.status=r.status;throw e}return r}
-async function findFile(name){const q=encodeURIComponent(`name='${name}' and trashed=false`);const r=await api(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&orderBy=modifiedTime%20desc&spaces=drive`);return(await r.json()).files?.[0]?.id||null}
-async function putFile(id,name,mime,body){
+const JH={'Content-Type':'application/json'};
+async function list(q){const r=await api(`${DAPI}?q=${encodeURIComponent(q+' and trashed=false')}&fields=files(id,parents,modifiedTime)&orderBy=modifiedTime%20desc&spaces=drive&pageSize=100`);return(await r.json()).files||[]}
+async function ensureFolder(){
+  if(st.folderId){try{const j=await(await api(`${DAPI}/${st.folderId}?fields=id,trashed`)).json();if(!j.trashed)return st.folderId}catch(e){if(e.status!==404)throw e}}
+  const f=(await list(`name='${FOLDER}' and mimeType='${FMIME}'`))[0];if(f)return st.folderId=f.id;
+  return st.folderId=(await(await api(`${DAPI}?fields=id`,{method:'POST',headers:JH,body:JSON.stringify({name:FOLDER,mimeType:FMIME})})).json()).id}
+async function moveIn(f,folder){if((f.parents||[]).includes(folder))return;
+  await api(`${DAPI}/${f.id}?addParents=${folder}${f.parents&&f.parents.length?'&removeParents='+f.parents.join(','):''}&fields=id`,{method:'PATCH',headers:JH,body:'{}'})}
+const trash=id=>api(`${DAPI}/${id}?fields=id`,{method:'PATCH',headers:JH,body:JSON.stringify({trashed:true})}).catch(()=>{});
+async function putFile(id,name,mime,body,folder){
   if(id){try{await api(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':mime},body});return id}catch(e){if(e.status!==404)throw e}}
-  const b='lqhp'+Math.random().toString(36).slice(2),meta={name,mimeType:mime};
+  const b='lqhp'+Math.random().toString(36).slice(2),meta={name,mimeType:mime,parents:[folder]};
   const data=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${mime}\r\n\r\n${body}\r\n--${b}--`;
   const r=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:data});return(await r.json()).id}
 function mergeIn(rem){let n=0;for(const k of['jornadas','capturas']){const m=new Map(db[k].map(x=>[x.id,x]));(rem[k]||[]).forEach(r=>{const l=m.get(r.id);if(!l||(r.updatedAt||0)>(l.updatedAt||0)){m.set(r.id,r);n++}});db[k]=[...m.values()]}
@@ -544,15 +554,28 @@ async function sync(interactive){
   if(syncing)return;if(!st.clientId){if(interactive)location.hash='datos';return}
   if(!navigator.onLine){paintPill();if(interactive)toast('Sin conexión: se subirá cuando haya cobertura');return}
   try{if(!tokOk()){if(!interactive)return paintPill();await getToken();st.connected=true;saveSt()}
-    syncing=true;paintPill();
-    let id=st.fileId||await findFile(FILE),got=0;
-    if(id){try{got=mergeIn(await(await api(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`)).json())}catch(e){if(e.status===404)id=null;else throw e}}
-    st.fileId=await putFile(id,FILE,'application/json',JSON.stringify({app:'lo-que-hemos-pescado',v:1,guardado:new Date().toISOString(),jornadas:db.jornadas,capturas:db.capturas}));
-    st.csvId=await putFile(st.csvId,CSVF,'text/csv',csv());
-    st.lastSync=Date.now();lastErr='';saveSt();save(true);if(got)render();if(interactive)toast(got?`Sincronizado: ${got} cambios recibidos`:'Guardado en Drive')}
+    syncing=true;paintPill();const t0=Date.now();
+    const folder=await ensureFolder();
+    // todas las copias del JSON (también las antiguas de la raíz): se fusionan y se deja una sola dentro de la carpeta
+    const js=await list(`name='${FILE}'`);let got=0;
+    for(const f of js){try{got+=mergeIn(await(await api(`${DAPI}/${f.id}?alt=media`)).json())}catch(e){if(e.status!==404)throw e}}
+    if(js[0])await moveIn(js[0],folder);
+    st.fileId=await putFile(js[0]?.id,FILE,'application/json',JSON.stringify({app:'lo-que-hemos-pescado',v:1,guardado:new Date().toISOString(),jornadas:db.jornadas,capturas:db.capturas}),folder);
+    for(const f of js.slice(1))await trash(f.id);
+    const cs=await list(`name='${CSVF}'`);if(cs[0])await moveIn(cs[0],folder);
+    st.csvId=await putFile(cs[0]?.id,CSVF,'text/csv',csv(),folder);
+    for(const f of cs.slice(1))await trash(f.id);
+    st.lastSync=t0;lastErr='';saveSt();save(true);if(got)softRender();if(interactive)toast(got?`Sincronizado: ${got} cambios recibidos`:'Guardado en Drive')}
   catch(e){lastErr=e.message;if(interactive||!e.auth)toast(e.message)}
-  finally{syncing=false;paintPill();if(cur==='datos')renderDatos()}}
-let aT;function autoSync(){clearTimeout(aT);if(st.auto!==false&&tokOk())aT=setTimeout(()=>sync(false),3000)}
+  finally{syncing=false;paintPill();if(cur==='datos'&&!busyTyping())renderDatos();if(pending()&&tokOk())autoSync()}}
+let aT;function autoSync(){clearTimeout(aT);if(st.auto!==false&&tokOk())aT=setTimeout(()=>sync(false),1500)}
+/* sincronización continua: cada minuto (recoge también lo apuntado en el otro móvil) y renovación del permiso de Google aprovechando un toque del usuario */
+setInterval(()=>{if(st.auto!==false&&tokOk()&&navigator.onLine&&!document.hidden)sync(false)},60000);
+function keepAlive(){if(st.clientId&&st.connected&&st.auto!==false&&navigator.onLine&&(!tok||tok.exp<Date.now()+10*60000))getToken(true).then(()=>sync(false)).catch(()=>{})}
+let pendingRender=false;
+const busyTyping=()=>{const a=document.activeElement;return !!(a&&a.matches('input,textarea,select')&&$('main').contains(a))};
+function softRender(){if(busyTyping()||(cur==='pescar'&&$$('#v-pescar form input[type=text],#v-pescar textarea').some(i=>i.value.trim()))){pendingRender=true;return}render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!busyTyping()&&!(cur==='pescar'&&$$('#v-pescar form input[type=text],#v-pescar textarea').some(i=>i.value.trim()))){pendingRender=false;render()}},300));
 function paintPill(){const p=$('#pill'),n=pending();let c='',t;
   if(syncing){c='busy';t='Sincronizando…'}
   else if(!st.clientId){t=memOnly?'Sin almacenamiento':'Solo en este móvil'}
@@ -562,7 +585,7 @@ function paintPill(){const p=$('#pill'),n=pending();let c='',t;
   p.className='pill '+c;$('span',p).textContent=t}
 $('#pill').onclick=()=>st.clientId?sync(true):(location.hash='datos');
 addEventListener('online',()=>{paintPill();sync(false)});addEventListener('offline',paintPill);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pending())sync(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});
 
 /* ---------- export / import ---------- */
 function csv(){const H=['Fecha','Lugar','Momento','El tiempo','Luna','Temperatura','Momento del mar','Entorno','Viento','Fuerza viento','Notas jornada','Quien','Pez','Cantidad','Tamaño pez','Peso (g)','Longitud (cm)','Caña','Señuelo','Cebo','Detalle'];
@@ -577,7 +600,7 @@ function renderDatos(){
   <div class="card"><h3>Copia en tu Google Drive</h3>
    <p class="small">${st.lastSync?`Última copia: <b>${new Date(st.lastSync).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'})}</b>. ${n?`Hay <b>${n}</b> cambios pendientes de subir.`:'Todo está subido.'}`:'Todavía no se ha guardado nada en Drive. Todo se guarda en este dispositivo y funciona sin cobertura.'}</p>
    ${lastErr?`<p class="err">${esc(lastErr)}</p>`:''}
-   <p class="small muted">Se guardan dos archivos en tu Drive: <code>${FILE}</code> (la copia completa que usa la app) y <code>${CSVF}</code> (para abrir con Hojas de cálculo o Excel). Si usáis la app en dos móviles con la misma cuenta de Google, se juntan los datos de ambos.</p>
+   <p class="small muted">Se guardan en la carpeta <b>${FOLDER}</b> de tu Drive: <code>${FILE}</code> (la copia completa que usa la app) y <code>${CSVF}</code> (para abrir con Hojas de cálculo o Excel). Si usáis la app en dos móviles con la misma cuenta de Google, se juntan los datos de ambos.</p>
    ${field('cid','ID de cliente de Google (OAuth)',`<input type="text" id="cid" value="${esc(st.clientId||'')}" placeholder="123456-abc.apps.googleusercontent.com" autocomplete="off">`,{hint:'Se configura una sola vez. Pasos más abajo.'})}
    <label class="small" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" id="auto" ${st.auto!==false?'checked':''} style="width:20px;height:20px"> Subir los cambios automáticamente cuando haya conexión</label>
    <div class="btns"><button class="btn pri" id="sy" type="button">Guardar en Drive ahora</button>${st.connected?`<button class="btn ghost" id="disc" type="button">Desconectar</button>`:''}</div>
