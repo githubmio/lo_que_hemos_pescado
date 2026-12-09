@@ -67,6 +67,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid c
 .stepper input{width:80px;text-align:center;font:700 22px "Barlow Condensed",sans-serif}
 .wrow{display:flex;gap:8px}.wrow input{flex:1}
 .btn{border:0;border-radius:12px;padding:12px 18px;min-height:46px;font-weight:700;cursor:pointer;background:var(--chip);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn svg{width:18px;height:18px;flex:none}
 .btn.pri{background:var(--buoy);color:#fff;font-size:17px}
 .btn.sea{background:var(--sea);color:#fff}
 .btn.ghost{background:transparent;border:1.5px solid var(--line)}
@@ -140,8 +141,28 @@ nav.tabs a.on{color:var(--sea2)}nav.tabs a.on svg{color:var(--buoy)}
 .muted{color:var(--mut)}.small{font-size:14px}
 code{background:var(--chip);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
 ol.help li{margin-bottom:6px}
+/* Revisión: datos por rellenar */
+.mb{display:inline-flex;align-items:center;background:color-mix(in srgb,var(--buoy) 16%,transparent);color:var(--buoyInk);border-radius:99px;padding:0 9px;font:700 12.5px/1.7 Barlow,sans-serif;white-space:nowrap;vertical-align:1px;margin-left:6px}
+.rv .rh .mb{margin:2px 0 0;flex:none}
+nav.tabs a{position:relative}
+nav.tabs .nb{position:absolute;top:4px;left:calc(50% + 5px);background:var(--buoy);color:#fff;border-radius:99px;font-size:11px;line-height:17px;min-width:17px;padding:0 5px;font-weight:700}
+nav.tabs .nb:empty{display:none}
+.rv{padding:0;overflow:hidden}
+.rv .rh{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--chip);border-bottom:1px solid var(--line)}
+.rv .rh .dt{font:700 22px/1.05 "Barlow Condensed",sans-serif}
+.rv .rh .pl{font-weight:700;font-size:17px;margin-top:2px}
+.rv .rb{padding:14px 16px}
+.rv h4{font:700 13px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:2px 0 10px}
+.rv .cap{border:1px solid var(--line);border-radius:12px;padding:12px 12px 0;margin:0 0 12px}
+.rv .ct{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.rv .ct .n{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--buoyInk);min-width:30px;text-align:center}
+.rv .ct .t{flex:1}.rv .ct .t div{color:var(--mut);font-size:14px}
+.rv .done{color:var(--ok);font-weight:700;padding:14px 16px}
+.rvok{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.togs{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}.bar{grid-template-columns:minmax(80px,38%) 1fr auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.geo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.geo .btn{flex:none}
 </style>
 </head>
 <body>
@@ -156,6 +177,7 @@ ol.help li{margin-bottom:6px}
 <main>
   <section class="view" id="v-pescar"></section>
   <section class="view" id="v-jornadas"></section>
+  <section class="view" id="v-revision"></section>
   <section class="view" id="v-analisis"></section>
   <section class="view" id="v-datos"></section>
 </main>
@@ -163,6 +185,7 @@ ol.help li{margin-bottom:6px}
 <nav class="tabs" aria-label="Secciones">
   <a href="#pescar" data-v="pescar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Pescar</a>
   <a href="#jornadas" data-v="jornadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Jornadas</a>
+  <a href="#revision" data-v="revision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 13l2 2 4-4"/></svg>Revisión<b class="nb" id="nbR"></b></a>
   <a href="#analisis" data-v="analisis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>Análisis</a>
   <a href="#datos" data-v="datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>Drive y datos</a>
 </nav>
@@ -173,6 +196,7 @@ ol.help li{margin-bottom:6px}
 <script>
 {
 const SEED = /*__SEED__*/null;
+const VERSION='7 (9 dic 2026)';
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Media mañana','Mediodía','Media tarde','Anochecer','Noche 1ª parte','Noche 2ª parte'];
 const TIEMPOS=['Despejado','Nubes y claros','Cubierto','Lluvioso','Niebla'];
@@ -273,9 +297,13 @@ document.addEventListener('click',e=>{
   const sg2=e.target.closest('.seg button[data-tipo]');
   if(sg2){const f=sg2.closest('form');setTipo(f,sg2.dataset.tipo);return}
   const su=e.target.closest('.seg button[data-unit]');
-  if(su){$$('button',su.parentElement).forEach(b=>b.setAttribute('aria-pressed',b===su));su.closest('.wrow').querySelector('input[name=unit]').value=su.dataset.unit}
+  if(su){$$('button',su.parentElement).forEach(b=>b.setAttribute('aria-pressed',b===su));su.closest('.wrow').querySelector('input[name=unit]').value=su.dataset.unit;pesoHint(su.closest('form'))}
 });
-document.addEventListener('input',e=>{const cb=e.target.closest('.combo');if(cb)fillSugg(cb);const f=e.target.closest('.field');if(f)clearErr(f)});
+function setUnit(f,u){$('[name=unit]',f).value=u;$$('[data-unit]',f).forEach(b=>b.setAttribute('aria-pressed',b.dataset.unit===u))}
+function pesoHint(f){const i=$('[name=peso]',f),hb=$('[data-pesohint]',f);if(!i||!hb)return;const v=num(i.value);
+  if(v==null||isNaN(v)){hb.textContent=i.value.trim()?'Escribe solo el número, p. ej. 5,5':'';return}
+  const g=$('[name=unit]',f).value==='kg'?v*1000:v;hb.textContent='Se guardará: '+fP(g)}
+document.addEventListener('input',e=>{if(e.target.name==='peso'){const f=e.target.closest('form');if(/[.,]/.test(e.target.value))setUnit(f,'kg');pesoHint(f)}const cb=e.target.closest('.combo');if(cb)fillSugg(cb);const f=e.target.closest('.field');if(f)clearErr(f)});
 function clearErr(el){const f=el.closest('.field');if(f)$('.err',f).textContent=''}
 function setErr(form,errs){$$('.err',form).forEach(x=>x.textContent='');let first=null;
   for(const[k,m]of Object.entries(errs)){const f=$(`[data-f="${k}"]`,form);if(f){$('.err',f).textContent=m;first=first||f}}
@@ -293,6 +321,9 @@ function jForm(j={}){
   ${field('momento','Momento',chips('momento',MOMENTOS,j.momento),{req:1})}
   ${field('tiempo','El tiempo',chips('tiempo',TIEMPOS,j.tiempo,{ico:1}),{req:1})}
   ${field('luna','Luna',chips('luna',LUNAS,j.id?j.luna:(j.luna||m.v),{ico:1}),{req:1,hint:m?m.t+(j.id?'':' · ya marcada, cámbiala si quieres'):'',hid:'lunaHint'})}
+  <div class="row">${field('horaInicio','Hora de inicio',`<input type="time" name="horaInicio" value="${esc(j.horaInicio??(!j.id&&(j.fecha||today())===today()?nowHM():''))}">`,{opt:1})}
+  ${field('horaFin','Hora de fin',`<input type="time" name="horaFin" value="${esc(j.horaFin||'')}">`,{opt:1,hint:j.id?'':'Se pone sola al pulsar «Terminar» si la dejas vacía.'})}</div>
+  ${field('pos','Posición',`<input type="hidden" name="lat" value="${j.lat??''}"><input type="hidden" name="lon" value="${j.lon??''}"><div class="geo"><button class="btn ghost" type="button" data-geo>📍 Guardar mi posición</button><span class="hint" data-geotxt>${j.lat!=null?posTxt(j.lat,j.lon):'Sin posición'}</span></div>`,{opt:1,hint:'Sirve para cruzar la jornada con la previsión de Pesca Galicia.'})}
   <div class="row">${field('temperatura','Temperatura (°C)',`<input type="text" name="temperatura" inputmode="decimal" autocomplete="off" value="${esc(dec(j.temperatura))}" placeholder="—">`,{opt:1})}</div>
   ${field('momentoMar','Momento del mar',chips('momentoMar',MAR,j.momentoMar,{opt:1}),{opt:1})}
   <details ${extra?'open':''}><summary>Viento y notas</summary>
@@ -307,8 +338,26 @@ function readJ(form,base={}){
   if(!setErr(form,e))return null;
   const t=num(d.temperatura,1);if(t!=null&&(isNaN(t)||t<-30||t>50))e.temperatura='Temperatura no válida';if(!setErr(form,e))return null;
   return{...base,id:base.id||uid('j'),fecha:d.fecha,lugar:d.lugar.trim(),entorno:d.entorno,momento:d.momento,tiempo:d.tiempo,luna:d.luna,
-    temperatura:t,momentoMar:d.momentoMar||null,viento:d.viento||null,fuerzaViento:d.fuerzaViento||null,notas:d.notas.trim()||null}}
+    temperatura:t,momentoMar:d.momentoMar||null,viento:d.viento||null,fuerzaViento:d.fuerzaViento||null,notas:d.notas.trim()||null,
+    horaInicio:hm(d.horaInicio),horaFin:hm(d.horaFin),lat:coord(d.lat,90),lon:coord(d.lon,180)}}
+/* Hora y posición de la jornada (para cruzarla con la previsión de Pesca Galicia) */
+function nowHM(){const d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+const hm=v=>/^\d{2}:\d{2}$/.test(String(v||''))?v:null;
+const coord=(v,max)=>{const n=parseFloat(v);return isFinite(n)&&Math.abs(n)<=max?Math.round(n*1e5)/1e5:null};
+const posTxt=(la,lo)=>`${(+la).toFixed(4)}, ${(+lo).toFixed(4)}`;
+function setPos(form,la,lo,txt){$('[name=lat]',form).value=la??'';$('[name=lon]',form).value=lo??'';$('[data-geotxt]',form).textContent=txt}
+function hookGeo(form){
+  const b=$('[data-geo]',form);if(!b)return;
+  b.onclick=()=>{if(!navigator.geolocation){toast('Este móvil no da la posición');return}
+    $('[data-geotxt]',form).textContent='Buscando…';
+    navigator.geolocation.getCurrentPosition(p=>setPos(form,coord(p.coords.latitude,90),coord(p.coords.longitude,180),posTxt(p.coords.latitude,p.coords.longitude)+` (±${Math.round(p.coords.accuracy)} m)`),
+      e=>{$('[data-geotxt]',form).textContent=$('[name=lat]',form).value?posTxt($('[name=lat]',form).value,$('[name=lon]',form).value):'Sin posición';toast(e.code===1?'Sin permiso de ubicación':'No se pudo obtener la posición')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
+  // Mismo lugar que otra jornada con posición: se copia
+  const li=$('[name=lugar]',form);if(li)li.addEventListener('change',()=>{if($('[name=lat]',form).value)return;
+    const o=J().filter(x=>x.lat!=null&&norm(x.lugar)===norm(li.value)).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''))[0];
+    if(o)setPos(form,o.lat,o.lon,posTxt(o.lat,o.lon)+' (de otra jornada en este lugar)')})}
 function hookJ(form){
+  hookGeo(form);
   const di=$('[name=fecha]',form),lb=$('[data-name=luna]',form),ed=!!form.dataset.edit;
   di.addEventListener('change',()=>{if(di.value>today())$('[data-f=fecha] .err',form).textContent='La fecha no puede ser futura';const m=moon(di.value);if(!m)return;$('#lunaHint',form).textContent=m.t;
     if(!lb.dataset.touched&&!ed){$$('.chip',lb).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m.v));$('input',lb).value=m.v}});
@@ -321,7 +370,7 @@ function cForm(c={},jid){
   ${field('quien','Quién',chips('quien',QUIENES,c.quien),{req:1})}
   ${field('pez','Pez',combo('pez','pez',c.pez,'Especie'),{req:1})}
   <div class="row">${field('cantidad','Cantidad',`<div class="stepper"><button type="button" data-step="-1" aria-label="Menos">−</button><input type="number" name="cantidad" inputmode="numeric" min="1" value="${esc(c.cantidad||1)}"><button type="button" data-step="1" aria-label="Más">+</button></div>`,{req:1})}
-  ${field('peso','Peso por pieza',`<div class="wrow"><input type="text" name="peso" inputmode="decimal" autocomplete="off" value="${c.pesoG!=null?dec(kg?c.pesoG/1000:c.pesoG):''}" placeholder="p. ej. 5,5"><input type="hidden" name="unit" value="${kg?'kg':'g'}"><div class="seg" style="margin:0"><button type="button" data-unit="g" aria-pressed="${!kg}">g</button><button type="button" data-unit="kg" aria-pressed="${kg}">kg</button></div></div>`,{opt:1})}
+  ${field('peso','Peso por pieza',`<div class="wrow"><input type="text" name="peso" inputmode="decimal" autocomplete="off" value="${c.pesoG!=null?dec(kg?c.pesoG/1000:c.pesoG):''}" placeholder="p. ej. 5,5"><input type="hidden" name="unit" value="${kg?'kg':'g'}"><div class="seg" style="margin:0"><button type="button" data-unit="g" aria-pressed="${!kg}">g</button><button type="button" data-unit="kg" aria-pressed="${kg}">kg</button></div></div><div class="hint" data-pesohint></div>`,{opt:1})}
   ${field('longitud','Longitud (cm)',`<input type="text" name="longitud" inputmode="decimal" autocomplete="off" value="${esc(dec(c.longitudCm))}" placeholder="p. ej. 42,5">`,{opt:1})}</div>
   ${field('tamano','Tamaño',combo('tamano','tamano',c.tamano,'Pequeño, mediano…'),{req:1})}
   ${field('cana','Caña',combo('cana','cana',c.cana,'¿Qué caña?'),{req:1})}
@@ -338,7 +387,7 @@ function readC(form,base={}){
   let p=num(d.peso);if(p!=null&&(isNaN(p)||p<=0))e.peso='Escribe un número, p. ej. 5,5';
   let L=num(d.longitud);if(L!=null&&(isNaN(L)||L<=0||L>400))e.longitud='Longitud no válida';
   if(!setErr(form,e))return null;
-  if(p!=null&&d.unit==='kg')p*=1000;
+  if(p!=null&&(d.unit==='kg'||String(d.peso).match(/[.,]/)))p*=1000;
   return{...base,id:base.id||uid('c'),quien:d.quien.trim(),pez:d.pez.trim(),cantidad:n,tamano:d.tamano.trim(),pesoG:p==null?null:Math.round(p),longitudCm:L,
     cana:d.cana.trim(),senuelo:d.tipo==='senuelo'?a:null,cebo:d.tipo==='cebo'?a:null,detalle:d.detalle.trim()||null}}
 
@@ -363,7 +412,7 @@ function editJ(j){const s=openSheet('Editar jornada',jForm(j)+`<div class="btns"
   $('[data-d]',s).onclick=async()=>{closeSheet();const n=C().filter(c=>c.jornadaId===j.id).length;if(await ask(`Se borrará la jornada y sus ${n} capturas.`))delJ(j.id)}}
 
 /* ---------- vista Pescar ---------- */
-const jTags=j=>[j.entorno,j.momento,j.tiempo&&`${ICO[j.tiempo]||''}${esc(j.tiempo)}`,j.luna&&`${ICO[j.luna]||''}${esc(j.luna==='Otra'?'Luna: otra':j.luna)}`,j.temperatura!=null&&`${j.temperatura} °C`,j.momentoMar,j.viento&&'Viento '+j.viento,j.fuerzaViento&&'Viento: '+j.fuerzaViento].filter(Boolean).map(t=>`<span class="tag">${t.includes('<svg')?t:esc(t)}</span>`).join('');
+const jTags=j=>[j.entorno,j.momento,(j.horaInicio||j.horaFin)&&`${j.horaInicio||'?'}–${j.horaFin||'?'}`,j.lat!=null&&'📍 Con posición',j.tiempo&&`${ICO[j.tiempo]||''}${esc(j.tiempo)}`,j.luna&&`${ICO[j.luna]||''}${esc(j.luna==='Otra'?'Luna: otra':j.luna)}`,j.temperatura!=null&&`${j.temperatura} °C`,j.momentoMar,j.viento&&'Viento '+j.viento,j.fuerzaViento&&'Viento: '+j.fuerzaViento].filter(Boolean).map(t=>`<span class="tag">${t.includes('<svg')?t:esc(t)}</span>`).join('');
 const capLine=c=>`<b>${esc(c.pez)}</b> · ${esc(c.quien)}<div>${[c.tamano,fP(c.pesoG),fL(c.longitudCm),c.cana,c.senuelo?'Señuelo: '+c.senuelo:'Cebo: '+c.cebo].filter(Boolean).map(esc).join(' · ')}</div>`;
 function capList(cs,opts={}){if(!cs.length)return `<p class="empty">Aún no hay capturas en esta jornada.</p>`;
   return `<ul class="caps">${cs.map(c=>`<li data-c="${esc(c.id)}"><span class="n">${c.cantidad}</span><div class="t">${capLine(c)}</div>${opts.dup?`<button class="ib" data-a="dup" title="Otra igual" aria-label="Repetir captura">+1</button>`:''}<button class="ib" data-a="edit" aria-label="Editar">${IC.edit}</button></li>`).join('')}</ul>`}
@@ -372,9 +421,9 @@ function bindCaps(root){$$('.caps li',root).forEach(li=>{const c=db.capturas.fin
 function renderPescar(){
   const v=$('#v-pescar'),a=st.active&&jById(st.active);
   if(!a){const rec=J().sort((x,y)=>(y.fecha||'').localeCompare(x.fecha||'')||(y.updatedAt-x.updatedAt)).slice(0,4);
-    const pre=st.preJ||{};
+    const pre=st.preJ||{},byR=capsBy();
     v.innerHTML=`<h2>${pre.fecha?'Otro momento de la jornada':'Nueva jornada'}</h2><div class="card">${jForm(pre)}<button class="btn pri wide" id="startJ" type="button">Empezar a apuntar capturas</button></div>
-    ${rec.length?`<h3 style="margin-top:20px">O sigue en una jornada reciente</h3>${rec.map(j=>`<button class="jo" type="button" data-cont="${esc(j.id)}"><div class="d"><b>${pd(j.fecha)?.getDate()??'?'}</b><span>${fF(j.fecha,{month:'short'})}</span></div><div class="b"><div class="p">${esc(j.lugar||'Sin lugar')}</div><div class="m">${esc([j.momento,j.entorno].filter(Boolean).join(' · '))}</div></div></button>`).join('')}`:''}`;
+    ${rec.length?`<h3 style="margin-top:20px">O sigue en una jornada reciente</h3>${rec.map(j=>`<button class="jo" type="button" data-cont="${esc(j.id)}"><div class="d"><b>${pd(j.fecha)?.getDate()??'?'}</b><span>${fF(j.fecha,{month:'short'})}</span></div><div class="b"><div class="p">${esc(j.lugar||'Sin lugar')}${mBadge(faltan(j,byR.get(j.id)).n)}</div><div class="m">${esc([j.momento,j.entorno].filter(Boolean).join(' · '))}</div></div></button>`).join('')}`:''}`;
     const f=$('form',v);hookJ(f);
     $('#startJ').onclick=()=>{keepAlive();const r=readJ(f);if(!r)return;
       const same=J().find(x=>x.fecha===r.fecha&&norm(x.lugar)===norm(r.lugar)&&x.momento===r.momento);
@@ -388,13 +437,14 @@ function renderPescar(){
   v.innerHTML=`<div class="card active"><div class="date">${fF(a.fecha,{weekday:'long',day:'numeric',month:'long'})}</div><div class="place">${esc(a.lugar||'Sin lugar')}</div><div class="tags">${jTags(a)}</div>
    <div class="btns"><button class="btn" id="eJ" type="button">${IC.edit} Editar</button><button class="btn" id="oM" type="button">Otro momento</button><button class="btn" id="fin" type="button">Terminar</button></div></div>
    <div class="grid2"><div class="card"><h3>Nueva captura</h3>${cForm(draft)}<button class="btn pri wide" id="saveC" type="button">Guardar captura</button></div>
-   <div class="card"><h3>Capturas de hoy <span class="muted small">· ${tot} piezas</span></h3>${capList(cs,{dup:1})}</div></div>`;
+   <div class="card"><h3>Capturas de hoy <span class="muted small">· ${tot} piezas</span></h3>${capList(cs,{dup:1})}${tot?'':'<p class="hint">Si no pescáis nada, pulsa «Terminar» igualmente: la salida sin capturas sirve para saber qué condiciones no funcionan.</p>'}</div></div>`;
   const f=$('.cform',v);wire(f);
   $('#saveC').onclick=()=>{keepAlive();const r=readC(f);if(!r)return;r.jornadaId=a.id;r.createdAt=Date.now();put('capturas',r);
     pendingRender=false;render();$('#v-pescar .cform').scrollIntoView({block:'start'});scrollBy(0,-80);toast(`${r.cantidad} × ${r.pez} guardado`)};
   $('#eJ').onclick=()=>editJ(a);
-  $('#oM').onclick=()=>{st.preJ={fecha:a.fecha,lugar:a.lugar,entorno:a.entorno,tiempo:a.tiempo,luna:a.luna,temperatura:a.temperatura,viento:a.viento,fuerzaViento:a.fuerzaViento};st.active=null;saveSt();render();scrollTo(0,0)};
-  $('#fin').onclick=()=>{st.active=null;saveSt();render();toast(`Jornada terminada: ${tot} piezas`)};
+  $('#oM').onclick=()=>{st.preJ={fecha:a.fecha,lugar:a.lugar,entorno:a.entorno,tiempo:a.tiempo,luna:a.luna,temperatura:a.temperatura,viento:a.viento,fuerzaViento:a.fuerzaViento,lat:a.lat,lon:a.lon};st.active=null;saveSt();render();scrollTo(0,0)};
+  $('#fin').onclick=()=>{if(!a.horaFin&&a.fecha===today()){a.horaFin=nowHM();put('jornadas',a)}
+    st.active=null;saveSt();render();toast(tot?`Jornada terminada: ${tot} piezas`:'Salida sin capturas guardada: también cuenta para las conclusiones')};
   bindCaps(v)}
 
 /* ---------- vista Jornadas ---------- */
@@ -408,29 +458,142 @@ function renderJornadas(){
   paintJ()}
 function paintJ(){
   const v=$('#v-jornadas'),byJ=new Map();C().forEach(c=>{(byJ.get(c.jornadaId)||byJ.set(c.jornadaId,[]).get(c.jornadaId)).push(c)});
-  const inc=J().filter(j=>reqMiss(j).length).length;
-  $('#jf',v).innerHTML=['',...ENTORNOS].map(e=>`<button type="button" class="chip s" aria-pressed="${jEnt===e&&!jInc}" data-e="${e}">${e||'Todas'}</button>`).join('')+(inc?`<button type="button" class="chip s" aria-pressed="${jInc}" data-inc>Les faltan datos (${inc})</button>`:'');
+  const fm=new Map(J().map(j=>[j.id,faltan(j,byJ.get(j.id))])),inc=[...fm.values()].filter(f=>f.n).length;
+  $('#jf',v).innerHTML=['',...ENTORNOS].map(e=>`<button type="button" class="chip s" aria-pressed="${jEnt===e&&!jInc}" data-e="${e}">${e||'Todas'}</button>`).join('')+(inc?`<button type="button" class="chip s" aria-pressed="${jInc}" data-inc>Con datos sin rellenar (${inc})</button>`:'');
   $$('#jf [data-e]',v).forEach(b=>b.onclick=()=>{jEnt=b.dataset.e;jInc=false;paintJ()});const ib=$('#jf [data-inc]',v);if(ib)ib.onclick=()=>{jInc=!jInc;paintJ()};
   const terms=norm(jq).split(/\s+/).filter(Boolean);
-  let list=J().filter(j=>(!jEnt||j.entorno===jEnt)&&(!jInc||reqMiss(j).length));
+  let list=J().filter(j=>(!jEnt||j.entorno===jEnt)&&(!jInc||fm.get(j.id).n));
   if(terms.length)list=list.filter(j=>{const h=hayJ(j,byJ.get(j.id)||[]);return terms.every(t=>h.includes(t))});
   list.sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||MOMENTOS.indexOf(b.momento)-MOMENTOS.indexOf(a.momento));
   let html='',cur='';const tot=new Map();list.forEach(j=>{const m=(j.fecha||'').slice(0,7);tot.set(m,(tot.get(m)||0)+(byJ.get(j.id)||[]).reduce((s,c)=>s+c.cantidad,0))});
   list.slice(0,jLim).forEach(j=>{const m=(j.fecha||'').slice(0,7);
     if(m!==cur){cur=m;html+=`<div class="month"><span>${m?fF(m+'-01',{month:'long',year:'numeric'}):'Sin fecha'}</span><span>${fN(tot.get(m))} piezas</span></div>`}
     const cs=byJ.get(j.id)||[],n=cs.reduce((s,c)=>s+c.cantidad,0),sp=new Map();cs.forEach(c=>sp.set(c.pez,(sp.get(c.pez)||0)+c.cantidad));
-    const miss=reqMiss(j);
-    html+=`<button class="jo" type="button" data-j="${esc(j.id)}" aria-expanded="${jOpen===j.id}"><div class="d"><b>${pd(j.fecha)?.getDate()??'?'}</b><span>${fF(j.fecha,{weekday:'short'})}</span></div><div class="b"><div class="p">${esc(j.lugar||'Sin lugar')}</div><div class="m">${esc([j.entorno,j.momento,j.tiempo].filter(Boolean).join(' · '))}</div><div class="sp">${[...sp].map(([p,k])=>`<span>${esc(p)} ×${k}</span>`).join('')}</div>${miss.length?`<div class="warn">Falta: ${miss.join(', ')}</div>`:''}</div><div class="tot">${n}<small>piezas</small></div></button>`;
+    const fj=fm.get(j.id);
+    html+=`<button class="jo" type="button" data-j="${esc(j.id)}" aria-expanded="${jOpen===j.id}"><div class="d"><b>${pd(j.fecha)?.getDate()??'?'}</b><span>${fF(j.fecha,{weekday:'short'})}</span></div><div class="b"><div class="p">${esc(j.lugar||'Sin lugar')}${mBadge(fj.n)}</div><div class="m">${esc([j.entorno,j.momento,j.tiempo].filter(Boolean).join(' · '))}</div><div class="sp">${[...sp].map(([p,k])=>`<span>${esc(p)} ×${k}</span>`).join('')}</div></div><div class="tot">${n}<small>piezas</small></div></button>`;
     if(jOpen===j.id)html+=`<div class="jdet"><div class="tags" style="margin-bottom:10px">${jTags(j)}</div>${j.notas?`<p class="small muted">${esc(j.notas)}</p>`:''}${capList(cs.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)))}
-      <div class="btns" style="margin-top:12px"><button class="btn sea" data-go="${esc(j.id)}" type="button">Añadir capturas</button><button class="btn ghost" data-ej="${esc(j.id)}" type="button">${IC.edit} Editar jornada</button></div></div>`});
+      <div class="btns" style="margin-top:12px"><button class="btn sea" data-go="${esc(j.id)}" type="button">Añadir capturas</button><button class="btn ghost" data-ej="${esc(j.id)}" type="button">${IC.edit} Editar jornada</button>${fj.n?`<button class="btn ghost" data-rv="${esc(j.id)}" type="button">Rellenar lo que falta (${fj.n})</button>`:''}</div></div>`});
   if(!list.length)html=`<p class="empty">${terms.length?'Nada coincide con esa búsqueda.':'Todavía no hay jornadas.'}</p>`;
   if(list.length>jLim)html+=`<button class="btn ghost wide" id="jmore" type="button">Ver ${Math.min(40,list.length-jLim)} más (quedan ${list.length-jLim})</button>`;
   const jl=$('#jl',v);jl.innerHTML=html;
   $$('[data-j]',jl).forEach(b=>b.onclick=()=>{jOpen=jOpen===b.dataset.j?null:b.dataset.j;paintJ()});
   $$('[data-go]',jl).forEach(b=>b.onclick=()=>{st.active=b.dataset.go;saveSt();location.hash='pescar'});
   $$('[data-ej]',jl).forEach(b=>b.onclick=()=>editJ(jById(b.dataset.ej)));
+  $$('[data-rv]',jl).forEach(b=>b.onclick=()=>{rv.only=b.dataset.rv;rv.q='';const q=$('#rq');if(q)q.value='';location.hash='revision'});
   const jm=$('#jmore',jl);if(jm)jm.onclick=()=>{jLim+=40;paintJ()};
   bindCaps(jl)}
+
+/* ---------- Revisión: datos sin rellenar ---------- */
+// [clave, etiqueta, obligatorio]. Los opcionales se pueden dejar de contar desde Revisión (st.rvOff).
+const RVJ=[['fecha','Fecha',1],['lugar','Lugar',1],['entorno','Entorno',1],['momento','Momento',1],['tiempo','El tiempo',1],['luna','Luna',1],['temperatura','Temperatura'],['momentoMar','Momento del mar'],['viento','Dirección del viento'],['fuerzaViento','Fuerza del viento']];
+const RVC=[['quien','Quién',1],['pez','Pez',1],['tamano','Tamaño',1],['cana','Caña',1],['arte','Señuelo o cebo',1],['pesoG','Peso'],['longitudCm','Longitud']];
+const isE=v=>v==null||String(v).trim()==='';
+const rvOff=k=>(st.rvOff||[]).includes(k);
+function missJ(j){return RVJ.filter(([k,,req])=>{if(!req&&rvOff('j.'+k))return false;
+  if(k==='momentoMar'&&!['Mar','Puerto'].includes(j.entorno))return false; // solo tiene sentido en mar o puerto
+  if(k==='viento'&&j.fuerzaViento==='Nada')return false;                   // sin viento no hay dirección
+  return isE(j[k])}).map(x=>x[0])}
+function missC(c){return RVC.filter(([k,,req])=>{if(!req&&rvOff('c.'+k))return false;return k==='arte'?isE(c.senuelo)&&isE(c.cebo):isE(c[k])}).map(x=>x[0])}
+function capsBy(){const m=new Map();C().forEach(c=>{(m.get(c.jornadaId)||m.set(c.jornadaId,[]).get(c.jornadaId)).push(c)});return m}
+function faltan(j,cs){if(j.revisado)return{n:0,j:[],c:[]};const mj=missJ(j),mc=(cs||[]).map(c=>({c,m:missC(c)})).filter(x=>x.m.length);
+  return{n:mj.length+mc.reduce((s,x)=>s+x.m.length,0),j:mj,c:mc}}
+const mBadge=n=>n?`<span class="mb" title="${n} ${n===1?'dato':'datos'} sin rellenar · ver en Revisión">Faltan ${n}</span>`:'';
+function pendJ(){const by=capsBy();return J().map(j=>({j,f:faltan(j,by.get(j.id))})).filter(x=>x.f.n)}
+function paintNav(){const b=$('#nbR');if(b){const n=pendJ().length;b.textContent=n?(n>99?'99+':n):''}}
+
+let rv={q:'',lim:15,only:null};
+function rvJField(k,j){const m=moon(j.fecha),O={opt:1};
+  switch(k){
+   case 'fecha':return field('fecha','Fecha',`<input type="date" name="fecha" max="${today()}">`);
+   case 'lugar':return field('lugar','Lugar',combo('lugar','lugar','','¿Dónde pescasteis?'));
+   case 'entorno':return field('entorno','Entorno',chips('entorno',ENTORNOS,'',O));
+   case 'momento':return field('momento','Momento',chips('momento',MOMENTOS,'',O));
+   case 'tiempo':return field('tiempo','El tiempo',chips('tiempo',TIEMPOS,'',{opt:1,ico:1}));
+   case 'luna':return field('luna','Luna',chips('luna',LUNAS,m?m.v:'',{opt:1,ico:1}),{hint:m?m.t+' · calculada por la fecha, cámbiala si no fue así':''});
+   case 'temperatura':return field('temperatura','Temperatura (°C)',`<input type="text" name="temperatura" inputmode="decimal" autocomplete="off" placeholder="p. ej. 18">`);
+   case 'momentoMar':return field('momentoMar','Momento del mar',chips('momentoMar',MAR,'',O));
+   case 'viento':return field('viento','Dirección del viento',chips('viento',VIENTOS,'',O));
+   case 'fuerzaViento':return field('fuerzaViento','Fuerza del viento',chips('fuerzaViento',FUERZAS,'',O));
+  }return ''}
+function rvCField(k){
+  switch(k){
+   case 'quien':return field('quien','Quién',chips('quien',QUIENES,'',{opt:1}));
+   case 'pez':return field('pez','Pez',combo('pez','pez','','Especie'));
+   case 'tamano':return field('tamano','Tamaño',combo('tamano','tamano','','Pequeño, mediano…'));
+   case 'cana':return field('cana','Caña',combo('cana','cana','','¿Qué caña?'));
+   case 'arte':return `<input type="hidden" name="tipo" value="senuelo">`+field('arte','Señuelo o cebo',`<div class="seg" role="group"><button type="button" data-tipo="senuelo" aria-pressed="true">Señuelo</button><button type="button" data-tipo="cebo" aria-pressed="false">Cebo</button></div>
+     <div data-box="senuelo">${combo('senuelo','senuelo','','Rappala, cucharilla…')}</div><div data-box="cebo" hidden>${combo('cebo','cebo','','Sardina, maíz…')}</div>`);
+   case 'pesoG':return field('peso','Peso por pieza',`<div class="wrow"><input type="text" name="peso" inputmode="decimal" autocomplete="off" placeholder="p. ej. 5,5"><input type="hidden" name="unit" value="g"><div class="seg" style="margin:0"><button type="button" data-unit="g" aria-pressed="true">g</button><button type="button" data-unit="kg" aria-pressed="false">kg</button></div></div><div class="hint" data-pesohint></div>`);
+   case 'longitudCm':return field('longitud','Longitud (cm)',`<input type="text" name="longitud" inputmode="decimal" autocomplete="off" placeholder="p. ej. 42,5">`);
+  }return ''}
+const rvCL=c=>`<b>${esc(c.pez||'Pez sin anotar')}</b>${c.quien?' · '+esc(c.quien):''}<div>${[c.tamano,fP(c.pesoG),fL(c.longitudCm),c.cana,c.senuelo?'Señuelo: '+c.senuelo:c.cebo?'Cebo: '+c.cebo:''].filter(Boolean).map(esc).join(' · ')}</div>`;
+function rvCard(j,f){
+  return `<div class="card rv" data-rv="${esc(j.id)}"><div class="rh"><div style="flex:1"><div class="dt">${fF(j.fecha,{weekday:'short',day:'numeric',month:'long',year:'numeric'}).replace(/^./,m=>m.toUpperCase())}</div><div class="pl">${esc(j.lugar||'Sin lugar')}</div><div class="muted small">${esc([j.momento,j.entorno].filter(Boolean).join(' · '))}</div></div><span class="mb">Faltan ${f.n}</span></div>
+  <div class="rb">
+  ${f.j.length?`<h4>Datos de la jornada</h4><form class="rvf" data-k="j" data-id="${esc(j.id)}" novalidate>${f.j.map(k=>rvJField(k,j)).join('')}</form>`:''}
+  ${f.c.length?`<h4>Capturas con datos sin rellenar (${f.c.length})</h4>${f.c.map(({c,m})=>`<form class="rvf cap" data-k="c" data-id="${esc(c.id)}" novalidate><div class="ct"><span class="n">${c.cantidad}</span><div class="t">${rvCL(c)}</div><button class="ib" type="button" data-ec="${esc(c.id)}" aria-label="Editar captura completa">${IC.edit}</button></div>${m.map(rvCField).join('')}</form>`).join('')}`:''}
+  <div class="btns"><button class="btn pri" data-rs type="button">Guardar lo rellenado</button><button class="btn ghost" data-rej type="button">${IC.edit} Jornada completa</button><button class="btn ghost" data-rok type="button" title="Deja de contarla como pendiente aunque falten datos">Dar por revisada</button></div>
+  <p class="hint">Rellena solo lo que sepas: lo que dejes en blanco seguirá pendiente.</p></div></div>`}
+function renderRevision(){
+  const v=$('#v-revision');
+  if(!$('#rq',v)){v.innerHTML=`<h2>Revisión</h2><div class="card"><p class="small" id="rsum" style="margin-top:0"></p><input type="search" id="rq" placeholder="Buscar por lugar o fecha…">
+    <details style="margin-top:10px"><summary>Qué datos cuentan como pendientes</summary><p class="hint" style="margin-top:0">Los obligatorios cuentan siempre. Desmarca los opcionales que no soléis apuntar y dejarán de contar.</p><div class="togs" id="roff"></div></details></div>
+    <div id="rl"></div><div id="rok"></div>`;
+    $('#rq',v).addEventListener('input',e=>{rv.q=e.target.value;rv.lim=15;paintR()})}
+  paintR()}
+function paintRSum(){const v=$('#v-revision'),p=pendJ(),tot=p.reduce((s,x)=>s+x.f.n,0),ok=J().filter(j=>j.revisado).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
+  $('#rsum',v).innerHTML=p.length?`<b>${p.length}</b> ${p.length===1?'jornada tiene':'jornadas tienen'} datos sin rellenar (<b>${fN(tot)}</b> en total).`:'Todo está completo.';
+  $('#rok',v).innerHTML=ok.length?`<details class="card"><summary>Dadas por revisadas (${ok.length})</summary>${ok.map(j=>`<div class="rvok"><span>${fF(j.fecha,{day:'numeric',month:'short',year:'numeric'})} · ${esc(j.lugar||'Sin lugar')}</span><button class="btn ghost" type="button" data-reopen="${esc(j.id)}">Volver a revisar</button></div>`).join('')}</details>`:'';
+  $$('[data-reopen]',v).forEach(b=>b.onclick=()=>{const j=jById(b.dataset.reopen);j.revisado=false;put('jornadas',j);paintR()});
+  paintNav()}
+function paintR(){
+  const v=$('#v-revision');
+  const OPT=[...RVJ.filter(x=>!x[2]).map(([k,l])=>['j.'+k,l]),...RVC.filter(x=>!x[2]).map(([k,l])=>['c.'+k,l+' (capturas)'])];
+  $('#roff',v).innerHTML=OPT.map(([k,l])=>`<button type="button" class="chip s" aria-pressed="${!rvOff(k)}" data-off="${k}">${esc(l)}</button>`).join('');
+  $$('#roff [data-off]',v).forEach(b=>b.onclick=()=>{const k=b.dataset.off,s=new Set(st.rvOff||[]);s.has(k)?s.delete(k):s.add(k);st.rvOff=[...s];saveSt();paintR()});
+  const terms=norm(rv.q).split(/\s+/).filter(Boolean);
+  let list=pendJ();if(rv.only)list=list.filter(x=>x.j.id===rv.only);
+  if(terms.length)list=list.filter(x=>{const h=norm([x.j.lugar,x.j.fecha,fF(x.j.fecha),fF(x.j.fecha,{month:'long',year:'numeric'}),x.j.momento,x.j.entorno].join(' '));return terms.every(t=>h.includes(t))});
+  list.sort((a,b)=>(b.j.fecha||'').localeCompare(a.j.fecha||'')||MOMENTOS.indexOf(b.j.momento)-MOMENTOS.indexOf(a.j.momento));
+  let html=rv.only?`<button class="btn ghost" id="rall" type="button" style="margin-bottom:12px">← Ver todas las jornadas pendientes</button>`:'';
+  html+=list.slice(0,rv.lim).map(x=>rvCard(x.j,x.f)).join('');
+  if(!list.length)html+=`<p class="empty">${terms.length?'Nada coincide con esa búsqueda.':rv.only?'Esta jornada ya está completa.':'No queda nada por rellenar.'}</p>`;
+  if(list.length>rv.lim)html+=`<button class="btn ghost wide" id="rmore" type="button" style="margin-bottom:14px">Ver ${Math.min(15,list.length-rv.lim)} más (quedan ${list.length-rv.lim})</button>`;
+  const rl=$('#rl',v);rl.innerHTML=html;
+  $$('.rv',rl).forEach(bindRv);
+  const ra=$('#rall',rl);if(ra)ra.onclick=()=>{rv.only=null;paintR()};
+  const rm=$('#rmore',rl);if(rm)rm.onclick=()=>{rv.lim+=15;paintR()};
+  paintRSum()}
+function bindRv(el){const id=el.dataset.rv;
+  el.addEventListener('input',()=>{el.dataset.dirty=1});
+  el.addEventListener('click',e=>{if(e.target.closest('.chip,.seg button'))el.dataset.dirty=1});
+  $$('form',el).forEach(wire);
+  $('[data-rs]',el).onclick=()=>rvSave(el);
+  $('[data-rej]',el).onclick=()=>editJ(jById(id));
+  $('[data-rok]',el).onclick=()=>{const j=jById(id);if(!j)return;j.revisado=true;put('jornadas',j);rvRefresh(el);
+    toast('Jornada dada por revisada',()=>{j.revisado=false;put('jornadas',j);render()})};
+  $$('[data-ec]',el).forEach(b=>b.onclick=()=>editC(db.capturas.find(c=>c.id===b.dataset.ec)))}
+function rvSave(el){const upd=[];let bad=false;
+  $$('form.rvf',el).forEach(f=>{const d=Object.fromEntries(new FormData(f)),e={},ch={};let n=0;
+    $$('[data-f]',f).forEach(x=>{const k=x.dataset.f,s=String(d[k]??'').trim();
+      if(k==='temperatura'){const t=num(s,1);if(t==null)return;if(isNaN(t)||t<-30||t>50)e[k]='Temperatura no válida';else{ch[k]=t;n++}}
+      else if(k==='fecha'){if(!s)return;if(s>today())e[k]='La fecha no puede ser futura';else{ch[k]=s;n++}}
+      else if(k==='arte'){const a=String((d.tipo==='cebo'?d.cebo:d.senuelo)||'').trim();if(a){ch.senuelo=d.tipo==='cebo'?null:a;ch.cebo=d.tipo==='cebo'?a:null;n++}}
+      else if(k==='peso'){let p=num(s);if(p==null)return;if(isNaN(p)||p<=0){e[k]='Escribe un número, p. ej. 5,5';return}if(d.unit==='kg'||/[.,]/.test(s))p*=1000;ch.pesoG=Math.round(p);n++}
+      else if(k==='longitud'){const L=num(s);if(L==null)return;if(isNaN(L)||L<=0||L>400)e[k]='Longitud no válida';else{ch.longitudCm=L;n++}}
+      else if(s){if(k==='quien'&&!QUIENES.includes(s))e[k]='Elige Dani o Jose';else{ch[k]=s;n++}}});
+    if(!setErr(f,e)){bad=true;return}
+    if(n)upd.push({coll:f.dataset.k==='j'?'jornadas':'capturas',id:f.dataset.id,ch,n})});
+  if(bad)return;
+  if(!upd.length)return toast('No has rellenado nada todavía');
+  const prev=[];let n=0;
+  upd.forEach(u=>{const r=db[u.coll].find(x=>x.id===u.id);if(!r)return;prev.push([u.coll,{...r}]);put(u.coll,{...r,...u.ch});n+=u.n});
+  rvRefresh(el);
+  toast(`${n} ${n===1?'dato guardado':'datos guardados'}`,()=>{prev.forEach(([coll,r])=>put(coll,{...r}));render()})}
+function rvRefresh(el){const j=jById(el.dataset.rv),f=j?faltan(j,C().filter(c=>c.jornadaId===j.id)):{n:0};
+  if(!f.n){const t=document.createElement('div');t.className='card rv';t.innerHTML=`<div class="done">✓ ${j?esc(fF(j.fecha,{day:'numeric',month:'short',year:'numeric'})+' · '+(j.lugar||'Sin lugar'))+(j.revisado?' — dada por revisada':' — completa'):'Jornada borrada'}</div>`;el.replaceWith(t)}
+  else{const t=document.createElement('div');t.innerHTML=rvCard(j,f);const nw=t.firstElementChild;el.replaceWith(nw);bindRv(nw)}
+  paintRSum()}
 
 /* ---------- vista Análisis ---------- */
 const MISS='(sin dato)';
@@ -574,8 +737,9 @@ setInterval(()=>{if(st.auto!==false&&tokOk()&&navigator.onLine&&!document.hidden
 function keepAlive(){if(st.clientId&&st.connected&&st.auto!==false&&navigator.onLine&&(!tok||tok.exp<Date.now()+10*60000))getToken(true).then(()=>sync(false)).catch(()=>{})}
 let pendingRender=false;
 const busyTyping=()=>{const a=document.activeElement;return !!(a&&a.matches('input,textarea,select')&&$('main').contains(a))};
-function softRender(){if(busyTyping()||(cur==='pescar'&&$$('#v-pescar form input[type=text],#v-pescar textarea').some(i=>i.value.trim()))){pendingRender=true;return}render()}
-document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!busyTyping()&&!(cur==='pescar'&&$$('#v-pescar form input[type=text],#v-pescar textarea').some(i=>i.value.trim()))){pendingRender=false;render()}},300));
+const hasDraft=()=>busyTyping()||(cur==='pescar'&&$$('#v-pescar form input[type=text],#v-pescar textarea').some(i=>i.value.trim()))||(cur==='revision'&&$$('#v-revision .rv[data-dirty]').length>0);
+function softRender(){if(hasDraft()){pendingRender=true;return}render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!hasDraft()){pendingRender=false;render()}},300));
 function paintPill(){const p=$('#pill'),n=pending();let c='',t;
   if(syncing){c='busy';t='Sincronizando…'}
   else if(!st.clientId){t=memOnly?'Sin almacenamiento':'Solo en este móvil'}
@@ -588,14 +752,16 @@ addEventListener('online',()=>{paintPill();sync(false)});addEventListener('offli
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});
 
 /* ---------- export / import ---------- */
-function csv(){const H=['Fecha','Lugar','Momento','El tiempo','Luna','Temperatura','Momento del mar','Entorno','Viento','Fuerza viento','Notas jornada','Quien','Pez','Cantidad','Tamaño pez','Peso (g)','Longitud (cm)','Caña','Señuelo','Cebo','Detalle'];
+function csv(){const H=['Fecha','Lugar','Momento','El tiempo','Luna','Temperatura','Momento del mar','Entorno','Viento','Fuerza viento','Notas jornada','Quien','Pez','Cantidad','Tamaño pez','Peso (g)','Longitud (cm)','Caña','Señuelo','Cebo','Detalle','Hora inicio','Hora fin','Latitud','Longitud','Hora captura'];
   const q=v=>{v=v==null?'':String(v);return/[",\n;]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
-  return '﻿'+[H,...rowsAll().sort((a,b)=>(a.j.fecha||'').localeCompare(b.j.fecha||'')).map(({j,c})=>[j.fecha,j.lugar,j.momento,j.tiempo,j.luna,j.temperatura,j.momentoMar,j.entorno,j.viento,j.fuerzaViento,j.notas,c.quien,c.pez,c.cantidad,c.tamano,c.pesoG,c.longitudCm,c.cana,c.senuelo,c.cebo,c.detalle])].map(r=>r.map(q).join(',')).join('\n')}
+  return '﻿'+[H,...rowsAll().sort((a,b)=>(a.j.fecha||'').localeCompare(b.j.fecha||'')).map(({j,c})=>[j.fecha,j.lugar,j.momento,j.tiempo,j.luna,j.temperatura,j.momentoMar,j.entorno,j.viento,j.fuerzaViento,j.notas,c.quien,c.pez,c.cantidad,c.tamano,c.pesoG,c.longitudCm,c.cana,c.senuelo,c.cebo,c.detalle,j.horaInicio,j.horaFin,j.lat,j.lon,capHM(c,j)])].map(r=>r.map(q).join(',')).join('\n')}
+/* Hora de la captura: la del registro, si se apuntó el mismo día de la jornada */
+function capHM(c,j){if(!c.createdAt)return null;const d=new Date(c.createdAt),f=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return f===j.fecha?`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:null}
 function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Este navegador no permite descargar aquí')}}
 
 /* ---------- vista Datos ---------- */
 function renderDatos(){
-  const v=$('#v-datos'),n=pending(),inc=J().filter(j=>reqMiss(j).length).length;
+  const v=$('#v-datos'),n=pending(),inc=pendJ().length;
   v.innerHTML=`<h2>Google Drive y datos</h2>
   <div class="card"><h3>Copia en tu Google Drive</h3>
    <p class="small">${st.lastSync?`Última copia: <b>${new Date(st.lastSync).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'})}</b>. ${n?`Hay <b>${n}</b> cambios pendientes de subir.`:'Todo está subido.'}`:'Todavía no se ha guardado nada en Drive. Todo se guarda en este dispositivo y funciona sin cobertura.'}</p>
@@ -616,7 +782,8 @@ function renderDatos(){
    <label class="btn ghost">Importar copia<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
    <p class="hint">Importar una copia la junta con lo que ya hay; no duplica.</p></div>
   <div class="card"><h3>Datos</h3><p class="small">${fN(J().length)} jornadas y ${fN(C().length)} registros de captura (${fN(C().reduce((s,c)=>s+c.cantidad,0))} piezas). Incluye lo importado de vuestra hoja de cálculo.</p>
-   ${inc?`<p class="small"><b>${inc} jornadas importadas</b> no tienen algún dato obligatorio (lugar, momento o tiempo). <a href="#jornadas" id="goinc">Revisarlas</a></p>`:''}
+   ${inc?`<p class="small"><b>${inc} jornadas</b> tienen datos sin rellenar. <a href="#revision">Rellenarlos en Revisión</a></p>`:''}
+   <p class="small"><b>Versión de la app: ${VERSION}</b></p>
    <p class="small muted">Para tenerla como app: en el móvil, menú del navegador › «Añadir a pantalla de inicio». Así abre sin cobertura.</p></div>`;
   $('#cid').onchange=e=>{st.clientId=e.target.value.trim();st.connected=false;tok=null;ls(KT,'null');saveSt();paintPill()};
   $('#auto').onchange=e=>{st.auto=e.target.checked;saveSt()};
@@ -625,19 +792,23 @@ function renderDatos(){
   $('#xcsv').onclick=()=>download(`lo-que-hemos-pescado-${today()}.csv`,csv(),'text/csv');
   $('#xjson').onclick=()=>download(`lo-que-hemos-pescado-${today()}.json`,JSON.stringify({jornadas:db.jornadas,capturas:db.capturas}),'application/json');
   $('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=mergeIn(JSON.parse(await f.text()));save();render();toast(`${n} registros importados`)}catch(x){toast('Ese archivo no es una copia válida')}};
-  const gi=$('#goinc');if(gi)gi.onclick=()=>{jInc=true}}
+}
 
 /* ---------- navegación ---------- */
 let cur='pescar';
-const VIEWS={pescar:renderPescar,jornadas:renderJornadas,analisis:renderAnalisis,datos:renderDatos};
+const VIEWS={pescar:renderPescar,jornadas:renderJornadas,revision:renderRevision,analisis:renderAnalisis,datos:renderDatos};
+$$('nav.tabs a').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.v==='revision')rv.only=null}));
 function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'pescar';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+cur));$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));render()}
-function render(){VIEWS[cur]();paintPill();const a=st.active&&jById(st.active);$('#sub').textContent=a?`Pescando en ${a.lugar}`:'Cuaderno de capturas'}
+function render(){VIEWS[cur]();paintPill();paintNav();const a=st.active&&jById(st.active);$('#sub').textContent=a?`Pescando en ${a.lugar}`:'Cuaderno de capturas'}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
 load();route();
 if(st.clientId&&navigator.onLine)loadGis().catch(()=>{});
 if(tokOk()&&pending())sync(false);
-if('serviceWorker'in navigator&&location.protocol!=='file:'&&window.top===window){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker'in navigator&&location.protocol!=='file:'&&window.top===window){
+  const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
+  let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});}
 }
 </script>
 </body>

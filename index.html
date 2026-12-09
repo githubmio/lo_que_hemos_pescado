@@ -162,6 +162,7 @@ nav.tabs .nb:empty{display:none}
 .togs{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}.bar{grid-template-columns:minmax(80px,38%) 1fr auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.geo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.geo .btn{flex:none}
 </style>
 </head>
 <body>
@@ -320,6 +321,9 @@ function jForm(j={}){
   ${field('momento','Momento',chips('momento',MOMENTOS,j.momento),{req:1})}
   ${field('tiempo','El tiempo',chips('tiempo',TIEMPOS,j.tiempo,{ico:1}),{req:1})}
   ${field('luna','Luna',chips('luna',LUNAS,j.id?j.luna:(j.luna||m.v),{ico:1}),{req:1,hint:m?m.t+(j.id?'':' · ya marcada, cámbiala si quieres'):'',hid:'lunaHint'})}
+  <div class="row">${field('horaInicio','Hora de inicio',`<input type="time" name="horaInicio" value="${esc(j.horaInicio??(!j.id&&(j.fecha||today())===today()?nowHM():''))}">`,{opt:1})}
+  ${field('horaFin','Hora de fin',`<input type="time" name="horaFin" value="${esc(j.horaFin||'')}">`,{opt:1,hint:j.id?'':'Se pone sola al pulsar «Terminar» si la dejas vacía.'})}</div>
+  ${field('pos','Posición',`<input type="hidden" name="lat" value="${j.lat??''}"><input type="hidden" name="lon" value="${j.lon??''}"><div class="geo"><button class="btn ghost" type="button" data-geo>📍 Guardar mi posición</button><span class="hint" data-geotxt>${j.lat!=null?posTxt(j.lat,j.lon):'Sin posición'}</span></div>`,{opt:1,hint:'Sirve para cruzar la jornada con la previsión de Pesca Galicia.'})}
   <div class="row">${field('temperatura','Temperatura (°C)',`<input type="text" name="temperatura" inputmode="decimal" autocomplete="off" value="${esc(dec(j.temperatura))}" placeholder="—">`,{opt:1})}</div>
   ${field('momentoMar','Momento del mar',chips('momentoMar',MAR,j.momentoMar,{opt:1}),{opt:1})}
   <details ${extra?'open':''}><summary>Viento y notas</summary>
@@ -334,8 +338,26 @@ function readJ(form,base={}){
   if(!setErr(form,e))return null;
   const t=num(d.temperatura,1);if(t!=null&&(isNaN(t)||t<-30||t>50))e.temperatura='Temperatura no válida';if(!setErr(form,e))return null;
   return{...base,id:base.id||uid('j'),fecha:d.fecha,lugar:d.lugar.trim(),entorno:d.entorno,momento:d.momento,tiempo:d.tiempo,luna:d.luna,
-    temperatura:t,momentoMar:d.momentoMar||null,viento:d.viento||null,fuerzaViento:d.fuerzaViento||null,notas:d.notas.trim()||null}}
+    temperatura:t,momentoMar:d.momentoMar||null,viento:d.viento||null,fuerzaViento:d.fuerzaViento||null,notas:d.notas.trim()||null,
+    horaInicio:hm(d.horaInicio),horaFin:hm(d.horaFin),lat:coord(d.lat,90),lon:coord(d.lon,180)}}
+/* Hora y posición de la jornada (para cruzarla con la previsión de Pesca Galicia) */
+function nowHM(){const d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+const hm=v=>/^\d{2}:\d{2}$/.test(String(v||''))?v:null;
+const coord=(v,max)=>{const n=parseFloat(v);return isFinite(n)&&Math.abs(n)<=max?Math.round(n*1e5)/1e5:null};
+const posTxt=(la,lo)=>`${(+la).toFixed(4)}, ${(+lo).toFixed(4)}`;
+function setPos(form,la,lo,txt){$('[name=lat]',form).value=la??'';$('[name=lon]',form).value=lo??'';$('[data-geotxt]',form).textContent=txt}
+function hookGeo(form){
+  const b=$('[data-geo]',form);if(!b)return;
+  b.onclick=()=>{if(!navigator.geolocation){toast('Este móvil no da la posición');return}
+    $('[data-geotxt]',form).textContent='Buscando…';
+    navigator.geolocation.getCurrentPosition(p=>setPos(form,coord(p.coords.latitude,90),coord(p.coords.longitude,180),posTxt(p.coords.latitude,p.coords.longitude)+` (±${Math.round(p.coords.accuracy)} m)`),
+      e=>{$('[data-geotxt]',form).textContent=$('[name=lat]',form).value?posTxt($('[name=lat]',form).value,$('[name=lon]',form).value):'Sin posición';toast(e.code===1?'Sin permiso de ubicación':'No se pudo obtener la posición')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
+  // Mismo lugar que otra jornada con posición: se copia
+  const li=$('[name=lugar]',form);if(li)li.addEventListener('change',()=>{if($('[name=lat]',form).value)return;
+    const o=J().filter(x=>x.lat!=null&&norm(x.lugar)===norm(li.value)).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''))[0];
+    if(o)setPos(form,o.lat,o.lon,posTxt(o.lat,o.lon)+' (de otra jornada en este lugar)')})}
 function hookJ(form){
+  hookGeo(form);
   const di=$('[name=fecha]',form),lb=$('[data-name=luna]',form),ed=!!form.dataset.edit;
   di.addEventListener('change',()=>{if(di.value>today())$('[data-f=fecha] .err',form).textContent='La fecha no puede ser futura';const m=moon(di.value);if(!m)return;$('#lunaHint',form).textContent=m.t;
     if(!lb.dataset.touched&&!ed){$$('.chip',lb).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m.v));$('input',lb).value=m.v}});
@@ -390,7 +412,7 @@ function editJ(j){const s=openSheet('Editar jornada',jForm(j)+`<div class="btns"
   $('[data-d]',s).onclick=async()=>{closeSheet();const n=C().filter(c=>c.jornadaId===j.id).length;if(await ask(`Se borrará la jornada y sus ${n} capturas.`))delJ(j.id)}}
 
 /* ---------- vista Pescar ---------- */
-const jTags=j=>[j.entorno,j.momento,j.tiempo&&`${ICO[j.tiempo]||''}${esc(j.tiempo)}`,j.luna&&`${ICO[j.luna]||''}${esc(j.luna==='Otra'?'Luna: otra':j.luna)}`,j.temperatura!=null&&`${j.temperatura} °C`,j.momentoMar,j.viento&&'Viento '+j.viento,j.fuerzaViento&&'Viento: '+j.fuerzaViento].filter(Boolean).map(t=>`<span class="tag">${t.includes('<svg')?t:esc(t)}</span>`).join('');
+const jTags=j=>[j.entorno,j.momento,(j.horaInicio||j.horaFin)&&`${j.horaInicio||'?'}–${j.horaFin||'?'}`,j.lat!=null&&'📍 Con posición',j.tiempo&&`${ICO[j.tiempo]||''}${esc(j.tiempo)}`,j.luna&&`${ICO[j.luna]||''}${esc(j.luna==='Otra'?'Luna: otra':j.luna)}`,j.temperatura!=null&&`${j.temperatura} °C`,j.momentoMar,j.viento&&'Viento '+j.viento,j.fuerzaViento&&'Viento: '+j.fuerzaViento].filter(Boolean).map(t=>`<span class="tag">${t.includes('<svg')?t:esc(t)}</span>`).join('');
 const capLine=c=>`<b>${esc(c.pez)}</b> · ${esc(c.quien)}<div>${[c.tamano,fP(c.pesoG),fL(c.longitudCm),c.cana,c.senuelo?'Señuelo: '+c.senuelo:'Cebo: '+c.cebo].filter(Boolean).map(esc).join(' · ')}</div>`;
 function capList(cs,opts={}){if(!cs.length)return `<p class="empty">Aún no hay capturas en esta jornada.</p>`;
   return `<ul class="caps">${cs.map(c=>`<li data-c="${esc(c.id)}"><span class="n">${c.cantidad}</span><div class="t">${capLine(c)}</div>${opts.dup?`<button class="ib" data-a="dup" title="Otra igual" aria-label="Repetir captura">+1</button>`:''}<button class="ib" data-a="edit" aria-label="Editar">${IC.edit}</button></li>`).join('')}</ul>`}
@@ -415,13 +437,14 @@ function renderPescar(){
   v.innerHTML=`<div class="card active"><div class="date">${fF(a.fecha,{weekday:'long',day:'numeric',month:'long'})}</div><div class="place">${esc(a.lugar||'Sin lugar')}</div><div class="tags">${jTags(a)}</div>
    <div class="btns"><button class="btn" id="eJ" type="button">${IC.edit} Editar</button><button class="btn" id="oM" type="button">Otro momento</button><button class="btn" id="fin" type="button">Terminar</button></div></div>
    <div class="grid2"><div class="card"><h3>Nueva captura</h3>${cForm(draft)}<button class="btn pri wide" id="saveC" type="button">Guardar captura</button></div>
-   <div class="card"><h3>Capturas de hoy <span class="muted small">· ${tot} piezas</span></h3>${capList(cs,{dup:1})}</div></div>`;
+   <div class="card"><h3>Capturas de hoy <span class="muted small">· ${tot} piezas</span></h3>${capList(cs,{dup:1})}${tot?'':'<p class="hint">Si no pescáis nada, pulsa «Terminar» igualmente: la salida sin capturas sirve para saber qué condiciones no funcionan.</p>'}</div></div>`;
   const f=$('.cform',v);wire(f);
   $('#saveC').onclick=()=>{keepAlive();const r=readC(f);if(!r)return;r.jornadaId=a.id;r.createdAt=Date.now();put('capturas',r);
     pendingRender=false;render();$('#v-pescar .cform').scrollIntoView({block:'start'});scrollBy(0,-80);toast(`${r.cantidad} × ${r.pez} guardado`)};
   $('#eJ').onclick=()=>editJ(a);
-  $('#oM').onclick=()=>{st.preJ={fecha:a.fecha,lugar:a.lugar,entorno:a.entorno,tiempo:a.tiempo,luna:a.luna,temperatura:a.temperatura,viento:a.viento,fuerzaViento:a.fuerzaViento};st.active=null;saveSt();render();scrollTo(0,0)};
-  $('#fin').onclick=()=>{st.active=null;saveSt();render();toast(`Jornada terminada: ${tot} piezas`)};
+  $('#oM').onclick=()=>{st.preJ={fecha:a.fecha,lugar:a.lugar,entorno:a.entorno,tiempo:a.tiempo,luna:a.luna,temperatura:a.temperatura,viento:a.viento,fuerzaViento:a.fuerzaViento,lat:a.lat,lon:a.lon};st.active=null;saveSt();render();scrollTo(0,0)};
+  $('#fin').onclick=()=>{if(!a.horaFin&&a.fecha===today()){a.horaFin=nowHM();put('jornadas',a)}
+    st.active=null;saveSt();render();toast(tot?`Jornada terminada: ${tot} piezas`:'Salida sin capturas guardada: también cuenta para las conclusiones')};
   bindCaps(v)}
 
 /* ---------- vista Jornadas ---------- */
@@ -729,9 +752,11 @@ addEventListener('online',()=>{paintPill();sync(false)});addEventListener('offli
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});
 
 /* ---------- export / import ---------- */
-function csv(){const H=['Fecha','Lugar','Momento','El tiempo','Luna','Temperatura','Momento del mar','Entorno','Viento','Fuerza viento','Notas jornada','Quien','Pez','Cantidad','Tamaño pez','Peso (g)','Longitud (cm)','Caña','Señuelo','Cebo','Detalle'];
+function csv(){const H=['Fecha','Lugar','Momento','El tiempo','Luna','Temperatura','Momento del mar','Entorno','Viento','Fuerza viento','Notas jornada','Quien','Pez','Cantidad','Tamaño pez','Peso (g)','Longitud (cm)','Caña','Señuelo','Cebo','Detalle','Hora inicio','Hora fin','Latitud','Longitud','Hora captura'];
   const q=v=>{v=v==null?'':String(v);return/[",\n;]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
-  return '﻿'+[H,...rowsAll().sort((a,b)=>(a.j.fecha||'').localeCompare(b.j.fecha||'')).map(({j,c})=>[j.fecha,j.lugar,j.momento,j.tiempo,j.luna,j.temperatura,j.momentoMar,j.entorno,j.viento,j.fuerzaViento,j.notas,c.quien,c.pez,c.cantidad,c.tamano,c.pesoG,c.longitudCm,c.cana,c.senuelo,c.cebo,c.detalle])].map(r=>r.map(q).join(',')).join('\n')}
+  return '﻿'+[H,...rowsAll().sort((a,b)=>(a.j.fecha||'').localeCompare(b.j.fecha||'')).map(({j,c})=>[j.fecha,j.lugar,j.momento,j.tiempo,j.luna,j.temperatura,j.momentoMar,j.entorno,j.viento,j.fuerzaViento,j.notas,c.quien,c.pez,c.cantidad,c.tamano,c.pesoG,c.longitudCm,c.cana,c.senuelo,c.cebo,c.detalle,j.horaInicio,j.horaFin,j.lat,j.lon,capHM(c,j)])].map(r=>r.map(q).join(',')).join('\n')}
+/* Hora de la captura: la del registro, si se apuntó el mismo día de la jornada */
+function capHM(c,j){if(!c.createdAt)return null;const d=new Date(c.createdAt),f=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return f===j.fecha?`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:null}
 function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Este navegador no permite descargar aquí')}}
 
 /* ---------- vista Datos ---------- */
