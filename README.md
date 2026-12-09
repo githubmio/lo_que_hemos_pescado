@@ -6,7 +6,7 @@ Cuaderno de capturas de pesca. PWA estática, sin backend: funciona sin conexió
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La app entera (HTML + CSS + JS, sin dependencias ni build obligatorio). Lleva los datos iniciales embebidos. |
-| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v8`). |
+| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v9`). |
 | `manifest.webmanifest`, `icon*` | Instalación como app ("Añadir a pantalla de inicio"). |
 | `tools/index.template.html` | Fuente de `index.html` sin los datos iniciales. |
 | `tools/transform.py` | Conversión de la hoja original (.ods → CSV → `seed.json`) con normalización de valores. |
@@ -41,3 +41,6 @@ Se rellena al abrir una jornada nueva, al guardar la posición, al cambiar la fe
 El CSV añade al final las columnas Hora inicio, Hora fin, Latitud, Longitud y Hora captura.
 
 `tools/index.template.html` se regeneró desde `index.html` (estaba desactualizada: le faltaba la pestaña Revisión). Si vuelves a usar `tools/build.py`, edita antes la plantilla.
+
+## Invitaciones
+La app solo deja entrar a quien tenga una invitación. Las invitaciones se crean y se anulan desde Pesca Galicia (engranaje → Invitaciones). Esta app lee el mismo `invitaciones.json` del repositorio de Pesca Galicia: está en `INV_FILE` (`/pesca_galicia/invitaciones.json`); cámbialo si ese repositorio se llama distinto. Las dos apps están en el mismo dominio `github.io`, así que una invitación para las dos activada en Pesca Galicia vale también aquí, y el dueño entra siempre. Sin `invitaciones.json` la app está abierta.

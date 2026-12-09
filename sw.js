@@ -1,4 +1,4 @@
-const V='lqhp-v8';
+const V='lqhp-v9';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -7,6 +7,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   const mine=u.origin===location.origin, font=u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com';
   if(!mine&&!font)return; // Google Drive / login siempre por red
+  if(/invitaciones\.json$/.test(u.pathname))return; // invitaciones: siempre de la red (la app guarda su propia copia)
   // La página: primero la red (con cobertura siempre la última versión), si no hay red, la copia guardada
   if(e.request.mode==='navigate'||(mine&&/\/(index\.html)?$/.test(u.pathname))){
     e.respondWith(caches.open(V).then(async c=>{

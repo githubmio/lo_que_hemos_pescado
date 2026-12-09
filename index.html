@@ -164,6 +164,7 @@ nav.tabs .nb:empty{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .geo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.geo .btn{flex:none}
 .field.autof .lbl::after{content:'auto';margin-left:6px;font-size:11px;font-weight:700;color:#0057B8;background:#E7F1FB;border-radius:999px;padding:1px 7px}
+#invGate{position:fixed;inset:0;z-index:9999;background:var(--sea);display:grid;place-items:center;padding:20px;overflow-y:auto}#invGate[hidden]{display:none}#invGate .ig{background:var(--card);color:var(--ink);border-radius:18px;padding:22px 18px;width:min(100%,420px);text-align:center}#invGate img{border-radius:16px}#invGate textarea{width:100%;box-sizing:border-box;margin:8px 0}
 </style>
 </head>
 <body>
@@ -882,6 +883,47 @@ $$('nav.tabs a').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.v==='re
 function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'pescar';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+cur));$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));render()}
 function render(){VIEWS[cur]();paintPill();paintNav();const a=st.active&&jById(st.active);$('#sub').textContent=a?`Pescando en ${a.lugar}`:'Cuaderno de capturas'}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* ---------- Invitaciones ----------
+   Las crea y las anula el dueño desde Pesca Galicia (Ajustes → Invitaciones).
+   Esta app lee el mismo invitaciones.json (llave pública + anuladas) del
+   repositorio de Pesca Galicia, en el mismo dominio github.io, y comprueba
+   la firma de la invitación en el móvil. Sin ese fichero, la app está abierta. */
+const INV_FILE='/pesca_galicia/invitaciones.json';   // cambia la ruta si el repositorio de Pesca Galicia se llama distinto
+const INVK={token:'lqhp.invite',pgToken:'pg.invite',pub:'lqhp.invPub',rev:'lqhp.invRevoked',admin:'pg.invAdmin'};
+const invG=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const invS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+const invTok=t=>{t=String(t||'').trim();const m=t.match(/[#&?]inv=([A-Za-z0-9_\-.]+)/);if(m)return m[1];return/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t)?t:null};
+async function invVerify(tok,pub,rev){try{const[p,sg]=tok.split('.');
+  const k=await crypto.subtle.importKey('jwk',pub,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,unb64(sg),new TextEncoder().encode(p)))return{ok:false,why:'Esta invitación no es válida.'};
+  const d=JSON.parse(new TextDecoder().decode(unb64(p)));
+  if(d.a!=='ambas'&&d.a!=='lq')return{ok:false,why:'Esta invitación es solo para Pesca Galicia.'};
+  if((rev||[]).includes(d.id))return{ok:false,why:'Esta invitación se ha anulado. Pide otra a quien te la envió.'};
+  if(d.x&&d.x<today())return{ok:false,why:`Esta invitación caducó el ${d.x.split('-').reverse().join('/')}.`};
+  return{ok:true,d}}catch(e){return{ok:false,why:'El código de invitación está incompleto o mal copiado.'}}}
+async function invConfig(){try{const r=await fetch(INV_FILE,{cache:'no-cache'});if(r.status===404)return{pub:null,rev:[]};if(!r.ok)throw 0;
+  const j=await r.json();invS(INVK.pub,j.clavePublica||null);invS(INVK.rev,j.revocadas||[]);return{pub:j.clavePublica||null,rev:j.revocadas||[]}}
+  catch(e){return{pub:invG(INVK.pub),rev:invG(INVK.rev)||[]}}}
+function invGate(show,msg=''){let g=$('#invGate');
+  if(!show){if(g)g.hidden=true;return}
+  if(!g){g=document.createElement('div');g.id='invGate';
+    g.innerHTML=`<div class="ig"><img src="icon-192.png" alt="" width="72" height="72"><h2>Lo que hemos pescado es privada</h2><p>Para usarla necesitas una invitación. Abre el enlace o escanea el código QR que te enviaron, o pega aquí el código.</p><textarea id="igc" rows="3" placeholder="Pega aquí el enlace o el código"></textarea><p class="err" id="igm"></p><button class="btn pri wide" id="igo" type="button">Entrar</button></div>`;
+    document.body.appendChild(g);$('#igo').onclick=async()=>{const t=invTok($('#igc').value);if(!t){$('#igm').textContent='Eso no parece un enlace ni un código de invitación.';return}invS(INVK.token,t);await invCheck()}}
+  $('#igm').textContent=msg;g.hidden=false}
+async function invCheck(){
+  const fromUrl=invTok(location.hash);if(fromUrl){invS(INVK.token,fromUrl);history.replaceState(null,'',location.pathname+location.search)}
+  const c=await invConfig();if(!c.pub)return invGate(false);
+  const ad=invG(INVK.admin);if(ad&&JSON.stringify(ad.pub)===JSON.stringify(c.pub))return invGate(false);   // el dueño
+  let last='';
+  for(const k of[INVK.token,INVK.pgToken]){const t=invG(k);if(!t)continue;const r=await invVerify(t,c.pub,c.rev);
+    if(r.ok){if(k!==INVK.token)invS(INVK.token,t);invGate(false);if(fromUrl)toast(`Bienvenido${r.d.n?', '+r.d.n:''}`);return}
+    if(k===INVK.token){invS(INVK.token,null);last=r.why}}
+  invGate(true,last)}
+{const p=invG(INVK.pub),ad=invG(INVK.admin);if(p&&!invG(INVK.token)&&!invG(INVK.pgToken)&&!invTok(location.hash)&&!(ad&&JSON.stringify(ad.pub)===JSON.stringify(p)))invGate(true)}
+invCheck();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.onLine)invCheck()});
 
 load();route();
 if(st.clientId&&navigator.onLine)loadGis().catch(()=>{});
