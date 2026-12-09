@@ -30,6 +30,14 @@ Para que Pesca Galicia pueda sacar conclusiones (pantalla «Conclusiones»), cad
 - **Hora de inicio y de fin**. El inicio se rellena con la hora actual al crear una jornada de hoy; el fin, al pulsar «Terminar» si está vacío.
 - **Posición** (botón «📍 Guardar mi posición»). Si el lugar ya tiene posición en otra jornada, se copia sola.
 - **Salidas sin capturas**: empieza la jornada y pulsa «Terminar» sin apuntar nada. Son imprescindibles para saber qué condiciones no funcionan.
+**Condiciones automáticas.** Al crear o editar una jornada, la app rellena por defecto lo que puede, marcado con la etiqueta «auto»:
+- **Momento**, por la hora de inicio (o la actual) y la salida y puesta del sol, calculadas en el móvil (sin red).
+- **El tiempo, temperatura, dirección y fuerza del viento**, de Open-Meteo para la posición, la fecha y la hora (sin clave; para fechas de hace más de ~3 meses, su archivo histórico).
+- **Momento del mar** (solo Mar y Puerto), de las pleamares y bajamares del nivel del mar de Open-Meteo, con +30 min de corrección como en Pesca Galicia.
+- La **luna** ya se marcaba sola por la fecha.
+
+Se rellena al abrir una jornada nueva, al guardar la posición, al cambiar la fecha, la hora o el entorno, y con el botón «☁️ Rellenar condiciones». Solo toca campos vacíos o los que puso ella misma: lo que cambies a mano no se vuelve a tocar. Sin posición solo se calcula el momento; sin conexión, nada.
+
 El CSV añade al final las columnas Hora inicio, Hora fin, Latitud, Longitud y Hora captura.
 
 `tools/index.template.html` se regeneró desde `index.html` (estaba desactualizada: le faltaba la pestaña Revisión). Si vuelves a usar `tools/build.py`, edita antes la plantilla.
