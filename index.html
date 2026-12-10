@@ -162,6 +162,9 @@ nav.tabs .nb:empty{display:none}
 .togs{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}.bar{grid-template-columns:minmax(80px,38%) 1fr auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.geo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.geo .btn{flex:none}
+.field.autof .lbl::after{content:'auto';margin-left:6px;font-size:11px;font-weight:700;color:#0057B8;background:#E7F1FB;border-radius:999px;padding:1px 7px}
+#invGate{position:fixed;inset:0;z-index:9999;background:var(--sea);display:grid;place-items:center;padding:20px;overflow-y:auto}#invGate[hidden]{display:none}#invGate .ig{background:var(--card);color:var(--ink);border-radius:18px;padding:22px 18px;width:min(100%,420px);text-align:center}#invGate img{border-radius:16px}#invGate textarea{width:100%;box-sizing:border-box;margin:8px 0}
 </style>
 </head>
 <body>
@@ -287,7 +290,7 @@ document.addEventListener('click',e=>{
     if(on&&!box.dataset.opt)return;
     $$('.chip',box).forEach(b=>b.setAttribute('aria-pressed','false'));
     if(!on)ch.setAttribute('aria-pressed','true');inp.value=on?'':ch.dataset.v;
-    if(box.dataset.name==='luna')box.dataset.touched='1';
+    box.dataset.touched='1';delete box.dataset.auto;const af=box.closest('.field');if(af)af.classList.remove('autof');
     clearErr(box);return}
   const sg=e.target.closest('.sugg .chip');
   if(sg){const cb=sg.closest('.combo'),inp=$('input',cb);inp.value=sg.dataset.v;fillSugg(cb);clearErr(cb);inp.dispatchEvent(new Event('change',{bubbles:true}));return}
@@ -310,9 +313,10 @@ function setErr(form,errs){$$('.err',form).forEach(x=>x.textContent='');let firs
 function setTipo(f,t){$('[name=tipo]',f).value=t;$$('.seg button[data-tipo]',f).forEach(b=>b.setAttribute('aria-pressed',b.dataset.tipo===t));
   $('[data-box=senuelo]',f).hidden=t!=='senuelo';$('[data-box=cebo]',f).hidden=t!=='cebo';clearErr($('[data-f=arte]',f))}
 
-function jForm(j={}){
+function jForm(j={},o={}){
   const m=moon(j.fecha||today());
   const extra=j.viento||j.fuerzaViento||j.notas;
+  if(o.nuevo)return jFormNuevo(j);
   return `<form class="jform" novalidate>
   <div class="row">${field('fecha','Fecha',`<input type="date" name="fecha" max="${today()}" value="${esc(j.fecha||today())}">`,{req:1})}
   ${field('lugar','Lugar',combo('lugar','lugar',j.lugar,'¿Dónde pescáis?'),{req:1})}</div>
@@ -320,6 +324,9 @@ function jForm(j={}){
   ${field('momento','Momento',chips('momento',MOMENTOS,j.momento),{req:1})}
   ${field('tiempo','El tiempo',chips('tiempo',TIEMPOS,j.tiempo,{ico:1}),{req:1})}
   ${field('luna','Luna',chips('luna',LUNAS,j.id?j.luna:(j.luna||m.v),{ico:1}),{req:1,hint:m?m.t+(j.id?'':' · ya marcada, cámbiala si quieres'):'',hid:'lunaHint'})}
+  <div class="row">${field('horaInicio','Hora de inicio',`<input type="time" name="horaInicio" value="${esc(j.horaInicio??(!j.id&&(j.fecha||today())===today()?nowHM():''))}">`,{opt:1})}
+  ${field('horaFin','Hora de fin',`<input type="time" name="horaFin" value="${esc(j.horaFin||'')}">`,{opt:1,hint:j.id?'':'Se pone sola al pulsar «Terminar» si la dejas vacía.'})}</div>
+  ${field('pos','Posición',`<input type="hidden" name="lat" value="${j.lat??''}"><input type="hidden" name="lon" value="${j.lon??''}"><div class="geo"><button class="btn ghost" type="button" data-geo>📍 Guardar mi posición</button><span class="hint" data-geotxt>${j.lat!=null?posTxt(j.lat,j.lon):'Sin posición'}</span></div><div class="geo"><button class="btn ghost" type="button" data-cond>☁️ Rellenar condiciones</button><span class="hint" data-condtxt></span></div>`,{opt:1,hint:'Con la posición se rellenan solos el tiempo, la temperatura, el viento y el momento del mar; puedes cambiarlos.'})}
   <div class="row">${field('temperatura','Temperatura (°C)',`<input type="text" name="temperatura" inputmode="decimal" autocomplete="off" value="${esc(dec(j.temperatura))}" placeholder="—">`,{opt:1})}</div>
   ${field('momentoMar','Momento del mar',chips('momentoMar',MAR,j.momentoMar,{opt:1}),{opt:1})}
   <details ${extra?'open':''}><summary>Viento y notas</summary>
@@ -327,17 +334,183 @@ function jForm(j={}){
   ${field('fuerzaViento','Fuerza del viento',chips('fuerzaViento',FUERZAS,j.fuerzaViento,{opt:1}),{opt:1})}
   ${field('notas','Notas de la jornada',`<textarea name="notas">${esc(j.notas||'')}</textarea>`,{opt:1})}
   </details></form>`}
+/* Al crear: solo lo que no se puede saber solo. Momento, luna, tiempo, temperatura,
+   viento y momento del mar se guardan automáticamente y se cambian en «Editar». */
+function jFormNuevo(j){
+  const hi=j.horaInicio??((j.fecha||today())===today()?nowHM():'');
+  return `<form class="jform" novalidate data-nuevo="1">
+  <div class="row">${field('fecha','Fecha',`<input type="date" name="fecha" max="${today()}" value="${esc(j.fecha||today())}">`,{req:1})}
+  ${field('lugar','Lugar',combo('lugar','lugar',j.lugar,'¿Dónde pescáis?'),{req:1})}</div>
+  ${field('entorno','Entorno',chips('entorno',ENTORNOS,j.entorno),{req:1})}
+  <div class="row">${field('horaInicio','Hora de inicio',`<input type="time" name="horaInicio" value="${esc(hi)}">`,{opt:1,hint:'Con ella se calcula el momento del día.'})}
+  ${field('horaFin','Hora de fin',`<input type="time" name="horaFin" value="${esc(j.horaFin||'')}">`,{opt:1,hint:'Se pone sola al pulsar «Terminar».'})}</div>
+  ${field('pos','Posición',`<input type="hidden" name="lat" value="${j.lat??''}"><input type="hidden" name="lon" value="${j.lon??''}"><div class="geo"><button class="btn ghost" type="button" data-geo>📍 Guardar mi posición</button><span class="hint" data-geotxt>${j.lat!=null?posTxt(j.lat,j.lon):'Sin posición'}</span></div>`,{opt:1,hint:'Hace falta para guardar solos el tiempo, el viento y la marea.'})}
+  <details ${j.notas?'open':''}><summary>Notas</summary>${field('notas','Notas de la jornada',`<textarea name="notas">${esc(j.notas||'')}</textarea>`,{opt:1})}</details>
+  <p class="hint autonote">☁️ El momento, la luna, el tiempo, la temperatura, el viento y el momento del mar se guardan solos al empezar. Puedes cambiarlos después en «Editar».</p>
+  </form>`}
 function readJ(form,base={}){
+  if(form.dataset.nuevo)return readJNuevo(form,base);
   const d=Object.fromEntries(new FormData(form));const e={};
   ['fecha','lugar','entorno','momento','tiempo','luna'].forEach(k=>{if(!String(d[k]||'').trim())e[k]='Obligatorio'});
   if(d.fecha&&d.fecha>today())e.fecha='La fecha no puede ser futura';
   if(!setErr(form,e))return null;
   const t=num(d.temperatura,1);if(t!=null&&(isNaN(t)||t<-30||t>50))e.temperatura='Temperatura no válida';if(!setErr(form,e))return null;
   return{...base,id:base.id||uid('j'),fecha:d.fecha,lugar:d.lugar.trim(),entorno:d.entorno,momento:d.momento,tiempo:d.tiempo,luna:d.luna,
-    temperatura:t,momentoMar:d.momentoMar||null,viento:d.viento||null,fuerzaViento:d.fuerzaViento||null,notas:d.notas.trim()||null}}
+    temperatura:t,momentoMar:d.momentoMar||null,viento:d.viento||null,fuerzaViento:d.fuerzaViento||null,notas:d.notas.trim()||null,
+    horaInicio:hm(d.horaInicio),horaFin:hm(d.horaFin),lat:coord(d.lat,90),lon:coord(d.lon,180)}}
+function readJNuevo(form,base={}){
+  const d=Object.fromEntries(new FormData(form));const e={};
+  ['fecha','lugar','entorno'].forEach(k=>{if(!String(d[k]||'').trim())e[k]='Obligatorio'});
+  if(d.fecha&&d.fecha>today())e.fecha='La fecha no puede ser futura';
+  if(!setErr(form,e))return null;
+  const lat=coord(d.lat,90),lon=coord(d.lon,180),hi=hm(d.horaInicio),sun=sunMin(d.fecha,lat??GAL.lat,lon??GAL.lon);
+  const mo=moon(d.fecha);
+  return{...base,id:base.id||uid('j'),fecha:d.fecha,lugar:d.lugar.trim(),entorno:d.entorno,
+    momento:momentoDe(hmMin(hi),sun.sr,sun.ss),luna:mo?mo.v:null,tiempo:null,temperatura:null,momentoMar:null,viento:null,fuerzaViento:null,
+    notas:(d.notas||'').trim()||null,horaInicio:hi,horaFin:hm(d.horaFin),lat,lon}}
+/* Hora y posición de la jornada (para cruzarla con la previsión de Pesca Galicia) */
+function nowHM(){const d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+const hm=v=>/^\d{2}:\d{2}$/.test(String(v||''))?v:null;
+const coord=(v,max)=>{const n=parseFloat(v);return isFinite(n)&&Math.abs(n)<=max?Math.round(n*1e5)/1e5:null};
+const posTxt=(la,lo)=>`${(+la).toFixed(4)}, ${(+lo).toFixed(4)}`;
+function setPos(form,la,lo,txt){$('[name=lat]',form).value=la??'';$('[name=lon]',form).value=lo??'';$('[data-geotxt]',form).textContent=txt}
+/* ---------- Condiciones automáticas (Open-Meteo, sin clave) ----------
+   Rellena tiempo, temperatura, viento, fuerza, momento y momento del mar
+   para la posición, la fecha y la hora de la jornada. Solo toca campos
+   vacíos o rellenados antes por ella misma: lo que cambies a mano se respeta. */
+const GAL={lat:42.9,lon:-8.5};                  // centro de Galicia, si no hay posición (solo para el sol)
+const TIDE_OFF=30;                              // min: el modelo global adelanta la marea (igual que Pesca Galicia)
+function sunMin(ymd,lat,lon){                   // salida y puesta del sol en minutos del día (hora del móvil)
+  const[y,m,d]=ymd.split('-').map(Number),r=Math.PI/180,J=Date.UTC(y,m-1,d,12)/864e5+2440587.5,n=Math.round(J-2451545+0.0008);
+  const Js=n-lon/360,M=(357.5291+0.98560028*Js)%360,C=1.9148*Math.sin(M*r)+0.02*Math.sin(2*M*r)+0.0003*Math.sin(3*M*r);
+  const L=(M+C+282.9372)%360,Jt=2451545+Js+0.0053*Math.sin(M*r)-0.0069*Math.sin(2*L*r),dec=Math.asin(Math.sin(L*r)*Math.sin(23.44*r));
+  const w=Math.acos((Math.sin(-0.833*r)-Math.sin(lat*r)*Math.sin(dec))/(Math.cos(lat*r)*Math.cos(dec)))/r;
+  const mm=j=>{const t=new Date((j-2440587.5)*864e5);return t.getHours()*60+t.getMinutes()};return{sr:mm(Jt-w/360),ss:mm(Jt+w/360)}}
+const hmMin=s=>{const m=/^(\d{2}):(\d{2})$/.exec(s||'');return m?+m[1]*60+ +m[2]:null};
+function momentoDe(min,sr,ss){if(min==null)return null;
+  if(Math.abs(min-sr)<=60)return 'Amanecer';if(Math.abs(min-ss)<=60)return 'Anochecer';
+  if(min<sr)return 'Noche 2ª parte';if(min>ss)return 'Noche 1ª parte';
+  return min<720?'Media mañana':min<900?'Mediodía':'Media tarde'}
+function tiempoDe(code,cloud){if([45,48].includes(code))return 'Niebla';if(code>=51)return 'Lluvioso';
+  return cloud==null?null:cloud<25?'Despejado':cloud<75?'Nubes y claros':'Cubierto'}
+const fuerzaDe=v=>v==null?null:v<2?'Nada':v<20?'Flojo':v<29?'Moderado':v<50?'Fuerte':'Muy fuerte';
+const vientoDe=deg=>deg==null?null:VIENTOS[Math.round((((deg%360)+360)%360)/45)%8];
+async function omJSON(path,params){const q=new URLSearchParams(params).toString();
+  const go=async u=>{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(u,{signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}};
+  try{return await go(`https://${path==='marine'?'marine-api':'api'}.open-meteo.com/v1/${path==='marine'?'marine':'forecast'}?${q}`)}
+  catch(e){if(path==='marine')throw e;return go(`https://historical-forecast-api.open-meteo.com/v1/forecast?${q}`)}} // más de ~3 meses atrás
+const addD=(ymd,n)=>{const[y,m,d]=ymd.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)};
+/** Pleamares y bajamares del nivel del mar horario (ajuste parabólico), en minutos desde las 00:00 del día */
+function mareasDe(times,vals,ymd){const base=Date.UTC(...ymd.split('-').map((v,i)=>i===1?v-1:+v)),out=[];
+  for(let i=1;i<vals.length-1;i++){const a=vals[i-1],b=vals[i],c=vals[i+1];if(a==null||b==null||c==null)continue;
+    const hi=b>=a&&b>c,lo=b<=a&&b<c;if(!hi&&!lo)continue;const A=(a-2*b+c)/2,B=(c-a)/2,off=A?Math.max(-.5,Math.min(.5,-B/(2*A))):0;
+    const[dd,tt]=times[i].split('T'),[y,m,d]=dd.split('-').map(Number),[hh,mi]=tt.split(':').map(Number);
+    out.push({hi,min:(Date.UTC(y,m-1,d,hh,mi)-base)/60000+off*60+TIDE_OFF})}return out}
+function marDe(ex,min){if(!ex.length||min==null)return null;const e=ex.reduce((a,b)=>Math.abs(b.min-min)<Math.abs(a.min-min)?b:a),d=Math.abs(e.min-min);
+  return d<=60?`60' antes/después ${e.hi?'PLEAMAR':'BAJAMAR'}`:d<=120?`120' antes/después ${e.hi?'PLEAMAR':'BAJAMAR'}`:'En otro momento'}
+/** Pone un valor por defecto en un grupo de chips si está vacío o lo puso la app */
+function autoChip(form,name,val){const box=$(`.chips[data-name="${name}"]`,form);if(!box||val==null||box.dataset.touched)return false;
+  const inp=$('input',box);if(inp.value&&!box.dataset.auto)return false;
+  $$('.chip',box).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===val)));inp.value=val;box.dataset.auto='1';
+  const f=box.closest('.field');if(f){f.classList.add('autof');clearErr(f)}return true}
+function autoText(form,name,val){const i=$(`[name="${name}"]`,form);if(!i||val==null||i.dataset.touched)return false;if(i.value&&!i.dataset.auto)return false;
+  i.value=String(val).replace('.',',');i.dataset.auto='1';const f=i.closest('.field');if(f)f.classList.add('autof');return true}
+/** Tiempo, viento y marea de Open-Meteo para una fecha, minuto del día y posición */
+async function condsFor({fecha,min,lat,lon,entorno}){
+  const h=Math.min(23,Math.floor(min/60)),out={};
+  const[w,m]=await Promise.allSettled([
+    omJSON('forecast',{latitude:lat,longitude:lon,hourly:'temperature_2m,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m',wind_speed_unit:'kmh',timezone:'Europe/Madrid',start_date:fecha,end_date:fecha}),
+    ['Mar','Puerto'].includes(entorno)?omJSON('marine',{latitude:lat,longitude:lon,hourly:'sea_level_height_msl',timezone:'Europe/Madrid',start_date:addD(fecha,-1),end_date:addD(fecha,1),cell_selection:'sea'}):Promise.resolve(null)]);
+  out.ok=w.status==='fulfilled'&&!!w.value?.hourly;
+  if(out.ok){const H=w.value.hourly,v=k=>H[k]?.[h]??null;
+    out.tiempo=tiempoDe(v('weather_code'),v('cloud_cover'));
+    const t=v('temperature_2m');out.temperatura=t==null?null:Math.round(t*10)/10;
+    const ws=v('wind_speed_10m');out.fuerzaViento=fuerzaDe(ws);out.viento=ws!=null&&ws>=2?vientoDe(v('wind_direction_10m')):null}
+  if(m.status==='fulfilled'&&m.value?.hourly){const H=m.value.hourly;out.momentoMar=marDe(mareasDe(H.time||[],H.sea_level_height_msl||[],fecha),min)}
+  return out}
+/** Posición de la jornada o, si no tiene, la de otra jornada del mismo lugar */
+function posDe(j){if(j.lat!=null&&j.lon!=null)return{lat:j.lat,lon:j.lon};
+  const o=J().filter(x=>x.lat!=null&&x.id!==j.id&&norm(x.lugar)===norm(j.lugar)).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''))[0];
+  return o?{lat:o.lat,lon:o.lon,copiada:1}:null}
+/** Guarda solas las condiciones que falten en una jornada ya creada (sin tocar lo puesto a mano) */
+const fillQ=new Set();
+async function fillJornada(id,o={}){
+  let j=jById(id);if(!j||fillQ.has(id))return;
+  const pos=posDe(j),min=hmMin(j.horaInicio);
+  const falta=['tiempo','temperatura','fuerzaViento','viento','momentoMar'].some(k=>j[k]==null);
+  if(!pos||min==null||!falta||j.fecha>today()){if(o.manual)toast(!pos?'Sin posición: guarda la posición para rellenar el tiempo':min==null?'Falta la hora de inicio':'Ya estaba todo');return}
+  if(!navigator.onLine){pendFill(id,true);return}
+  fillQ.add(id);
+  try{const r=await condsFor({fecha:j.fecha,min,lat:pos.lat,lon:pos.lon,entorno:j.entorno});
+    j=jById(id);if(!j)return;
+    if(!r.ok){pendFill(id,true);return}
+    const done=[],nj={...j};
+    if(pos.copiada&&nj.lat==null){nj.lat=pos.lat;nj.lon=pos.lon}
+    [['tiempo','tiempo'],['temperatura','temperatura'],['fuerzaViento','fuerza del viento'],['viento','viento'],['momentoMar','momento del mar']].forEach(([k,l])=>{if(nj[k]==null&&r[k]!=null){nj[k]=r[k];done.push(l)}});
+    pendFill(id,false);
+    if(done.length){put('jornadas',nj);render();toast(`Guardado solo: ${done.join(', ')}. Cámbialo en «Editar» si no fue así.`)}}
+  finally{fillQ.delete(id)}}
+/* Jornadas a las que falta rellenar el tiempo (sin conexión al crearlas): se reintenta al volver la cobertura */
+function pendFill(id,add){const a=new Set(st.fillPend||[]);add?a.add(id):a.delete(id);st.fillPend=[...a];saveSt()}
+function retryFills(){if(!navigator.onLine)return;(st.fillPend||[]).forEach(id=>fillJornada(id))}
+addEventListener('online',retryFills);
+let condSeq=0;
+async function autoCond(form,o={}){
+  if(!$('.chips[data-name="tiempo"]',form))return;   // formulario corto de jornada nueva: se rellena al guardar
+  const g=n=>$(`[name="${n}"]`,form)?.value||'',txt=$('[data-condtxt]',form);
+  const fecha=g('fecha'),lat=parseFloat(g('lat')),lon=parseFloat(g('lon')),hasPos=isFinite(lat)&&isFinite(lon);
+  if(!fecha)return;
+  const sun=sunMin(fecha,hasPos?lat:GAL.lat,hasPos?lon:GAL.lon);
+  let min=hmMin(g('horaInicio'));if(min==null&&fecha===today()){const n=new Date();min=n.getHours()*60+n.getMinutes()}
+  const done=[];
+  if(autoChip(form,'momento',momentoDe(min,sun.sr,sun.ss)))done.push('momento');
+  if(min==null){const M=g('momento');if(M){const mid={'Amanecer':sun.sr,'Media mañana':(sun.sr+720)/2,'Mediodía':780,'Media tarde':(900+sun.ss)/2,'Anochecer':sun.ss,'Noche 1ª parte':(sun.ss+1440)/2,'Noche 2ª parte':sun.sr/2}[M];if(mid!=null)min=Math.round(mid)}}
+  if(!hasPos){if(txt)txt.textContent=done.length?'Momento calculado por la hora. Guarda la posición para rellenar el resto.':'Guarda la posición para rellenar tiempo, viento y marea.';return}
+  if(min==null){if(txt)txt.textContent='Pon la hora de inicio o el momento para rellenar las condiciones.';return}
+  if(fecha>today()){return}
+  if(!navigator.onLine){if(txt)txt.textContent='Sin conexión: rellena las condiciones a mano.';return}
+  const seq=++condSeq;if(txt)txt.textContent='Buscando las condiciones…';
+  const h=Math.min(23,Math.floor(min/60)),entorno=g('entorno');
+  const[w,m]=await Promise.allSettled([
+    omJSON('forecast',{latitude:lat,longitude:lon,hourly:'temperature_2m,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m',wind_speed_unit:'kmh',timezone:'Europe/Madrid',start_date:fecha,end_date:fecha}),
+    ['Mar','Puerto'].includes(entorno)?omJSON('marine',{latitude:lat,longitude:lon,hourly:'sea_level_height_msl',timezone:'Europe/Madrid',start_date:addD(fecha,-1),end_date:addD(fecha,1),cell_selection:'sea'}):Promise.resolve(null)]);
+  if(seq!==condSeq||!form.isConnected)return;   // ya hay otra petición más nueva o el formulario se cerró
+  if(w.status==='fulfilled'&&w.value?.hourly){const H=w.value.hourly,v=k=>H[k]?.[h]??null;
+    if(autoChip(form,'tiempo',tiempoDe(v('weather_code'),v('cloud_cover'))))done.push('tiempo');
+    const t=v('temperature_2m');if(t!=null&&autoText(form,'temperatura',Math.round(t*10)/10))done.push('temperatura');
+    const ws=v('wind_speed_10m');
+    if(autoChip(form,'fuerzaViento',fuerzaDe(ws)))done.push('fuerza del viento');
+    if(ws!=null&&ws>=2&&autoChip(form,'viento',vientoDe(v('wind_direction_10m'))))done.push('viento');
+    const det=$('details',form);if(det&&(done.includes('viento')||done.includes('fuerza del viento')))det.open=true}
+  if(m.status==='fulfilled'&&m.value?.hourly){const H=m.value.hourly;
+    if(autoChip(form,'momentoMar',marDe(mareasDe(H.time||[],H.sea_level_height_msl||[],fecha),min)))done.push('momento del mar')}
+  if(txt)txt.textContent=w.status==='rejected'?'No se pudo descargar el tiempo: rellénalo a mano.'
+    :done.length?`Rellenado para las ${String(Math.floor(min/60)).padStart(2,'0')}:${String(min%60).padStart(2,'0')} (Open-Meteo): ${done.join(', ')}. Cámbialo si no fue así.`
+    :'Las condiciones ya estaban puestas.'}
+function hookCond(form){
+  const b=$('[data-cond]',form);if(b)b.onclick=()=>autoCond(form,{manual:1});
+  const t=$('[name=temperatura]',form);if(t)t.addEventListener('input',()=>{t.dataset.touched='1';delete t.dataset.auto;t.closest('.field')?.classList.remove('autof')});
+  let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(()=>autoCond(form),400)};
+  ['fecha','horaInicio'].forEach(n=>$(`[name="${n}"]`,form)?.addEventListener('change',later));
+  form.addEventListener('click',e=>{if(e.target.closest('.chips[data-name="entorno"] .chip,.chips[data-name="momento"] .chip'))later()});
+  if($('.chips[data-name="tiempo"]',form))later();   // editar: rellena solo lo que esté vacío
+  // Jornada nueva: si el móvil ya dio permiso de ubicación, la posición se toma sola
+  if(form.dataset.nuevo&&!$('[name=lat]',form).value&&navigator.permissions?.query)
+    navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted'&&form.isConnected&&!$('[name=lat]',form).value)$('[data-geo]',form)?.click()}).catch(()=>{})}
+function hookGeo(form){
+  const b=$('[data-geo]',form);if(!b)return;
+  b.onclick=()=>{if(!navigator.geolocation){toast('Este móvil no da la posición');return}
+    $('[data-geotxt]',form).textContent='Buscando…';
+    navigator.geolocation.getCurrentPosition(p=>{setPos(form,coord(p.coords.latitude,90),coord(p.coords.longitude,180),posTxt(p.coords.latitude,p.coords.longitude)+` (±${Math.round(p.coords.accuracy)} m)`);autoCond(form)},
+      e=>{$('[data-geotxt]',form).textContent=$('[name=lat]',form).value?posTxt($('[name=lat]',form).value,$('[name=lon]',form).value):'Sin posición';toast(e.code===1?'Sin permiso de ubicación':'No se pudo obtener la posición')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
+  // Mismo lugar que otra jornada con posición: se copia
+  const li=$('[name=lugar]',form);if(li)li.addEventListener('change',()=>{if($('[name=lat]',form).value)return;
+    const o=J().filter(x=>x.lat!=null&&norm(x.lugar)===norm(li.value)).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''))[0];
+    if(o){setPos(form,o.lat,o.lon,posTxt(o.lat,o.lon)+' (de otra jornada en este lugar)');autoCond(form)}})}
 function hookJ(form){
+  hookGeo(form);hookCond(form);
   const di=$('[name=fecha]',form),lb=$('[data-name=luna]',form),ed=!!form.dataset.edit;
-  di.addEventListener('change',()=>{if(di.value>today())$('[data-f=fecha] .err',form).textContent='La fecha no puede ser futura';const m=moon(di.value);if(!m)return;$('#lunaHint',form).textContent=m.t;
+  di.addEventListener('change',()=>{if(di.value>today())$('[data-f=fecha] .err',form).textContent='La fecha no puede ser futura';const m=moon(di.value);if(!m||!lb)return;$('#lunaHint',form).textContent=m.t;
     if(!lb.dataset.touched&&!ed){$$('.chip',lb).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m.v));$('input',lb).value=m.v}});
   wire(form)}
 
@@ -390,7 +563,7 @@ function editJ(j){const s=openSheet('Editar jornada',jForm(j)+`<div class="btns"
   $('[data-d]',s).onclick=async()=>{closeSheet();const n=C().filter(c=>c.jornadaId===j.id).length;if(await ask(`Se borrará la jornada y sus ${n} capturas.`))delJ(j.id)}}
 
 /* ---------- vista Pescar ---------- */
-const jTags=j=>[j.entorno,j.momento,j.tiempo&&`${ICO[j.tiempo]||''}${esc(j.tiempo)}`,j.luna&&`${ICO[j.luna]||''}${esc(j.luna==='Otra'?'Luna: otra':j.luna)}`,j.temperatura!=null&&`${j.temperatura} °C`,j.momentoMar,j.viento&&'Viento '+j.viento,j.fuerzaViento&&'Viento: '+j.fuerzaViento].filter(Boolean).map(t=>`<span class="tag">${t.includes('<svg')?t:esc(t)}</span>`).join('');
+const jTags=j=>[j.entorno,j.momento,(j.horaInicio||j.horaFin)&&`${j.horaInicio||'?'}–${j.horaFin||'?'}`,j.lat!=null&&'📍 Con posición',j.tiempo&&`${ICO[j.tiempo]||''}${esc(j.tiempo)}`,j.luna&&`${ICO[j.luna]||''}${esc(j.luna==='Otra'?'Luna: otra':j.luna)}`,j.temperatura!=null&&`${j.temperatura} °C`,j.momentoMar,j.viento&&'Viento '+j.viento,j.fuerzaViento&&'Viento: '+j.fuerzaViento].filter(Boolean).map(t=>`<span class="tag">${t.includes('<svg')?t:esc(t)}</span>`).join('');
 const capLine=c=>`<b>${esc(c.pez)}</b> · ${esc(c.quien)}<div>${[c.tamano,fP(c.pesoG),fL(c.longitudCm),c.cana,c.senuelo?'Señuelo: '+c.senuelo:'Cebo: '+c.cebo].filter(Boolean).map(esc).join(' · ')}</div>`;
 function capList(cs,opts={}){if(!cs.length)return `<p class="empty">Aún no hay capturas en esta jornada.</p>`;
   return `<ul class="caps">${cs.map(c=>`<li data-c="${esc(c.id)}"><span class="n">${c.cantidad}</span><div class="t">${capLine(c)}</div>${opts.dup?`<button class="ib" data-a="dup" title="Otra igual" aria-label="Repetir captura">+1</button>`:''}<button class="ib" data-a="edit" aria-label="Editar">${IC.edit}</button></li>`).join('')}</ul>`}
@@ -400,13 +573,17 @@ function renderPescar(){
   const v=$('#v-pescar'),a=st.active&&jById(st.active);
   if(!a){const rec=J().sort((x,y)=>(y.fecha||'').localeCompare(x.fecha||'')||(y.updatedAt-x.updatedAt)).slice(0,4);
     const pre=st.preJ||{},byR=capsBy();
-    v.innerHTML=`<h2>${pre.fecha?'Otro momento de la jornada':'Nueva jornada'}</h2><div class="card">${jForm(pre)}<button class="btn pri wide" id="startJ" type="button">Empezar a apuntar capturas</button></div>
+    v.innerHTML=`<h2>${pre.fecha?'Otro momento de la jornada':'Nueva jornada'}</h2><div class="card">${jForm(pre,{nuevo:1})}<button class="btn pri wide" id="startJ" type="button">Empezar a apuntar capturas</button><button class="btn wide" id="zeroJ" type="button" style="margin-top:8px">Guardar jornada sin capturas</button></div>
     ${rec.length?`<h3 style="margin-top:20px">O sigue en una jornada reciente</h3>${rec.map(j=>`<button class="jo" type="button" data-cont="${esc(j.id)}"><div class="d"><b>${pd(j.fecha)?.getDate()??'?'}</b><span>${fF(j.fecha,{month:'short'})}</span></div><div class="b"><div class="p">${esc(j.lugar||'Sin lugar')}${mBadge(faltan(j,byR.get(j.id)).n)}</div><div class="m">${esc([j.momento,j.entorno].filter(Boolean).join(' · '))}</div></div></button>`).join('')}`:''}`;
     const f=$('form',v);hookJ(f);
     $('#startJ').onclick=()=>{keepAlive();const r=readJ(f);if(!r)return;
-      const same=J().find(x=>x.fecha===r.fecha&&norm(x.lugar)===norm(r.lugar)&&x.momento===r.momento);
-      if(same){st.active=same.id;toast('Esa jornada ya existía: sigues en ella')}else{put('jornadas',r);st.active=r.id}
+      const same=r.momento&&J().find(x=>x.fecha===r.fecha&&norm(x.lugar)===norm(r.lugar)&&x.momento===r.momento);
+      if(same){st.active=same.id;toast('Esa jornada ya existía: sigues en ella')}else{put('jornadas',r);st.active=r.id;fillJornada(r.id)}
       st.preJ=null;saveSt();render();scrollTo(0,0)};
+    $('#zeroJ').onclick=()=>{keepAlive();const r=readJ(f);if(!r)return;
+      if(!r.horaFin&&r.fecha===today())r.horaFin=nowHM();
+      put('jornadas',r);fillJornada(r.id);st.preJ=null;saveSt();render();scrollTo(0,0);
+      toast('Jornada sin capturas guardada: también cuenta para las conclusiones')};
     $$('[data-cont]',v).forEach(b=>b.onclick=()=>{st.active=b.dataset.cont;saveSt();render();scrollTo(0,0)});
     return}
   const cs=C().filter(c=>c.jornadaId===a.id).sort((x,y)=>(y.createdAt||y.updatedAt)-(x.createdAt||x.updatedAt));
@@ -415,13 +592,14 @@ function renderPescar(){
   v.innerHTML=`<div class="card active"><div class="date">${fF(a.fecha,{weekday:'long',day:'numeric',month:'long'})}</div><div class="place">${esc(a.lugar||'Sin lugar')}</div><div class="tags">${jTags(a)}</div>
    <div class="btns"><button class="btn" id="eJ" type="button">${IC.edit} Editar</button><button class="btn" id="oM" type="button">Otro momento</button><button class="btn" id="fin" type="button">Terminar</button></div></div>
    <div class="grid2"><div class="card"><h3>Nueva captura</h3>${cForm(draft)}<button class="btn pri wide" id="saveC" type="button">Guardar captura</button></div>
-   <div class="card"><h3>Capturas de hoy <span class="muted small">· ${tot} piezas</span></h3>${capList(cs,{dup:1})}</div></div>`;
+   <div class="card"><h3>Capturas de hoy <span class="muted small">· ${tot} piezas</span></h3>${capList(cs,{dup:1})}${tot?'':'<p class="hint">Si no pescáis nada, pulsa «Terminar» igualmente: la salida sin capturas sirve para saber qué condiciones no funcionan.</p>'}</div></div>`;
   const f=$('.cform',v);wire(f);
   $('#saveC').onclick=()=>{keepAlive();const r=readC(f);if(!r)return;r.jornadaId=a.id;r.createdAt=Date.now();put('capturas',r);
     pendingRender=false;render();$('#v-pescar .cform').scrollIntoView({block:'start'});scrollBy(0,-80);toast(`${r.cantidad} × ${r.pez} guardado`)};
   $('#eJ').onclick=()=>editJ(a);
-  $('#oM').onclick=()=>{st.preJ={fecha:a.fecha,lugar:a.lugar,entorno:a.entorno,tiempo:a.tiempo,luna:a.luna,temperatura:a.temperatura,viento:a.viento,fuerzaViento:a.fuerzaViento};st.active=null;saveSt();render();scrollTo(0,0)};
-  $('#fin').onclick=()=>{st.active=null;saveSt();render();toast(`Jornada terminada: ${tot} piezas`)};
+  $('#oM').onclick=()=>{st.preJ={fecha:a.fecha,lugar:a.lugar,entorno:a.entorno,lat:a.lat,lon:a.lon};st.active=null;saveSt();render();scrollTo(0,0)};
+  $('#fin').onclick=()=>{if(!a.horaFin&&a.fecha===today()){a.horaFin=nowHM();put('jornadas',a)}
+    st.active=null;saveSt();render();toast(tot?`Jornada terminada: ${tot} piezas`:'Salida sin capturas guardada: también cuenta para las conclusiones')};
   bindCaps(v)}
 
 /* ---------- vista Jornadas ---------- */
@@ -626,9 +804,11 @@ function paintA(){
   $$('#acr .c',v).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;an.f=i<0?[]:an.f.slice(0,i);paintA()});
   const best=rs.filter(r=>r.c.pesoG!=null).sort((a,b)=>b.c.pesoG-a.c.pesoG)[0];
   const bj=groups(rs,'fecha').length?(()=>{const m=new Map();rs.forEach(r=>{const o=m.get(r.j.id)||{j:r.j,n:0};o.n+=r.c.cantidad;m.set(r.j.id,o)});return[...m.values()].sort((a,b)=>b.n-a.n)[0]})():null;
+  // Salidas sin capturas del periodo (solo sin filtros de captura ni búsqueda: no tienen pez, persona, cebo…)
+  const conC=new Set(C().map(c=>c.jornadaId)),zj=an.f.length||an.q.trim()?0:J().filter(j=>!conC.has(j.id)&&(!an.from||j.fecha>=an.from)&&(!an.to||j.fecha<=an.to)).length;
   const sp=new Set(rs.map(r=>r.c.pez)).size,longest=rs.filter(r=>r.c.longitudCm!=null).sort((a,b)=>b.c.longitudCm-a.c.longitudCm)[0];
   $('#ak',v).innerHTML=`<div class="kpi"><b>${fN(A.piezas)}</b><span>piezas en ${fN(A.capturas)} registros</span></div>
-   <div class="kpi"><b>${fN(A.jornadas)}</b><span>jornadas</span><small>${A.jornadas?(A.piezas/A.jornadas).toLocaleString('es-ES',{maximumFractionDigits:1}):0} piezas por jornada</small></div>
+   <div class="kpi"><b>${fN(A.jornadas+zj)}</b><span>jornadas</span><small>${A.jornadas+zj?(A.piezas/(A.jornadas+zj)).toLocaleString('es-ES',{maximumFractionDigits:1}):0} piezas por jornada${zj?` · ${fN(zj)} sin capturas`:''}</small></div>
    <div class="kpi"><b>${sp}</b><span>especies</span></div>
    <div class="kpi"><b>${fP(A.peso)||'—'}</b><span>peso total anotado</span><small>${fN(A.pn)} de ${fN(A.piezas)} piezas con peso</small></div>
    <div class="kpi"><b>${best?fP(best.c.pesoG):'—'}</b><span>mayor pieza</span><small>${best?esc(`${best.c.pez} · ${best.c.quien} · ${fF(best.j.fecha,{day:'numeric',month:'short',year:'2-digit'})}`):''}</small></div>
@@ -729,9 +909,12 @@ addEventListener('online',()=>{paintPill();sync(false)});addEventListener('offli
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});
 
 /* ---------- export / import ---------- */
-function csv(){const H=['Fecha','Lugar','Momento','El tiempo','Luna','Temperatura','Momento del mar','Entorno','Viento','Fuerza viento','Notas jornada','Quien','Pez','Cantidad','Tamaño pez','Peso (g)','Longitud (cm)','Caña','Señuelo','Cebo','Detalle'];
+function csv(){const H=['Fecha','Lugar','Momento','El tiempo','Luna','Temperatura','Momento del mar','Entorno','Viento','Fuerza viento','Notas jornada','Quien','Pez','Cantidad','Tamaño pez','Peso (g)','Longitud (cm)','Caña','Señuelo','Cebo','Detalle','Hora inicio','Hora fin','Latitud','Longitud','Hora captura'];
   const q=v=>{v=v==null?'':String(v);return/[",\n;]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
-  return '﻿'+[H,...rowsAll().sort((a,b)=>(a.j.fecha||'').localeCompare(b.j.fecha||'')).map(({j,c})=>[j.fecha,j.lugar,j.momento,j.tiempo,j.luna,j.temperatura,j.momentoMar,j.entorno,j.viento,j.fuerzaViento,j.notas,c.quien,c.pez,c.cantidad,c.tamano,c.pesoG,c.longitudCm,c.cana,c.senuelo,c.cebo,c.detalle])].map(r=>r.map(q).join(',')).join('\n')}
+  const conC=new Set(C().map(c=>c.jornadaId)),vacias=J().filter(j=>!conC.has(j.id)).map(j=>({j,c:{}}));   // salidas sin capturas: una fila sin pez
+  return '﻿'+[H,...[...rowsAll(),...vacias].sort((a,b)=>(a.j.fecha||'').localeCompare(b.j.fecha||'')).map(({j,c})=>[j.fecha,j.lugar,j.momento,j.tiempo,j.luna,j.temperatura,j.momentoMar,j.entorno,j.viento,j.fuerzaViento,j.notas,c.quien,c.pez,c.cantidad,c.tamano,c.pesoG,c.longitudCm,c.cana,c.senuelo,c.cebo,c.detalle,j.horaInicio,j.horaFin,j.lat,j.lon,c.id?capHM(c,j):null])].map(r=>r.map(q).join(',')).join('\n')}
+/* Hora de la captura: la del registro, si se apuntó el mismo día de la jornada */
+function capHM(c,j){if(!c.createdAt)return null;const d=new Date(c.createdAt),f=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return f===j.fecha?`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:null}
 function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Este navegador no permite descargar aquí')}}
 
 /* ---------- vista Datos ---------- */
@@ -777,7 +960,48 @@ function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'pescar';$$('.vie
 function render(){VIEWS[cur]();paintPill();paintNav();const a=st.active&&jById(st.active);$('#sub').textContent=a?`Pescando en ${a.lugar}`:'Cuaderno de capturas'}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
-load();route();
+/* ---------- Invitaciones ----------
+   Las crea y las anula el dueño desde Pesca Galicia (Ajustes → Invitaciones).
+   Esta app lee el mismo invitaciones.json (llave pública + anuladas) del
+   repositorio de Pesca Galicia, en el mismo dominio github.io, y comprueba
+   la firma de la invitación en el móvil. Sin ese fichero, la app está abierta. */
+const INV_FILE='/pesca_galicia/invitaciones.json';   // cambia la ruta si el repositorio de Pesca Galicia se llama distinto
+const INVK={token:'lqhp.invite',pgToken:'pg.invite',pub:'lqhp.invPub',rev:'lqhp.invRevoked',admin:'pg.invAdmin'};
+const invG=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const invS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+const invTok=t=>{t=String(t||'').trim();const m=t.match(/[#&?]inv=([A-Za-z0-9_\-.]+)/);if(m)return m[1];return/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t)?t:null};
+async function invVerify(tok,pub,rev){try{const[p,sg]=tok.split('.');
+  const k=await crypto.subtle.importKey('jwk',pub,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,unb64(sg),new TextEncoder().encode(p)))return{ok:false,why:'Esta invitación no es válida.'};
+  const d=JSON.parse(new TextDecoder().decode(unb64(p)));
+  if(d.a!=='ambas'&&d.a!=='lq')return{ok:false,why:'Esta invitación es solo para Pesca Galicia.'};
+  if((rev||[]).includes(d.id))return{ok:false,why:'Esta invitación se ha anulado. Pide otra a quien te la envió.'};
+  if(d.x&&d.x<today())return{ok:false,why:`Esta invitación caducó el ${d.x.split('-').reverse().join('/')}.`};
+  return{ok:true,d}}catch(e){return{ok:false,why:'El código de invitación está incompleto o mal copiado.'}}}
+async function invConfig(){try{const r=await fetch(INV_FILE,{cache:'no-cache'});if(r.status===404)return{pub:null,rev:[]};if(!r.ok)throw 0;
+  const j=await r.json();invS(INVK.pub,j.clavePublica||null);invS(INVK.rev,j.revocadas||[]);return{pub:j.clavePublica||null,rev:j.revocadas||[]}}
+  catch(e){return{pub:invG(INVK.pub),rev:invG(INVK.rev)||[]}}}
+function invGate(show,msg=''){let g=$('#invGate');
+  if(!show){if(g)g.hidden=true;return}
+  if(!g){g=document.createElement('div');g.id='invGate';
+    g.innerHTML=`<div class="ig"><img src="icon-192.png" alt="" width="72" height="72"><h2>Lo que hemos pescado es privada</h2><p>Para usarla necesitas una invitación. Abre el enlace o escanea el código QR que te enviaron, o pega aquí el código.</p><textarea id="igc" rows="3" placeholder="Pega aquí el enlace o el código"></textarea><p class="err" id="igm"></p><button class="btn pri wide" id="igo" type="button">Entrar</button></div>`;
+    document.body.appendChild(g);$('#igo').onclick=async()=>{const t=invTok($('#igc').value);if(!t){$('#igm').textContent='Eso no parece un enlace ni un código de invitación.';return}invS(INVK.token,t);await invCheck()}}
+  $('#igm').textContent=msg;g.hidden=false}
+async function invCheck(){
+  const fromUrl=invTok(location.hash);if(fromUrl){invS(INVK.token,fromUrl);history.replaceState(null,'',location.pathname+location.search)}
+  const c=await invConfig();if(!c.pub)return invGate(false);
+  const ad=invG(INVK.admin);if(ad&&JSON.stringify(ad.pub)===JSON.stringify(c.pub))return invGate(false);   // el dueño
+  let last='';
+  for(const k of[INVK.token,INVK.pgToken]){const t=invG(k);if(!t)continue;const r=await invVerify(t,c.pub,c.rev);
+    if(r.ok){if(k!==INVK.token)invS(INVK.token,t);invGate(false);if(fromUrl)toast(`Bienvenido${r.d.n?', '+r.d.n:''}`);return}
+    if(k===INVK.token){invS(INVK.token,null);last=r.why}}
+  invGate(true,last)}
+{const p=invG(INVK.pub),ad=invG(INVK.admin);if(p&&!invG(INVK.token)&&!invG(INVK.pgToken)&&!invTok(location.hash)&&!(ad&&JSON.stringify(ad.pub)===JSON.stringify(p)))invGate(true)}
+invCheck();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.onLine)invCheck()});
+
+load();route();retryFills();
 if(st.clientId&&navigator.onLine)loadGis().catch(()=>{});
 if(tokOk()&&pending())sync(false);
 if('serviceWorker'in navigator&&location.protocol!=='file:'&&window.top===window){
