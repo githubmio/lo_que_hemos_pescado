@@ -165,7 +165,7 @@ nav.tabs .nb:empty{display:none}
 .geo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.geo .btn{flex:none}
 .field.autof .lbl::after{content:'auto';margin-left:6px;font-size:11px;font-weight:700;color:#0057B8;background:#E7F1FB;border-radius:999px;padding:1px 7px}
 #invGate{position:fixed;inset:0;z-index:9999;background:var(--sea);display:grid;place-items:center;padding:20px;overflow-y:auto}#invGate[hidden]{display:none}#invGate .ig{background:var(--card);color:var(--ink);border-radius:18px;padding:22px 18px;width:min(100%,420px);text-align:center}#invGate img{border-radius:16px}#invGate textarea{width:100%;box-sizing:border-box;margin:8px 0}
-.mar3{display:grid;gap:8px}.mmin{display:inline-flex;align-items:center;gap:8px;font-weight:700}.mmin input{width:110px}[data-solomar][hidden],[data-solocosta][hidden]{display:none}[data-orisel]{height:44px;border-radius:12px;border:2px solid var(--line,#ccc);padding:0 10px;font:inherit;background:var(--card,#fff)}
+.mar3{display:grid;gap:8px}.mmin{display:inline-flex;align-items:center;gap:8px;font-weight:700}.mmin input{width:110px}[data-solomar][hidden],[data-solocosta][hidden]{display:none}.chips[data-multi] .chip::before{content:'+';margin-right:6px;font-weight:800;opacity:.55}.chips[data-multi] .chip[aria-pressed=true]::before{content:'✓';opacity:1}[data-orisel]{height:44px;border-radius:12px;border:2px solid var(--line,#ccc);padding:0 10px;font:inherit;background:var(--card,#fff)}
 </style>
 </head>
 <body>
@@ -199,7 +199,7 @@ nav.tabs .nb:empty{display:none}
 <script>
 {
 const SEED = /*__SEED__*/null;
-const VERSION='15 (14 dic 2026)';   // mismo número que V en sw.js (lqhp-v15): cámbialos juntos
+const VERSION='16 (14 dic 2026)';   // mismo número que V en sw.js (lqhp-v16): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -377,7 +377,7 @@ function jForm(j={},o={}){
   <div class="row">${field('fecha','Fecha',`<input type="date" name="fecha" max="${today()}" value="${esc(j.fecha||today())}">`,{req:1})}
   ${field('lugar','Lugar',combo('lugar','lugar',j.lugar,'¿Dónde pescáis?'),{req:1})}</div>
   ${field('entorno','Entorno',chips('entorno',ENTORNOS,j.entorno),{req:1})}
-  ${field('tipoPesca','Tipo de pesca',`<div data-tipos data-e="${esc(j.entorno||'')}">${tiposChips(j.entorno,j.tipoPesca)}</div>`,{opt:1,hint:'Marca todos los que hicisteis, pescarais algo o no.'})}
+  ${field('tipoPesca','Tipo de pesca (puedes marcar varios)',`<div data-tipos data-e="${esc(j.entorno||'')}">${tiposChips(j.entorno,j.tipoPesca)}</div>`,{opt:1,hint:'Toca cada uno que hicisteis, pescarais algo o no. Vuelve a tocarlo para quitarlo.'})}
   ${field('momento','Momento',chips('momento',MOMENTOS,j.momento),{req:1})}
   ${field('tiempo','El tiempo',chips('tiempo',TIEMPOS,j.tiempo,{ico:1}),{req:1})}
   ${field('luna','Luna (% iluminada)',`<input type="number" name="luna" min="0" max="100" step="1" inputmode="numeric" value="${j.luna??lunaPct(j.fecha||today())??''}">`,{req:1,hint:(m?m.t+' · ':'')+'calculada por la fecha',hid:'lunaHint'})}
@@ -803,7 +803,7 @@ function rvJField(k,j){const m=moon(j.fecha),O={opt:1};
    case 'momentoMar':return marField(j);
    case 'vientoCosta':return field('vientoCosta','Viento respecto a la costa',chips('vientoCosta',COSTA,'',O),{hint:'Con la dirección del viento y hacia dónde miras al mar.'});
    case 'viento':return field('viento','Dirección del viento',chips('viento',VIENTOS,'',O));
-   case 'tipoPesca':return field('tipoPesca','Tipo de pesca',tiposChips(j.entorno,''));
+   case 'tipoPesca':return field('tipoPesca','Tipo de pesca (puedes marcar varios)',tiposChips(j.entorno,''));
    case 'fuerzaViento':return field('fuerzaViento','Fuerza del viento',chips('fuerzaViento',FUERZAS,'',O));
   }return ''}
 function rvCField(k){
