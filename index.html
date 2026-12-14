@@ -971,13 +971,14 @@ const invG=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return nu
 const invS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
 const invTok=t=>{t=String(t||'').trim();const m=t.match(/[#&?]inv=([A-Za-z0-9_\-.]+)/);if(m)return m[1];return/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t)?t:null};
-async function invVerify(tok,pub,rev){try{const[p,sg]=tok.split('.');
+async function invVerify(tok,pub,rev,act){try{const[p,sg]=tok.split('.');
   const k=await crypto.subtle.importKey('jwk',pub,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
   if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,unb64(sg),new TextEncoder().encode(p)))return{ok:false,why:'Esta invitación no es válida.'};
   const d=JSON.parse(new TextDecoder().decode(unb64(p)));
   if(d.a!=='ambas'&&d.a!=='lq')return{ok:false,why:'Esta invitación es solo para Pesca Galicia.'};
   if((rev||[]).includes(d.id))return{ok:false,why:'Esta invitación se ha anulado. Pide otra a quien te la envió.'};
   if(d.x&&d.x<today())return{ok:false,why:`Esta invitación caducó el ${d.x.split('-').reverse().join('/')}.`};
+  if(act&&d.t&&Date.now()>d.t)return{ok:false,why:`Esta invitación había que activarla antes del ${new Date(d.t).toLocaleString('es-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}. Pide otra a quien te la envió.`};
   return{ok:true,d}}catch(e){return{ok:false,why:'El código de invitación está incompleto o mal copiado.'}}}
 async function invConfig(){try{const r=await fetch(INV_FILE,{cache:'no-cache'});if(r.status===404)return{pub:null,rev:[]};if(!r.ok)throw 0;
   const j=await r.json();invS(INVK.pub,j.clavePublica||null);invS(INVK.rev,j.revocadas||[]);return{pub:j.clavePublica||null,rev:j.revocadas||[]}}
@@ -986,16 +987,21 @@ function invGate(show,msg=''){let g=$('#invGate');
   if(!show){if(g)g.hidden=true;return}
   if(!g){g=document.createElement('div');g.id='invGate';
     g.innerHTML=`<div class="ig"><img src="icon-192.png" alt="" width="72" height="72"><h2>Lo que hemos pescado es privada</h2><p>Para usarla necesitas una invitación. Abre el enlace o escanea el código QR que te enviaron, o pega aquí el código.</p><textarea id="igc" rows="3" placeholder="Pega aquí el enlace o el código"></textarea><p class="err" id="igm"></p><button class="btn pri wide" id="igo" type="button">Entrar</button></div>`;
-    document.body.appendChild(g);$('#igo').onclick=async()=>{const t=invTok($('#igc').value);if(!t){$('#igm').textContent='Eso no parece un enlace ni un código de invitación.';return}invS(INVK.token,t);await invCheck()}}
+    document.body.appendChild(g);$('#igo').onclick=async()=>{const t=invTok($('#igc').value);if(!t){$('#igm').textContent='Eso no parece un enlace ni un código de invitación.';return}await invCheck(t)}}
   $('#igm').textContent=msg;g.hidden=false}
-async function invCheck(){
-  const fromUrl=invTok(location.hash);if(fromUrl){invS(INVK.token,fromUrl);history.replaceState(null,'',location.pathname+location.search)}
+async function invCheck(pasted){
+  const fromUrl=invTok(location.hash);if(fromUrl)history.replaceState(null,'',location.pathname+location.search);
   const c=await invConfig();if(!c.pub)return invGate(false);
   const ad=invG(INVK.admin);if(ad&&JSON.stringify(ad.pub)===JSON.stringify(c.pub))return invGate(false);   // el dueño
   let last='';
+  // Invitación nueva (enlace, QR o pegada): también el plazo para activarla, salvo que ya esté activada en este móvil
+  const cand=pasted||fromUrl;
+  if(cand&&cand!==invG(INVK.token)&&cand!==invG(INVK.pgToken)){const r=await invVerify(cand,c.pub,c.rev,true);
+    if(r.ok){invS(INVK.token,cand);invGate(false);toast(`Bienvenido${r.d.n?', '+r.d.n:''}`);return}last=r.why}
+  else if(cand&&cand===invG(INVK.pgToken)&&!invG(INVK.token))invS(INVK.token,cand);
   for(const k of[INVK.token,INVK.pgToken]){const t=invG(k);if(!t)continue;const r=await invVerify(t,c.pub,c.rev);
-    if(r.ok){if(k!==INVK.token)invS(INVK.token,t);invGate(false);if(fromUrl)toast(`Bienvenido${r.d.n?', '+r.d.n:''}`);return}
-    if(k===INVK.token){invS(INVK.token,null);last=r.why}}
+    if(r.ok){if(k!==INVK.token)invS(INVK.token,t);invGate(false);if(last)toast(last);else if(fromUrl)toast(`Bienvenido${r.d.n?', '+r.d.n:''}`);return}
+    if(k===INVK.token){invS(INVK.token,null);last=last||r.why}}
   invGate(true,last)}
 {const p=invG(INVK.pub),ad=invG(INVK.admin);if(p&&!invG(INVK.token)&&!invG(INVK.pgToken)&&!invTok(location.hash)&&!(ad&&JSON.stringify(ad.pub)===JSON.stringify(p)))invGate(true)}
 invCheck();
