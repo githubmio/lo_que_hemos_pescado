@@ -6,7 +6,7 @@ Cuaderno de capturas de pesca. PWA estática, sin backend: funciona sin conexió
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La app entera (HTML + CSS + JS, sin dependencias ni build obligatorio). Lleva los datos iniciales embebidos. |
-| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v13`). Cambia a la vez `VERSION` en `index.html` (ahora `13 (14 dic 2026)`), que es lo que se ve en Datos → «Versión de la app». |
+| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v15`). Cambia a la vez `VERSION` en `index.html` (ahora `15 (14 dic 2026)`), que es lo que se ve en Datos → «Versión de la app». |
 | `manifest.webmanifest`, `icon*` | Instalación como app ("Añadir a pantalla de inicio"). |
 | `tools/index.template.html` | Fuente de `index.html` sin los datos iniciales. |
 | `tools/transform.py` | Conversión de la hoja original (.ods → CSV → `seed.json`) con normalización de valores. |
@@ -17,7 +17,9 @@ Settings → Pages → Deploy from a branch → `main` / root. URL: `https://<us
 Ese origen (`https://<usuario>.github.io`) es el que va en "Orígenes de JavaScript autorizados" del ID de cliente OAuth.
 
 ## Modelo de datos (localStorage `lqhp.v1`, y `lo-que-hemos-pescado.json` en Drive)
-- `jornadas[]`: id, fecha, lugar, entorno, momento, tiempo, luna, temperatura?, momentoMar?, mareaRef?, mareaSent?, mareaMin?, mareaAprox?, viento?, vientoGrados?, fuerzaViento?, orientacion?, vientoCosta?, notas?, horaInicio? ("HH:MM"), horaFin?, lat?, lon?
+- `jornadas[]`: id, fecha, lugar, entorno, momento, tiempo, luna, temperatura?, momentoMar?, mareaRef?, mareaSent?, mareaMin?, mareaAprox?, viento?, vientoGrados?, fuerzaViento?, orientacion?, vientoCosta?, tipoPesca?, notas?, horaInicio? ("HH:MM"), horaFin?, lat?, lon?
+  - `entorno`: Embalse, Río, Mar, Puerto o Embarcación. Embarcación tiene momento del mar, pero no «Mirando al mar hacia» ni viento respecto a la costa.
+  - `tipoPesca`: lista, se pueden marcar varios (solo se pone al editar o en Revisión; con o sin capturas). En el Análisis y en Conclusiones una jornada con varios tipos cuenta en cada uno; en el CSV van unidos con « + ». Opciones según el entorno: Río → Mosca, Spinning, Fondo, Flotador; Embalse → Carpfishing, Spinning; Mar → Surfcasting, Spinning, Flotador, Jigs; Puerto → Eging, Flotador, Metralleta, Fondo, Jigs; Embarcación → Curricán, Jigging. Si se cambia el entorno, se quitan los tipos que no valen para el nuevo.
   - `momento`: Amanecer, Mañana, Mediodía, Tarde, Anochecer o Noche.
   - `tiempo`: Despejado, Nubes y claros, Cubierto, Lluvioso, Tormenta o Niebla.
   - `luna`: porcentaje iluminado, de 0 (nueva) a 100 (llena), calculado por la fecha.
@@ -48,7 +50,7 @@ Para que Pesca Galicia pueda sacar conclusiones (pantalla «Conclusiones»), cad
 
 Se rellena al abrir una jornada nueva, al guardar la posición, al cambiar la fecha, la hora o el entorno, y con el botón «☁️ Rellenar condiciones». Solo toca campos vacíos o los que puso ella misma: lo que cambies a mano no se vuelve a tocar. Sin posición solo se calcula el momento; sin conexión, nada.
 
-El CSV añade al final las columnas Hora inicio, Hora fin, Latitud, Longitud, Hora captura, Marea: referencia, Marea: antes o después, Marea: minutos, Mirando al mar hacia (°) y Viento respecto a la costa.
+El CSV añade al final las columnas Hora inicio, Hora fin, Latitud, Longitud, Hora captura, Marea: referencia, Marea: antes o después, Marea: minutos, Mirando al mar hacia (°), Viento respecto a la costa y Tipo de pesca.
 
 `tools/index.template.html` se regeneró desde `index.html` (estaba desactualizada: le faltaba la pestaña Revisión). Si vuelves a usar `tools/build.py`, edita antes la plantilla.
 
