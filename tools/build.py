@@ -1,9 +1,4 @@
-"""Inserta seed.json en index.template.html y genera ../index.html.
-Uso:  python3 tools/build.py   (desde la raíz del repo)"""
-import json, pathlib
-here = pathlib.Path(__file__).parent
-seed = json.loads((here / 'seed.json').read_text())
-h = (here / 'index.template.html').read_text()
-h = h.replace('/*__SEED__*/null', json.dumps(seed, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
-(here.parent / 'index.html').write_text(h)
-print('index.html generado')
+"""YA NO SE USA (desde la versión 17).
+Antes metía seed.json dentro de index.html, que es pública: cualquiera con la dirección veía los datos.
+Ahora el dueño publica lo pescado cifrado (datos.json) desde la app: Datos › Compartir lo pescado."""
+print('build.py ya no se usa: los datos se publican cifrados desde la app (Datos › Compartir lo pescado).')

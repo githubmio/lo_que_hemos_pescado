@@ -6,11 +6,11 @@ Cuaderno de capturas de pesca. PWA estática, sin backend: funciona sin conexió
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La app entera (HTML + CSS + JS, sin dependencias ni build obligatorio). Lleva los datos iniciales embebidos. |
-| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v16`). Cambia a la vez `VERSION` en `index.html` (ahora `16 (14 dic 2026)`), que es lo que se ve en Datos → «Versión de la app». |
+| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v17`). Cambia a la vez `VERSION` en `index.html` (ahora `17 (22 dic 2026)`), que es lo que se ve en Datos → «Versión de la app». |
 | `manifest.webmanifest`, `icon*` | Instalación como app ("Añadir a pantalla de inicio"). |
 | `tools/index.template.html` | Fuente de `index.html` sin los datos iniciales. |
 | `tools/transform.py` | Conversión de la hoja original (.ods → CSV → `seed.json`) con normalización de valores. |
-| `tools/build.py` | Inserta `seed.json` en la plantilla y regenera `index.html`. |
+| `tools/build.py` | Ya no se usa (desde la versión 17). |
 
 ## Publicar
 Settings → Pages → Deploy from a branch → `main` / root. URL: `https://<usuario>.github.io/<repo>/`.
@@ -56,3 +56,14 @@ El CSV añade al final las columnas Hora inicio, Hora fin, Latitud, Longitud, Ho
 
 ## Invitaciones
 La app solo deja entrar a quien tenga una invitación. Las invitaciones se crean y se anulan desde Pesca Galicia (engranaje → Invitaciones). Esta app lee el mismo `invitaciones.json` del repositorio de Pesca Galicia: está en `INV_FILE` (`/pesca_galicia/invitaciones.json`); cámbialo si ese repositorio se llama distinto. Las dos apps están en el mismo dominio `github.io`, así que una invitación para las dos activada en Pesca Galicia vale también aquí, y el dueño entra siempre. Sin `invitaciones.json` la app está abierta. Si la invitación tiene plazo para activarla, se comprueba al abrirla por primera vez en un móvil; una invitación para las dos apps ya activada en Pesca Galicia vale aquí aunque haya pasado el plazo.
+
+## Lo pescado es privado (versión 17)
+
+Hasta la versión 16 los datos importados del Excel iban **dentro de `index.html`**, que es pública: cualquiera con la dirección (invitado o no) podía verlos. Desde la versión 17:
+
+- `index.html` **no lleva datos**. `tools/seed.json` se ha quitado del paquete: bórralo también del repositorio.
+- El dueño publica lo pescado **cifrado** (AES-256-GCM) en `datos.json`, desde *Datos › Compartir lo pescado con tus invitados*. Con la llave de GitHub de Pesca Galicia (con acceso también a este repositorio) se sube sola; si no, se descarga y se sube a mano a la raíz del repositorio.
+- La **llave de datos** se crea en el móvil del dueño, se guarda junto a sus llaves (`pg.invAdmin.dataKey`) y va en la «Copia de las llaves». Si el dueño borra el navegador y restaura la copia, la app recupera lo suyo desde `datos.json`.
+- Solo las invitaciones creadas con **«Puede ver lo pescado»** (casilla nueva en Pesca Galicia › Invitaciones) llevan la llave de datos: esas personas ven lo publicado (marcado como `comp:1`) junto a lo suyo.
+- El resto de invitados ve la app **vacía**: al abrirla se borra de su móvil lo del dueño que tuviera de versiones anteriores (`OLD_SEED_IDS` y los ids de `datos.json`), y no vuelve a entrar ni desde Drive ni desde una copia (`lqhp.blocked`).
+- Anular la invitación de alguien le cierra la app. Si además quieres que no pueda leer publicaciones futuras aunque guarde el enlace, haría falta cambiar la llave de datos (no está hecho).

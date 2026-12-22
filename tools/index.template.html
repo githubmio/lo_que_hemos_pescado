@@ -198,8 +198,10 @@ nav.tabs .nb:empty{display:none}
 
 <script>
 {
-const SEED = /*__SEED__*/null;
-const VERSION='16 (14 dic 2026)';   // mismo número que V en sw.js (lqhp-v16): cámbialos juntos
+const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
+/** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
+const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
+const VERSION='17 (22 dic 2026)';   // mismo número que V en sw.js (lqhp-v17): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -257,7 +259,7 @@ function load(){
   if(migrateAll())save(true);
 }
 let sugCache=null;
-function save(quiet){sugCache=null;ls(K,JSON.stringify(db));if(!quiet){paintPill();autoSync()}}
+function save(quiet){sugCache=null;ls(K,JSON.stringify(db));if(!quiet){paintPill();autoSync();if(typeof sharedAuto==='function')sharedAuto()}}
 function saveSt(){ls(KS,JSON.stringify(st))}
 const J=()=>db.jornadas.filter(x=>!x.deleted), C=()=>db.capturas.filter(x=>!x.deleted);
 const jById=id=>db.jornadas.find(x=>x.id===id&&!x.deleted);
@@ -1009,7 +1011,7 @@ async function putFile(id,name,mime,body,folder){
   const b='lqhp'+Math.random().toString(36).slice(2),meta={name,mimeType:mime,parents:[folder]};
   const data=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${mime}\r\n\r\n${body}\r\n--${b}--`;
   const r=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:data});return(await r.json()).id}
-function mergeIn(rem){let n=0;for(const k of['jornadas','capturas']){const m=new Map(db[k].map(x=>[x.id,x]));(rem[k]||[]).forEach(r=>{const l=m.get(r.id);if(!l||(r.updatedAt||0)>(l.updatedAt||0)){m.set(r.id,r);n++}});db[k]=[...m.values()]}
+function mergeIn(rem){let n=0;const blk=new Set(invG('lqhp.blocked')||[]);for(const k of['jornadas','capturas']){const m=new Map(db[k].map(x=>[x.id,x]));(rem[k]||[]).forEach(r=>{if(blk.has(r.id))return;const l=m.get(r.id);if(!l||(r.updatedAt||0)>(l.updatedAt||0)){m.set(r.id,r);n++}});db[k]=[...m.values()]}
   migrateAll();
   if(st.active&&!jById(st.active)){st.active=null;saveSt()}return n}
 async function sync(interactive){
@@ -1062,7 +1064,7 @@ function download(name,text,type){try{const a=document.createElement('a');a.href
 /* ---------- vista Datos ---------- */
 function renderDatos(){
   const v=$('#v-datos'),n=pending(),inc=pendJ().length;
-  v.innerHTML=`<h2>Google Drive y datos</h2>
+  v.innerHTML=`<h2>Google Drive y datos</h2>${sharedCard()}
   <div class="card"><h3>Copia en tu Google Drive</h3>
    <p class="small">${st.lastSync?`Última copia: <b>${new Date(st.lastSync).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'})}</b>. ${n?`Hay <b>${n}</b> cambios pendientes de subir.`:'Todo está subido.'}`:'Todavía no se ha guardado nada en Drive. Todo se guarda en este dispositivo y funciona sin cobertura.'}</p>
    ${lastErr?`<p class="err">${esc(lastErr)}</p>`:''}
@@ -1089,6 +1091,7 @@ function renderDatos(){
   $('#auto').onchange=e=>{st.auto=e.target.checked;saveSt()};
   $('#sy').onclick=()=>{st.clientId=$('#cid').value.trim();saveSt();sync(true)};
   const d=$('#disc');if(d)d.onclick=()=>{try{google.accounts.oauth2.revoke(tok?.t,()=>{})}catch(e){}tok=null;ls(KT,'null');st.connected=false;saveSt();renderDatos();paintPill()};
+  const shb=$('#shPub');if(shb)shb.onclick=async()=>{shb.disabled=true;try{await sharedPublish(true);invS('lqhp.dataKeyNew',null)}catch(e){toast(e.message)}finally{renderDatos()}};
   $('#xcsv').onclick=()=>download(`lo-que-hemos-pescado-${today()}.csv`,csv(),'text/csv');
   $('#xjson').onclick=()=>download(`lo-que-hemos-pescado-${today()}.json`,JSON.stringify({jornadas:db.jornadas,capturas:db.capturas}),'application/json');
   $('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=mergeIn(JSON.parse(await f.text()));save();render();toast(`${n} registros importados`)}catch(x){toast('Ese archivo no es una copia válida')}};
@@ -1133,21 +1136,103 @@ function invGate(show,msg=''){let g=$('#invGate');
   $('#igm').textContent=msg;g.hidden=false}
 async function invCheck(pasted){
   const fromUrl=invTok(location.hash);if(fromUrl)history.replaceState(null,'',location.pathname+location.search);
-  const c=await invConfig();if(!c.pub)return invGate(false);
-  const ad=invG(INVK.admin);if(ad&&JSON.stringify(ad.pub)===JSON.stringify(c.pub))return invGate(false);   // el dueño
+  const c=await invConfig();if(!c.pub){setRole('open');return invGate(false)}
+  const ad=invG(INVK.admin);if(ad&&JSON.stringify(ad.pub)===JSON.stringify(c.pub)){setRole('owner');return invGate(false)}   // el dueño
   let last='';
   // Invitación nueva (enlace, QR o pegada): también el plazo para activarla, salvo que ya esté activada en este móvil
   const cand=pasted||fromUrl;
   if(cand&&cand!==invG(INVK.token)&&cand!==invG(INVK.pgToken)){const r=await invVerify(cand,c.pub,c.rev,true);
-    if(r.ok){invS(INVK.token,cand);invGate(false);toast(`Bienvenido${r.d.n?', '+r.d.n:''}`);return}last=r.why}
+    if(r.ok){invS(INVK.token,cand);setRole('guest',r.d);invGate(false);toast(`Bienvenido${r.d.n?', '+r.d.n:''}`);return}last=r.why}
   else if(cand&&cand===invG(INVK.pgToken)&&!invG(INVK.token))invS(INVK.token,cand);
   for(const k of[INVK.token,INVK.pgToken]){const t=invG(k);if(!t)continue;const r=await invVerify(t,c.pub,c.rev);
-    if(r.ok){if(k!==INVK.token)invS(INVK.token,t);invGate(false);if(last)toast(last);else if(fromUrl)toast(`Bienvenido${r.d.n?', '+r.d.n:''}`);return}
+    if(r.ok){if(k!==INVK.token)invS(INVK.token,t);setRole('guest',r.d);invGate(false);if(last)toast(last);else if(fromUrl)toast(`Bienvenido${r.d.n?', '+r.d.n:''}`);return}
     if(k===INVK.token){invS(INVK.token,null);last=last||r.why}}
   invGate(true,last)}
 {const p=invG(INVK.pub),ad=invG(INVK.admin);if(p&&!invG(INVK.token)&&!invG(INVK.pgToken)&&!invTok(location.hash)&&!(ad&&JSON.stringify(ad.pub)===JSON.stringify(p)))invGate(true)}
 invCheck();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.onLine)invCheck()});
+
+/* ---------- Lo pescado compartido: datos.json cifrado ----------
+   La página es pública, así que los datos no van en ella. El dueño publica datos.json
+   cifrado (AES-256-GCM) con su llave de datos; la llevan solo las invitaciones con
+   «Puede ver lo pescado» (se marcan al crearlas en Pesca Galicia). Quien no la tenga
+   ve la app vacía y pierde lo del dueño que tuviera en su móvil. */
+const DATA_FILE='datos.json',KSH='lqhp.shared',KPUB='lqhp.sharedPub',KBLK='lqhp.blocked';
+let role={r:null,key:null,n:null},shBusy=false,shLast=0;
+function setRole(r,d){const ad=invG(INVK.admin);
+  role={r,key:r==='owner'?(ad?.dataKey||null):r==='guest'?(d?.k||null):(ad?.dataKey||null),n:d?.n||null};
+  if(Date.now()-shLast>5*60000){shLast=Date.now();sharedSync()}}
+const b64e=b=>{b=new Uint8Array(b);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64std=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
+const aesKey=(k,use)=>crypto.subtle.importKey('raw',unb64(k),'AES-GCM',false,[use]);
+/** Llave de datos del dueño (la misma que usa Pesca Galicia para las invitaciones); se crea si no existe */
+function ownerDataKey(){const ad=invG(INVK.admin);if(!ad)return null;
+  if(!ad.dataKey){ad.dataKey=b64e(crypto.getRandomValues(new Uint8Array(32)));invS(INVK.admin,ad);invS('lqhp.dataKeyNew',1)}
+  role.key=ad.dataKey;return ad.dataKey}
+const ownRecs=()=>({jornadas:db.jornadas.filter(x=>!x.comp),capturas:db.capturas.filter(x=>!x.comp)});
+async function sharedEncrypt(){const key=ownerDataKey();if(!key)throw new Error('Faltan las llaves del dueño en este móvil');
+  const d=ownRecs(),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(key,'encrypt'),new TextEncoder().encode(JSON.stringify(d)));
+  return{text:JSON.stringify({_leeme:'Datos cifrados de «Lo que hemos pescado». Solo se leen con una invitación que permita ver lo pescado. Súbelo tal cual a la raíz del repositorio de la app.',
+    v:1,at:new Date().toISOString(),ids:[...d.jornadas,...d.capturas].map(x=>x.id),iv:b64e(iv),datos:b64e(ct)}),n:d.jornadas.filter(x=>!x.deleted).length,c:d.capturas.filter(x=>!x.deleted).length}}
+async function sharedDecrypt(f,key){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(f.iv)},await aesKey(key,'decrypt'),unb64(f.datos));
+  return JSON.parse(new TextDecoder().decode(pt))}
+/** Quita del móvil lo del dueño (sin permiso para verlo) y no deja que vuelva a entrar */
+function sharedPurge(ids){const blk=new Set([...(invG(KBLK)||[]),...ids]);invS(KBLK,[...blk]);
+  const n0=db.jornadas.length+db.capturas.length;
+  db.jornadas=db.jornadas.filter(x=>!blk.has(x.id));db.capturas=db.capturas.filter(x=>!blk.has(x.id));
+  if(st.active&&!jById(st.active)){st.active=null;saveSt()}
+  if(n0!==db.jornadas.length+db.capturas.length){save(true);softRender()}}
+async function sharedSync(){if(shBusy)return;shBusy=true;
+  try{let f=null;
+    try{const r=await fetch(DATA_FILE+'?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}
+    if(role.r==='guest'){
+      if(!role.key){sharedPurge([...OLD_SEED_IDS,...(f?.ids||[])]);invS(KSH,{sin:1});return}
+      if(!f){invS(KSH,{falta:1});return}
+      let d;try{d=await sharedDecrypt(f,role.key)}catch(e){sharedPurge([...OLD_SEED_IDS,...f.ids]);invS(KSH,{err:1});return}
+      invS(KBLK,null);
+      [...d.jornadas,...d.capturas].forEach(x=>x.comp=1);
+      const n=mergeIn(d);if(n){save(true);softRender()}
+      invS(KSH,{at:f.at,n:d.jornadas.filter(x=>!x.deleted).length});return}
+    if(role.r==='owner'&&f&&role.key){   // el dueño: recupera lo suyo si lo perdió (p. ej., al borrar datos del navegador)
+      try{const d=await sharedDecrypt(f,role.key);const n=mergeIn(d);if(n){save(true);softRender();toast(`${n} registros recuperados de datos.json`)}}catch(e){}}
+    if(role.r==='owner')sharedAuto();
+  }finally{shBusy=false;if(cur==='datos')renderDatos()}}
+/** Cambios propios sin publicar desde la última vez */
+function sharedPending(){const p=invG(KPUB);const t=p?.ms||0;const d=ownRecs();return[...d.jornadas,...d.capturas].filter(x=>(x.updatedAt||0)>t).length}
+function lqRepoGuess(){const m=location.hostname.match(/^([^.]+)\.github\.io$/);const r=location.pathname.split('/').filter(Boolean)[0];return m&&r&&!/\.html$/.test(r)?`${m[1]}/${r}`:''}
+async function sharedPublish(interactive){
+  const {text,n,c}=await sharedEncrypt(),ms=Date.now(),gh=invG('pg.invGh'),repo=lqRepoGuess();
+  if(gh?.token&&repo){
+    const url=`https://api.github.com/repos/${repo}/contents/${DATA_FILE}`,H={Authorization:`Bearer ${gh.token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+    const sha=async()=>{const r=await fetch(url,{headers:H,cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw r.status;return(await r.json()).sha};
+    const put=async s=>fetch(url,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:`Lo pescado actualizado desde la app (${today()})`,content:b64std(new TextEncoder().encode(text)),...(s?{sha:s}:{})})});
+    try{let r=await put(await sha());if(r.status===409||r.status===422)r=await put(await sha());if(!r.ok)throw r.status;
+      invS(KPUB,{ms,at:new Date(ms).toISOString(),n,c,gh:1});if(interactive)toast(`Publicado: ${n} jornadas. Tus invitados lo verán en unos minutos.`);if(cur==='datos')renderDatos();return true}
+    catch(e){if(!interactive)return false;
+      toast(e===404||e===403?`La llave de GitHub no tiene acceso a ${repo}: añádelo a la llave (ver abajo) o sube el fichero a mano.`:e===401?'La llave de GitHub no vale o caducó: cámbiala en Pesca Galicia.':'No se pudo subir a GitHub; descarga el fichero y súbelo a mano.',9000)}}
+  if(!interactive)return false;
+  download(DATA_FILE,text,'application/json');invS(KPUB,{ms,at:new Date(ms).toISOString(),n,c,gh:0});
+  toast(`Descargado ${DATA_FILE}: súbelo a la raíz del repositorio de esta app.`,8000);if(cur==='datos')renderDatos();return false}
+/** El dueño con llave de GitHub: publica solo cuando hay cambios */
+let shAutoT=null;
+function sharedAuto(){if(role.r!=='owner'||!invG('pg.invGh')?.token||!invG(KPUB)?.gh)return;clearTimeout(shAutoT);
+  shAutoT=setTimeout(()=>{if(sharedPending()&&navigator.onLine)sharedPublish(false)},4000)}
+function sharedCard(){
+  if(role.r==='owner'){const p=invG(KPUB),pend=sharedPending(),gh=invG('pg.invGh'),fresh=invG('lqhp.dataKeyNew');
+    return `<div class="card"><h3>Compartir lo pescado con tus invitados</h3>
+     <p class="small">Lo pescado <b>no va en la página</b> (es pública): se publica cifrado en <code>${DATA_FILE}</code>. Solo lo ven las invitaciones creadas con <b>«Puede ver lo pescado»</b> en Pesca Galicia; el resto ve la app vacía.</p>
+     <p class="small">${p?`Última publicación: <b>${new Date(p.ms).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'})}</b> (${fN(p.n)} jornadas). ${pend?`Hay <b>${pend}</b> cambios sin publicar.`:'Todo publicado.'}`:'Todavía no has publicado nada: tus invitados con permiso aún no ven nada.'}</p>
+     <div class="btns"><button class="btn pri" id="shPub" type="button">${gh?.token?'Publicar ahora':'Descargar datos.json para subirlo'}</button></div>
+     <p class="hint">${gh?.token?`Con la llave de GitHub de Pesca Galicia se sube sola a <b>${esc(lqRepoGuess())}</b> cada vez que abras la app con cambios. La llave tiene que tener acceso también a ese repositorio.`:`Súbelo a la raíz del repositorio de esta app, junto a <code>index.html</code>. Si pones la llave de GitHub en Pesca Galicia (con acceso también a este repositorio), se publicará sola.`}</p>
+     ${fresh?'<p class="small warn-text"><b>Se ha creado tu llave de datos.</b> Vuelve a descargar la «Copia de las llaves» en Pesca Galicia › Invitaciones: sin ella no podrías volver a leer lo publicado si pierdes el móvil.</p>':''}</div>`}
+  if(role.r==='guest'){const s=invG(KSH)||{};
+    return `<div class="card"><h3>${role.key?'Lo pescado del dueño':'Tus datos'}</h3><p class="small">${role.key
+      ?s.err?'Tu invitación ya no abre lo pescado del dueño. Pide una invitación nueva.'
+      :s.falta?'Tu invitación permite ver lo pescado del dueño, pero aún no lo ha publicado.'
+      :`Ves lo pescado del dueño de la app${s.at?` (publicado el ${new Date(s.at).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'})})`:''}. Lo que apuntes tú se queda en tu móvil y en tu Drive.`
+      :'Esta app es tuya: solo ves lo que apuntes tú.'}</p></div>`}
+  return ''}
 
 load();route();retryFills();
 if(st.clientId&&navigator.onLine)loadGis().catch(()=>{});
