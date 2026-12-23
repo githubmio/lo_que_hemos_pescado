@@ -6,7 +6,7 @@ Cuaderno de capturas de pesca. PWA estática, sin backend: funciona sin conexió
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La app entera (HTML + CSS + JS, sin dependencias ni build obligatorio). Lleva los datos iniciales embebidos. |
-| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v18`). Cambia a la vez `VERSION` en `index.html` (ahora `18 (22 dic 2026)`), que es lo que se ve en Datos → «Versión de la app». |
+| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v19`). Cambia a la vez `VERSION` en `index.html` (ahora `19 (23 dic 2026)`), que es lo que se ve en Datos → «Versión de la app». |
 | `manifest.webmanifest`, `icon*` | Instalación como app ("Añadir a pantalla de inicio"). |
 | `tools/index.template.html` | Fuente de `index.html` sin los datos iniciales. |
 | `tools/transform.py` | Conversión de la hoja original (.ods → CSV → `seed.json`) con normalización de valores. |
@@ -67,3 +67,17 @@ Hasta la versión 16 los datos importados del Excel iban **dentro de `index.html
 - Solo las invitaciones creadas con **«Puede ver lo pescado»** (casilla nueva en Pesca Galicia › Invitaciones) llevan la llave de datos: esas personas ven lo publicado (marcado como `comp:1`) junto a lo suyo.
 - El resto de invitados ve la app **vacía**: al abrirla se borra de su móvil lo del dueño que tuviera de versiones anteriores (`OLD_SEED_IDS` y los ids de `datos.json`), y no vuelve a entrar ni desde Drive ni desde una copia (`lqhp.blocked`).
 - Anular la invitación de alguien le cierra la app. Si además quieres que no pueda leer publicaciones futuras aunque guarde el enlace, haría falta cambiar la llave de datos (no está hecho).
+
+## Recorrido con GPS (versión 19)
+
+Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registrar recorrido (km)»**; también se puede empezar desde la jornada activa con «📍 Registrar recorrido». Si el móvil no da la posición, no hay permiso o el GPS está apagado, avisa y la jornada sigue sin recorrido.
+
+- **Con la app abierta** graba con `watchPosition` (alta precisión) y mantiene la pantalla encendida (Wake Lock). Filtros: descarta lecturas de más de 40 m de error y saltos imposibles (más de 250 km/h), y no suma movimientos menores de 10 m o del error del GPS (el «baile» estando quieto).
+- **Con la pantalla apagada** el navegador no da posiciones: al volver se une el último punto con el nuevo en línea recta (tramo «hueco») y el modo se deduce por su velocidad media (< 6 km/h caminar, < 10 correr, si no vehículo). El recorrido queda marcado como «con huecos».
+- **Modo de cada tramo** por la velocidad (mediana de ±45 s): caminar < 7 km/h, correr 7–16, vehículo > 16.
+- **Calorías**: MET según la velocidad (caminar 2,8–5; correr 8,3–12,8) × peso × horas en movimiento, solo caminando o corriendo. El peso se pone en Datos y solo se guarda en ese móvil (`st.peso`). Orientativo: ±20–30 %.
+- Se guarda en la jornada `recorrido`: `km`, `min` (por modo), `kcal`, `peso`, `huecos`, `kmHuecos`, `completo`, `desde`, `hasta`, `ruta` (polilínea codificada y simplificada a 6 m) y `seg` (tramos de la ruta: `c` caminar, `r` correr, `v` vehículo; con `h`, hueco).
+- Mientras graba, el estado está en `lqhp.track`; si se cierra la app, al abrirla sigue grabando (o guarda el recorrido si la jornada ya no está activa). «Terminar» y «Otro momento» lo guardan.
+- **Editar jornada** muestra el recorrido y permite pasar km de un modo a otro (los minutos y las calorías se recalculan). **Ver ruta** dibuja el recorrido en un mapa (Leaflet de cdnjs y OpenStreetMap; hace falta conexión), con colores por modo y los huecos discontinuos.
+- El CSV añade: Km caminando, Km corriendo, Km en vehículo, Minutos en movimiento, Kcal y Recorrido completo.
+- La ruta va con la jornada: también a Drive y a lo pescado compartido (`datos.json`), así que la ve quien tenga permiso para ver lo pescado.
