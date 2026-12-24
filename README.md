@@ -6,7 +6,7 @@ Cuaderno de capturas de pesca. PWA estática, sin backend: funciona sin conexió
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La app entera (HTML + CSS + JS, sin dependencias ni build obligatorio). Lleva los datos iniciales embebidos. |
-| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v19`). Cambia a la vez `VERSION` en `index.html` (ahora `19 (23 dic 2026)`), que es lo que se ve en Datos → «Versión de la app». |
+| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v20`). Cambia a la vez `VERSION` en `index.html` (ahora `20 (24 dic 2026)`), que es lo que se ve en Datos → «Versión de la app». |
 | `manifest.webmanifest`, `icon*` | Instalación como app ("Añadir a pantalla de inicio"). |
 | `tools/index.template.html` | Fuente de `index.html` sin los datos iniciales. |
 | `tools/transform.py` | Conversión de la hoja original (.ods → CSV → `seed.json`) con normalización de valores. |
@@ -81,3 +81,17 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - **Editar jornada** muestra el recorrido y permite pasar km de un modo a otro (los minutos y las calorías se recalculan). **Ver ruta** dibuja el recorrido en un mapa (Leaflet de cdnjs y OpenStreetMap; hace falta conexión), con colores por modo y los huecos discontinuos.
 - El CSV añade: Km caminando, Km corriendo, Km en vehículo, Minutos en movimiento, Kcal y Recorrido completo.
 - La ruta va con la jornada: también a Drive y a lo pescado compartido (`datos.json`), así que la ve quien tenga permiso para ver lo pescado.
+
+## Todo automático, «Cambiar de sitio», sitio por GPS y tormentas (versión 20)
+
+- **Posición sola**: al abrir «Nueva jornada» se pide la posición sin pulsar nada (el botón queda como «Actualizar posición»). Cada **captura** guarda su posición (la última del recorrido si es reciente o una lectura nueva del GPS) y, si la jornada no tenía posición, se la pone.
+- **Condiciones de cada captura** (`captura.cond`): hora, momento, tiempo, temperatura, viento (dirección, km/h y rachas), presión, luna, marea (pleamar o bajamar más cercana, minutos y si sube o baja) y tormenta (`aquí` o `cerca`). Se ven bajo cada captura y van al CSV.
+- **Condiciones de todo el rato** (`jornada.rango`), al cerrar el sitio («Cambiar de sitio», «Terminar jornada» o «Guardar jornada sin capturas»): tramos de marea (bajando/subiendo con horas) y pleamares/bajamares dentro del rato, temperatura mínima y máxima, cambios de dirección del viento con el máximo y las rachas, tiempos, presión al principio y al final, y tormenta. Se ven en Jornadas y van al CSV.
+- Sin conexión, todo esto queda pendiente (`st.condPend`) y se rellena al volver la cobertura.
+- **«Cambiar de sitio»** (antes «Otro momento») cierra el sitio y abre «Nuevo sitio». **El recorrido no se corta**: sigue grabando entre sitios (barra «Salida en curso») hasta **«Terminar jornada»** (o «Terminar salida»). Se guarda entero en el primer sitio; todos los sitios quedan unidos por `salidaId` y muestran «Salida: X km». El mapa marca cada sitio (📍) y cada captura con posición.
+- **Sitio por GPS**: si ya pescasteis a menos de 300 m, se proponen ese lugar y su entorno; si no, OpenStreetMap (Overpass): puerto, pantalán o dique → Puerto; playa → Mar; embalse → Embalse; río → Río; costa → Mar; con su nombre y el pueblo cercano. No se pisa lo escrito a mano. «Embarcación» hay que elegirla.
+- **Tormenta**: previsión de Open-Meteo en el punto y en 4 puntos a ~20 km (código de tiempo 95–99). Con la jornada en marcha y la app abierta, cada 10 minutos mira las próximas 3 horas y avisa (aviso en pantalla, vibración y notificación si se dio permiso). Es una previsión de modelo, no rayos detectados.
+- **Señuelos**: se ofrecen siempre «Vinilo S», «Vinilo M», «Vinilo L» y «Vinilo XL»; «Vinilo río» ya no se ofrece (lo guardado no se cambia).
+- **Peces**: al tocar el campo se ven todos los ya capturados con cuántas veces (agrupando mayúsculas y tildes), y se puede escribir uno nuevo.
+- **Tipo de pesca**: Spinning también en Puerto y Embarcación.
+- **Cuenta de Google**: al conectar, se guarda el correo (`st.email`) y se pasa como `login_hint`, así Google no vuelve a preguntar qué cuenta usar. «Desconectar» lo olvida.
