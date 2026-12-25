@@ -6,7 +6,7 @@ Cuaderno de capturas de pesca. PWA estática, sin backend: funciona sin conexió
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La app entera (HTML + CSS + JS, sin dependencias ni build obligatorio). Lleva los datos iniciales embebidos. |
-| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v20`). Cambia a la vez `VERSION` en `index.html` (ahora `20 (24 dic 2026)`), que es lo que se ve en Datos → «Versión de la app». |
+| `sw.js` | Service worker: cachea la app y las fuentes para uso offline. Sube `V` al publicar cambios (ahora `lqhp-v21`). Cambia a la vez `VERSION` en `index.html` (ahora `21 (25 dic 2026)`), que es lo que se ve en Datos → «Versión de la app». |
 | `manifest.webmanifest`, `icon*` | Instalación como app ("Añadir a pantalla de inicio"). |
 | `tools/index.template.html` | Fuente de `index.html` sin los datos iniciales. |
 | `tools/transform.py` | Conversión de la hoja original (.ods → CSV → `seed.json`) con normalización de valores. |
@@ -95,3 +95,9 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - **Peces**: al tocar el campo se ven todos los ya capturados con cuántas veces (agrupando mayúsculas y tildes), y se puede escribir uno nuevo.
 - **Tipo de pesca**: Spinning también en Puerto y Embarcación.
 - **Cuenta de Google**: al conectar, se guarda el correo (`st.email`) y se pasa como `login_hint`, así Google no vuelve a preguntar qué cuenta usar. «Desconectar» lo olvida.
+
+## Estrella de «jornada muy buena» y ventanas nuevas (versión 21)
+
+- **Estrella** (`jornada.estrella: true`): se pone o se quita en la jornada en marcha («☆ Muy buena»), en Jornadas (botón en el detalle) y al editar (casilla «★ Jornada muy buena»). En la lista sale ★ junto al lugar y hay un filtro «★ Muy buenas (n)».
+- **Análisis**: dimensión nueva «Estrella» (★ Muy buena / Sin estrella) para agrupar, cruzar y filtrar, y una tarjeta «★ Jornadas muy buenas» con lo que más se repite en ellas frente a todas las jornadas del periodo (día de la semana, luna, marea, tiempo, entorno, momento, lugar…), sus peces y sus señuelos o cebos, y el botón «Analizar solo las ★». El CSV añade «Jornada muy buena (★)».
+- **Ventanas** (hoja de abajo): fondo desenfocado, asa, cabecera fija con el botón de cerrar, botones fijos abajo, animación al abrir; las confirmaciones salen como una tarjeta centrada.

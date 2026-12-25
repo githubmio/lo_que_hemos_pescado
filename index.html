@@ -172,6 +172,20 @@ nav.tabs .nb:empty{display:none}
 .trk-m{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 6px;font-variant-numeric:tabular-nums}.trk-bar .hint{margin:0 0 8px}.card.active .trk-bar .hint{color:inherit;opacity:.85}.trk-start{margin-top:10px}
 .rmap{height:62vh;min-height:300px;border-radius:12px;overflow:hidden;background:#dde4ea}
 .trk-leg{display:flex;flex-wrap:wrap;gap:4px 12px}.trk-leg i{display:inline-block;width:16px;height:5px;border-radius:3px;margin-right:5px;vertical-align:middle}.trk-leg i.h{background:repeating-linear-gradient(90deg,#6B7680 0 5px,transparent 5px 9px)}
+.sheetbg{background:rgba(3,15,20,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}.sheetbg.on{animation:bgIn .18s ease-out}
+.sheet{background:var(--card);box-shadow:0 -12px 40px rgba(0,0,0,.28);padding-top:8px;animation:shUp .24s cubic-bezier(.2,.8,.2,1)}
+.sheet::before{content:'';display:block;width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 6px}
+.sheet .hd{position:sticky;top:-8px;z-index:6;background:var(--card);margin:0 calc(-1*max(4vw,14px)) 12px;padding:8px max(4vw,14px) 10px;border-bottom:1px solid var(--line)}
+.sheet .hd h3{font-size:19px;line-height:1.25}.sheet .hd .ib{border-radius:50%;width:40px;min-width:40px;height:40px;font-size:16px}
+.sheet>.btns{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));z-index:6;background:var(--card);margin:14px calc(-1*max(4vw,14px)) 0;padding:12px max(4vw,14px) calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -8px 18px rgba(0,0,0,.06)}
+.sheet.ask{max-width:420px;border-radius:22px;margin:auto 12px}.sheet.ask::before{display:none}.sheet.ask .hd{border-bottom:0;margin-bottom:4px;top:0}.sheet.ask>.btns{position:static;border-top:0;box-shadow:none;margin:8px 0 0;padding:0}.sheet.ask>.btns .btn{flex:1}
+.ask-msg{font-size:16px;line-height:1.45;margin:0 0 6px}
+.sheetbg:has(.sheet.ask){align-items:center}
+@keyframes shUp{from{transform:translateY(48px);opacity:.3}to{transform:none;opacity:1}}@keyframes bgIn{from{opacity:0}to{opacity:1}}
+@media(min-width:700px){.sheet{box-shadow:0 24px 60px rgba(0,0,0,.35);border-radius:22px}.sheet::before{display:none}}
+@media(prefers-reduced-motion:reduce){.sheet,.sheetbg.on{animation:none}}
+.star{color:#E0A800}.starbtn[aria-pressed="true"]{color:#B57F00;border-color:#E0A800;background:rgba(224,168,0,.12)}
+.star-card h3 .small{font-weight:500}.starlist{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}.starlist li{display:grid;gap:3px}.starlist .sbar{position:relative;display:block;height:8px;border-radius:4px;background:var(--chip)}.starlist .sbar i{display:block;height:100%;border-radius:4px;background:#E0A800}.starlist .sbar em{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink);opacity:.55}.starlist small{color:var(--mut)}
 .storm{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#7A1F12;color:#fff;font-weight:700}.storm[hidden]{display:none}
 .cc-ic svg{width:14px;height:14px;vertical-align:-2px;margin-right:2px}.caps .cc{font-size:12.5px;opacity:.85;margin-top:2px;line-height:1.35}.rango{margin:0 0 10px}.sitetxt{margin:-6px 0 10px}
 .sugg .sg-h{display:block;width:100%;font-size:12px;font-weight:700;opacity:.75;margin:2px 0}.sugg .chip small{opacity:.65;margin-left:4px}
@@ -212,7 +226,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='20 (24 dic 2026)';   // mismo número que V en sw.js (lqhp-v20): cámbialos juntos
+const VERSION='21 (25 dic 2026)';   // mismo número que V en sw.js (lqhp-v21): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -407,6 +421,7 @@ function jForm(j={},o={}){
   ${field('luna','Luna (% iluminada)',`<input type="number" name="luna" min="0" max="100" step="1" inputmode="numeric" value="${j.luna??lunaPct(j.fecha||today())??''}">`,{req:1,hint:(m?m.t+' · ':'')+'calculada por la fecha',hid:'lunaHint'})}
   <div class="row">${field('horaInicio','Hora de inicio',`<input type="time" name="horaInicio" value="${esc(j.horaInicio??(!j.id&&(j.fecha||today())===today()?nowHM():''))}">`,{opt:1})}
   ${field('horaFin','Hora de fin',`<input type="time" name="horaFin" value="${esc(j.horaFin||'')}">`,{opt:1,hint:j.id?'':'Se pone sola al pulsar «Terminar jornada» si la dejas vacía.'})}</div>
+  ${j.id?field('estrella','Valoración',`<label class="trk-chk"><input type="checkbox" name="estrella" ${j.estrella?'checked':''}><span><b>★ Jornada muy buena</b>: para verla aparte en Jornadas y en el Análisis.</span></label>`,{opt:1}):''}
   ${j.recorrido?rcField(j):''}
   ${field('pos','Posición',`<input type="hidden" name="lat" value="${j.lat??''}"><input type="hidden" name="lon" value="${j.lon??''}"><div class="geo"><button class="btn ghost" type="button" data-geo>📍 Guardar mi posición</button><span class="hint" data-geotxt>${j.lat!=null?posTxt(j.lat,j.lon):'Sin posición'}</span></div><div class="geo"><button class="btn ghost" type="button" data-cond>☁️ Rellenar condiciones</button><span class="hint" data-condtxt></span></div>`,{opt:1,hint:'Con la posición se rellenan solos el tiempo, la temperatura, el viento y el momento del mar; puedes cambiarlos.'})}
   <div class="row">${field('temperatura','Temperatura (°C)',`<input type="text" name="temperatura" inputmode="decimal" autocomplete="off" value="${esc(dec(j.temperatura))}" placeholder="—">`,{opt:1})}</div>
@@ -471,7 +486,7 @@ function readJ(form,base={}){
   return{...base,id:base.id||uid('j'),fecha:d.fecha,lugar:d.lugar.trim(),entorno:d.entorno,momento:d.momento,tiempo:d.tiempo,luna:Math.round(lu),
     temperatura:t,...mr,viento:d.viento||null,vientoGrados:d.viento?vg:null,fuerzaViento:d.fuerzaViento||null,notas:d.notas.trim()||null,
     orientacion:ori,vientoCosta:costa?(d.vientoCosta||costaDe(d.viento?vg:null,ori)):null,
-    tipoPesca:tiposVal(d.entorno,d.tipoPesca),...(base.recorrido&&d.rc_caminar!=null?{recorrido:rcAdjust(base.recorrido,d)}:{}),
+    tipoPesca:tiposVal(d.entorno,d.tipoPesca),...(base.id&&!form.dataset.nuevo?{estrella:d.estrella?true:null}:{}),...(base.recorrido&&d.rc_caminar!=null?{recorrido:rcAdjust(base.recorrido,d)}:{}),
     horaInicio:hm(d.horaInicio),horaFin:hm(d.horaFin),lat:coord(d.lat,90),lon:coord(d.lon,180)}}
 /** Momento del mar desde el formulario: con minutos, texto exacto; sin ellos, se conserva lo aproximado de antes */
 function readMar(d,base={}){const ref=d.mareaRef||null,sent=d.mareaSent||null,min=num(d.mareaMin);
@@ -718,10 +733,10 @@ function readC(form,base={}){
 
 /* ---------- hoja modal, toast ---------- */
 const bg=$('#sheetbg'),sh=$('#sheet');
-function openSheet(title,html){sh.innerHTML=`<div class="hd"><h3 style="margin:0">${title}</h3><button class="ib" type="button" data-close aria-label="Cerrar">✕</button></div>${html}`;bg.classList.add('on');document.body.style.overflow='hidden';return sh}
+function openSheet(title,html,cls=''){sh.className='sheet'+(cls?' '+cls:'');sh.innerHTML=`<div class="hd"><h3 style="margin:0">${title}</h3><button class="ib" type="button" data-close aria-label="Cerrar">✕</button></div>${html}`;bg.classList.add('on');document.body.style.overflow='hidden';return sh}
 function closeSheet(){bg.classList.remove('on');document.body.style.overflow=''}
 bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-close]'))closeSheet()});
-function ask(msg,ok='Borrar'){return new Promise(res=>{const s=openSheet('¿Seguro?',`<p>${msg}</p><div class="btns"><button class="btn danger" data-y type="button">${ok}</button><button class="btn ghost" data-close type="button">Cancelar</button></div>`);
+function ask(msg,ok='Borrar'){return new Promise(res=>{const s=openSheet('¿Seguro?',`<p class="ask-msg">${msg}</p><div class="btns"><button class="btn ghost" data-close type="button">Cancelar</button><button class="btn danger" data-y type="button">${ok}</button></div>`,'ask');
   $('[data-y]',s).onclick=()=>{closeSheet();res(true)};})}
 let tT;function toast(msg,undo){const t=$('#toast');$('span',t).textContent=msg;const b=$('button',t);b.style.display=undo?'':'none';b.onclick=()=>{undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),undo?6000:2500)}
 function delJ(id){const j=jById(id);if(!j)return;
@@ -1065,7 +1080,7 @@ function renderPescar(){
   const tot=cs.reduce((s,c)=>s+c.cantidad,0);
   const draft={};
   v.innerHTML=`<div class="card active"><div class="date">${fF(a.fecha,{weekday:'long',day:'numeric',month:'long'})}</div><div class="place">${esc(a.lugar||'Sin lugar')}</div><div class="tags">${jTags(a)}</div>
-   <div class="btns"><button class="btn" id="eJ" type="button">${IC.edit} Editar</button><button class="btn" id="oM" type="button">Cambiar de sitio</button><button class="btn" id="fin" type="button">Terminar jornada</button></div>
+   <div class="btns"><button class="btn" id="eJ" type="button">${IC.edit} Editar</button><button class="btn" id="oM" type="button">Cambiar de sitio</button><button class="btn" id="fin" type="button">Terminar jornada</button><button class="btn starbtn" id="stJ" type="button" aria-pressed="${!!a.estrella}">${a.estrella?'★ Muy buena':'☆ Muy buena'}</button></div>
    <p class="storm" id="stormBar" ${st.storm&&Date.now()-st.storm.at<3*3600e3?'':'hidden'}>${esc(st.storm?.msg||'')}</p>
    <div id="trkBar">${trBarHtml(a)}</div></div>
    <div class="grid2"><div class="card"><h3>Nueva captura</h3>${cForm(draft)}<button class="btn pri wide" id="saveC" type="button">Guardar captura</button></div>
@@ -1075,6 +1090,7 @@ function renderPescar(){
     pendingRender=false;render();$('#v-pescar .cform').scrollIntoView({block:'start'});scrollBy(0,-80);toast(`${r.cantidad} × ${r.pez} guardado`)};
   $('#eJ').onclick=()=>editJ(a);
   trHook();
+  $('#stJ').onclick=()=>{toggleStar(a.id);render()};
   $('#oM').onclick=()=>{closeJ(a);const t=trGet();if(t?.on){t.jid=null;trSet(t)}   // el recorrido sigue hasta «Terminar jornada»
     st.preJ={fecha:a.fecha,sitio:1};st.active=null;saveSt();render();scrollTo(0,0);
     toast(`${a.lugar} cerrado${tot?` con ${tot} piezas`:' sin capturas'}. Al llegar al siguiente sitio, pulsa «Empezar a apuntar capturas».`,7000)};
@@ -1086,6 +1102,9 @@ function renderPescar(){
 let jq='',jEnt='',jInc=false,jOpen=null,jLim=40;
 const reqMiss=j=>['fecha','lugar','momento','tiempo','entorno'].filter(k=>!j[k]).concat(j.luna==null?['luna']:[]);
 function hayJ(j,cs){return norm([j.fecha,fF(j.fecha),j.lugar,j.momento,j.tiempo,j.luna,j.entorno,j.momentoMar,j.viento,j.fuerzaViento,j.notas,...cs.flatMap(c=>[c.quien,c.pez,c.tamano,c.cana,c.senuelo,c.cebo,c.detalle])].join(' '))}
+let jStar=false;
+/** Estrella de «jornada muy buena»: se pone y se quita con un toque */
+function toggleStar(id){const j=jById(id);if(!j)return;const on=!j.estrella;put('jornadas',{...j,estrella:on||null});toast(on?'★ Marcada como muy buena':'Estrella quitada')}
 function renderJornadas(){
   const v=$('#v-jornadas');
   if(!$('#jq',v)){v.innerHTML=`<h2>Jornadas</h2><input type="search" id="jq" placeholder="Buscar: pez, lugar, cebo, persona, fecha…"><div class="chips" id="jf" style="margin:10px 0 4px"></div><div id="jl"></div>`;
@@ -1094,10 +1113,11 @@ function renderJornadas(){
 function paintJ(){
   const v=$('#v-jornadas'),byJ=new Map();C().forEach(c=>{(byJ.get(c.jornadaId)||byJ.set(c.jornadaId,[]).get(c.jornadaId)).push(c)});
   const fm=new Map(J().map(j=>[j.id,faltan(j,byJ.get(j.id))])),inc=[...fm.values()].filter(f=>f.n).length;
-  $('#jf',v).innerHTML=['',...ENTORNOS].map(e=>`<button type="button" class="chip s" aria-pressed="${jEnt===e&&!jInc}" data-e="${e}">${e||'Todas'}</button>`).join('')+(inc?`<button type="button" class="chip s" aria-pressed="${jInc}" data-inc>Con datos sin rellenar (${inc})</button>`:'');
-  $$('#jf [data-e]',v).forEach(b=>b.onclick=()=>{jEnt=b.dataset.e;jInc=false;paintJ()});const ib=$('#jf [data-inc]',v);if(ib)ib.onclick=()=>{jInc=!jInc;paintJ()};
+  const nst=J().filter(j=>j.estrella).length;
+  $('#jf',v).innerHTML=['',...ENTORNOS].map(e=>`<button type="button" class="chip s" aria-pressed="${jEnt===e&&!jInc&&!jStar}" data-e="${e}">${e||'Todas'}</button>`).join('')+(nst?`<button type="button" class="chip s" aria-pressed="${jStar}" data-star>★ Muy buenas (${nst})</button>`:'')+(inc?`<button type="button" class="chip s" aria-pressed="${jInc}" data-inc>Con datos sin rellenar (${inc})</button>`:'');
+  $$('#jf [data-e]',v).forEach(b=>b.onclick=()=>{jEnt=b.dataset.e;jInc=false;jStar=false;paintJ()});const sb=$('#jf [data-star]',v);if(sb)sb.onclick=()=>{jStar=!jStar;paintJ()};const ib=$('#jf [data-inc]',v);if(ib)ib.onclick=()=>{jInc=!jInc;paintJ()};
   const terms=norm(jq).split(/\s+/).filter(Boolean);
-  let list=J().filter(j=>(!jEnt||j.entorno===jEnt)&&(!jInc||fm.get(j.id).n));
+  let list=J().filter(j=>(!jEnt||j.entorno===jEnt)&&(!jInc||fm.get(j.id).n)&&(!jStar||j.estrella));
   if(terms.length)list=list.filter(j=>{const h=hayJ(j,byJ.get(j.id)||[]);return terms.every(t=>h.includes(t))});
   list.sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||MOMENTOS.indexOf(b.momento)-MOMENTOS.indexOf(a.momento));
   let html='',cur='';const tot=new Map();list.forEach(j=>{const m=(j.fecha||'').slice(0,7);tot.set(m,(tot.get(m)||0)+(byJ.get(j.id)||[]).reduce((s,c)=>s+c.cantidad,0))});
@@ -1105,15 +1125,16 @@ function paintJ(){
     if(m!==cur){cur=m;html+=`<div class="month"><span>${m?fF(m+'-01',{month:'long',year:'numeric'}):'Sin fecha'}</span><span>${fN(tot.get(m))} piezas</span></div>`}
     const cs=byJ.get(j.id)||[],n=cs.reduce((s,c)=>s+c.cantidad,0),sp=new Map();cs.forEach(c=>sp.set(c.pez,(sp.get(c.pez)||0)+c.cantidad));
     const fj=fm.get(j.id);
-    html+=`<button class="jo" type="button" data-j="${esc(j.id)}" aria-expanded="${jOpen===j.id}"><div class="d"><b>${pd(j.fecha)?.getDate()??'?'}</b><span>${fF(j.fecha,{weekday:'short'})}</span></div><div class="b"><div class="p">${esc(j.lugar||'Sin lugar')}${mBadge(fj.n)}</div><div class="m">${esc([j.entorno,j.momento,j.tiempo].filter(Boolean).join(' · '))}</div><div class="sp">${[...sp].map(([p,k])=>`<span>${esc(p)} ×${k}</span>`).join('')}</div></div><div class="tot">${n}<small>piezas</small></div></button>`;
+    html+=`<button class="jo" type="button" data-j="${esc(j.id)}" aria-expanded="${jOpen===j.id}"><div class="d"><b>${pd(j.fecha)?.getDate()??'?'}</b><span>${fF(j.fecha,{weekday:'short'})}</span></div><div class="b"><div class="p">${j.estrella?'<span class="star" title="Muy buena">★</span> ':''}${esc(j.lugar||'Sin lugar')}${mBadge(fj.n)}</div><div class="m">${esc([j.entorno,j.momento,j.tiempo].filter(Boolean).join(' · '))}</div><div class="sp">${[...sp].map(([p,k])=>`<span>${esc(p)} ×${k}</span>`).join('')}</div></div><div class="tot">${n}<small>piezas</small></div></button>`;
     if(jOpen===j.id)html+=`<div class="jdet"><div class="tags" style="margin-bottom:10px">${jTags(j)}</div>${j.rango?`<p class="small rango">${rangoTxt(j.rango)}</p>`:''}${j.notas?`<p class="small muted">${esc(j.notas)}</p>`:''}${capList(cs.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)))}
-      <div class="btns" style="margin-top:12px"><button class="btn sea" data-go="${esc(j.id)}" type="button">Añadir capturas</button><button class="btn ghost" data-ej="${esc(j.id)}" type="button">${IC.edit} Editar jornada</button>${salRc(j)?.rc?.ruta?`<button class="btn ghost" data-ruta="${esc(salRc(j).own.id)}" type="button">🗺️ Ver ruta</button>`:''}${fj.n?`<button class="btn ghost" data-rv="${esc(j.id)}" type="button">Rellenar lo que falta (${fj.n})</button>`:''}</div></div>`});
+      <div class="btns" style="margin-top:12px"><button class="btn sea" data-go="${esc(j.id)}" type="button">Añadir capturas</button><button class="btn ghost" data-ej="${esc(j.id)}" type="button">${IC.edit} Editar jornada</button><button class="btn ghost starbtn" data-star="${esc(j.id)}" type="button" aria-pressed="${!!j.estrella}">${j.estrella?'★ Muy buena':'☆ Marcar como muy buena'}</button>${salRc(j)?.rc?.ruta?`<button class="btn ghost" data-ruta="${esc(salRc(j).own.id)}" type="button">🗺️ Ver ruta</button>`:''}${fj.n?`<button class="btn ghost" data-rv="${esc(j.id)}" type="button">Rellenar lo que falta (${fj.n})</button>`:''}</div></div>`});
   if(!list.length)html=`<p class="empty">${terms.length?'Nada coincide con esa búsqueda.':'Todavía no hay jornadas.'}</p>`;
   if(list.length>jLim)html+=`<button class="btn ghost wide" id="jmore" type="button">Ver ${Math.min(40,list.length-jLim)} más (quedan ${list.length-jLim})</button>`;
   const jl=$('#jl',v);jl.innerHTML=html;
   $$('[data-j]',jl).forEach(b=>b.onclick=()=>{jOpen=jOpen===b.dataset.j?null:b.dataset.j;paintJ()});
   $$('[data-go]',jl).forEach(b=>b.onclick=()=>{st.active=b.dataset.go;saveSt();location.hash='pescar'});
   $$('[data-ej]',jl).forEach(b=>b.onclick=()=>editJ(jById(b.dataset.ej)));
+  $$('[data-star]',jl).forEach(b=>b.onclick=()=>{toggleStar(b.dataset.star);paintJ()});
   $$('[data-rv]',jl).forEach(b=>b.onclick=()=>{rv.only=b.dataset.rv;rv.q='';const q=$('#rq');if(q)q.value='';location.hash='revision'});
   const jm=$('#jmore',jl);if(jm)jm.onclick=()=>{jLim+=40;paintJ()};
   bindCaps(jl)}
@@ -1250,8 +1271,28 @@ const DIM={
  anio:{l:'Año',g:r=>r.j.fecha?.slice(0,4),chrono:1},dia:{l:'Día de la semana',g:r=>r.j.fecha&&DIAS[pd(r.j.fecha).getDay()],o:[...DIAS.slice(1),DIAS[0]]},
  mar:{l:'Momento del mar',g:r=>marBand(r.j),o:MAR_BANDS},marea:{l:'Marea sube o baja',g:r=>mareaFase(r.j),o:MAREA_FASE},costa:{l:'Viento respecto a la costa',g:r=>r.j.vientoCosta,o:COSTA},tipoPesca:{l:'Tipo de pesca',g:r=>r.j.tipoPesca?.length?r.j.tipoPesca:null,o:TIPOS_ALL,multi:1},viento:{l:'Viento',g:r=>r.j.viento,o:VIENTOS},fuerza:{l:'Fuerza viento',g:r=>r.j.fuerzaViento,o:FUERZAS},
  talla:{l:'Longitud',g:r=>r.c.longitudCm==null?null:String(Math.floor(r.c.longitudCm/10)*10).padStart(3,'0'),f:v=>`${+v}–${+v+9} cm`,chrono:1,m:'(sin medir)'},
- fecha:{l:'Día',g:r=>r.j.fecha,f:v=>fF(v),chrono:1}
+ fecha:{l:'Día',g:r=>r.j.fecha,f:v=>fF(v),chrono:1},
+ estrella:{l:'Estrella',g:r=>r.j.estrella?'★ Muy buena':'Sin estrella',o:['★ Muy buena','Sin estrella']}
 };
+/** Jornadas con estrella: qué tienen en común frente a todas (las del periodo elegido) */
+function starHtml(){const inP=j=>(!an.from||j.fecha>=an.from)&&(!an.to||j.fecha<=an.to);
+  const all=J().filter(inP),S=all.filter(j=>j.estrella);
+  if(!S.length)return`<h3>★ Jornadas muy buenas</h3><p class="small muted">Marca con la estrella las jornadas que fueron muy buenas (en Jornadas, al editar o en la jornada en marcha) y aquí verás qué tienen en común.</p>`;
+  const JD=['entorno','lugar','momento','marea','mar','luna','tiempo','costa','tipoPesca','dia','mes'],rowsJ=x=>({j:x,c:{}});
+  const share=(list,d,v)=>list.filter(j=>dvs(d,rowsJ(j)).includes(v)).length/list.length;
+  const out=[];
+  JD.forEach(d=>{const cnt=new Map();S.forEach(j=>dvs(d,rowsJ(j)).forEach(v=>{if(v!==MISS&&!v.startsWith('('))cnt.set(v,(cnt.get(v)||0)+1)}));
+    const top=[...cnt.entries()].sort((a,b)=>b[1]-a[1])[0];if(!top||top[1]<Math.min(2,S.length))return;
+    const s1=top[1]/S.length,s0=share(all,d,top[0]);out.push({d,v:top[0],n:top[1],s1,s0,lift:s1-s0})});
+  out.sort((a,b)=>b.lift-a.lift||b.s1-a.s1);
+  const cs=C().filter(c=>S.some(j=>j.id===c.jornadaId)),topOf=k=>{const m=new Map();cs.forEach(c=>{const v=k(c);if(v)m.set(v,(m.get(v)||0)+c.cantidad)});return[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3)};
+  const pz=topOf(c=>c.pez),ar=topOf(c=>arte(c)),piezas=cs.reduce((a,c)=>a+c.cantidad,0);
+  const pct=x=>`${Math.round(x*100)} %`;
+  return`<h3>★ Jornadas muy buenas <span class="muted small">(${S.length} de ${all.length})</span></h3>
+   <p class="small muted">${fN(piezas)} piezas en total, ${fN(Math.round(piezas/S.length*10)/10)} por jornada (todas: ${fN(Math.round(C().filter(c=>all.some(j=>j.id===c.jornadaId)).reduce((a,c)=>a+c.cantidad,0)/Math.max(1,all.length)*10)/10)}).</p>
+   ${out.length?`<ul class="starlist">${out.slice(0,7).map(o=>`<li><b>${esc(DIM[o.d].l)}: ${esc(lab(o.d,o.v))}</b><span class="sbar"><i style="width:${Math.round(o.s1*100)}%"></i><em style="left:${Math.round(o.s0*100)}%"></em></span><small>${pct(o.s1)} de las ★ · ${pct(o.s0)} de todas</small></li>`).join('')}</ul>`:'<p class="small muted">Aún son pocas para ver qué tienen en común.</p>'}
+   ${pz.length?`<p class="small"><b>Peces:</b> ${pz.map(([v,n])=>`${esc(v)} (${n})`).join(', ')}${ar.length?` · <b>Señuelo o cebo:</b> ${ar.map(([v,n])=>`${esc(v)} (${n})`).join(', ')}`:''}</p>`:''}
+   <div class="btns"><button class="btn ghost" type="button" id="astarF">${an.f.some(f=>f.d==='estrella')?'Ver todas las capturas':'Analizar solo las ★'}</button></div>`}
 const MEAS={piezas:'Piezas',capturas:'Registros',jornadas:'Jornadas',peso:'Peso'};
 const an={q:'',from:'',to:'',f:[],dim:'pez',dim2:'',m:'piezas',all:false,det:false,detLim:100};
 const dv=(d,r)=>{const v=DIM[d].g(r);return v==null||v===''?(DIM[d].m||MISS):Array.isArray(v)?v.join(' + '):String(v)};
@@ -1277,7 +1318,7 @@ function renderAnalisis(){
    <div class="card"><input type="search" id="aq" placeholder="Buscar en todo: «carpa maiz», «Portosín», «Dani»…">
    <div class="row" style="margin-top:10px"><label class="small muted">Desde<input type="date" id="af"></label><label class="small muted">Hasta<input type="date" id="at"></label></div>
    <div class="scrollx" id="ap" style="margin-top:10px"></div></div>
-   <div class="crumbs" id="acr"></div><div class="kpis" id="ak"></div>
+   <div class="crumbs" id="acr"></div><div class="kpis" id="ak"></div><div class="card star-card" id="astar"></div>
    <div class="grid2"><div class="card"><h3>Agrupar por</h3><div class="scrollx" id="ad"></div><div class="seg" id="am" style="margin-top:8px"></div><div id="ab"></div></div>
    <div class="card"><h3>Cruzar con</h3><select id="a2"></select><div id="ax" class="scroll" style="margin-top:10px"></div></div></div>
    <div class="card" id="adt"></div>`;
@@ -1292,6 +1333,7 @@ function paintA(){
   $$('#ap .chip',v).forEach(b=>b.onclick=()=>{an.from=b.dataset.f;an.to=b.dataset.t;$('#af',v).value=an.from;$('#at',v).value=an.to;paintA()});
   $('#acr',v).innerHTML=`<button class="c root" type="button" data-i="-1">Todas las capturas</button>`+an.f.map((f,i)=>`<span class="muted">›</span><button class="c" type="button" data-i="${i}" title="Quitar este filtro y los siguientes">${esc(DIM[f.d].l)}: ${esc(lab(f.d,f.v))} ✕</button>`).join('');
   $$('#acr .c',v).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;an.f=i<0?[]:an.f.slice(0,i);paintA()});
+  $('#astar',v).innerHTML=starHtml();const asf=$('#astarF',v);if(asf)asf.onclick=()=>{an.f=an.f.some(f=>f.d==='estrella')?an.f.filter(f=>f.d!=='estrella'):[...an.f,{d:'estrella',v:'★ Muy buena'}];paintA()};
   const best=rs.filter(r=>r.c.pesoG!=null).sort((a,b)=>b.c.pesoG-a.c.pesoG)[0];
   const bj=groups(rs,'fecha').length?(()=>{const m=new Map();rs.forEach(r=>{const o=m.get(r.j.id)||{j:r.j,n:0};o.n+=r.c.cantidad;m.set(r.j.id,o)});return[...m.values()].sort((a,b)=>b.n-a.n)[0]})():null;
   // Salidas sin capturas del periodo (solo sin filtros de captura ni búsqueda: no tienen pez, persona, cebo…)
@@ -1402,10 +1444,10 @@ addEventListener('online',()=>{paintPill();sync(false)});addEventListener('offli
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});
 
 /* ---------- export / import ---------- */
-function csv(){const H=['Fecha','Lugar','Momento','El tiempo','Luna','Temperatura','Momento del mar','Entorno','Viento','Fuerza viento','Notas jornada','Quien','Pez','Cantidad','Tamaño pez','Peso (g)','Longitud (cm)','Caña','Señuelo','Cebo','Detalle','Hora inicio','Hora fin','Latitud','Longitud','Hora captura','Marea: referencia','Marea: antes o después','Marea: minutos','Mirando al mar hacia (°)','Viento respecto a la costa','Tipo de pesca','Km caminando','Km corriendo','Km en vehículo','Minutos en movimiento','Kcal','Recorrido completo','Latitud captura','Longitud captura','Tiempo en la captura','Temperatura en la captura','Viento en la captura','Marea en la captura','Tormenta en la captura','Condiciones de toda la jornada'];
+function csv(){const H=['Fecha','Lugar','Momento','El tiempo','Luna','Temperatura','Momento del mar','Entorno','Viento','Fuerza viento','Notas jornada','Quien','Pez','Cantidad','Tamaño pez','Peso (g)','Longitud (cm)','Caña','Señuelo','Cebo','Detalle','Hora inicio','Hora fin','Latitud','Longitud','Hora captura','Marea: referencia','Marea: antes o después','Marea: minutos','Mirando al mar hacia (°)','Viento respecto a la costa','Tipo de pesca','Km caminando','Km corriendo','Km en vehículo','Minutos en movimiento','Kcal','Recorrido completo','Latitud captura','Longitud captura','Tiempo en la captura','Temperatura en la captura','Viento en la captura','Marea en la captura','Tormenta en la captura','Condiciones de toda la jornada','Jornada muy buena (★)'];
   const q=v=>{v=v==null?'':String(v);return/[",\n;]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
   const conC=new Set(C().map(c=>c.jornadaId)),vacias=J().filter(j=>!conC.has(j.id)).map(j=>({j,c:{}}));   // salidas sin capturas: una fila sin pez
-  return '﻿'+[H,...[...rowsAll(),...vacias].sort((a,b)=>(a.j.fecha||'').localeCompare(b.j.fecha||'')).map(({j,c})=>[j.fecha,j.lugar,j.momento,j.tiempo,j.luna,j.temperatura,j.momentoMar,j.entorno,j.viento,j.fuerzaViento,j.notas,c.quien,c.pez,c.cantidad,c.tamano,c.pesoG,c.longitudCm,c.cana,c.senuelo,c.cebo,c.detalle,j.horaInicio,j.horaFin,j.lat,j.lon,c.id?capHM(c,j):null,j.mareaRef,j.mareaSent,j.mareaMin,j.orientacion,j.vientoCosta,j.tipoPesca?.length?[].concat(j.tipoPesca).join(' + '):null,...(j.recorrido?[j.recorrido.km.caminar,j.recorrido.km.correr,j.recorrido.km.vehiculo,Math.round(j.recorrido.min.caminar+j.recorrido.min.correr+j.recorrido.min.vehiculo),j.recorrido.kcal,j.recorrido.completo?'Sí':'No (con huecos)']:[null,null,null,null,null,null]),...(c?[c.lat,c.lon,c.cond?.tiempo,c.cond?.temperatura,c.cond?.viento?`${c.cond.viento} ${c.cond.vientoKmh} km/h`:c.cond?.fuerzaViento,c.cond?.mar?`${c.cond.mar.momentoMar}${c.cond.mar.estado?' ('+c.cond.mar.estado.toLowerCase()+')':''}`:null,c.cond?.tormenta]:[null,null,null,null,null,null,null]),j.rango?rangoParts(j.rango).join(' · '):null])].map(r=>r.map(q).join(',')).join('\n')}
+  return '﻿'+[H,...[...rowsAll(),...vacias].sort((a,b)=>(a.j.fecha||'').localeCompare(b.j.fecha||'')).map(({j,c})=>[j.fecha,j.lugar,j.momento,j.tiempo,j.luna,j.temperatura,j.momentoMar,j.entorno,j.viento,j.fuerzaViento,j.notas,c.quien,c.pez,c.cantidad,c.tamano,c.pesoG,c.longitudCm,c.cana,c.senuelo,c.cebo,c.detalle,j.horaInicio,j.horaFin,j.lat,j.lon,c.id?capHM(c,j):null,j.mareaRef,j.mareaSent,j.mareaMin,j.orientacion,j.vientoCosta,j.tipoPesca?.length?[].concat(j.tipoPesca).join(' + '):null,...(j.recorrido?[j.recorrido.km.caminar,j.recorrido.km.correr,j.recorrido.km.vehiculo,Math.round(j.recorrido.min.caminar+j.recorrido.min.correr+j.recorrido.min.vehiculo),j.recorrido.kcal,j.recorrido.completo?'Sí':'No (con huecos)']:[null,null,null,null,null,null]),...(c?[c.lat,c.lon,c.cond?.tiempo,c.cond?.temperatura,c.cond?.viento?`${c.cond.viento} ${c.cond.vientoKmh} km/h`:c.cond?.fuerzaViento,c.cond?.mar?`${c.cond.mar.momentoMar}${c.cond.mar.estado?' ('+c.cond.mar.estado.toLowerCase()+')':''}`:null,c.cond?.tormenta]:[null,null,null,null,null,null,null]),j.rango?rangoParts(j.rango).join(' · '):null,j.estrella?'Sí':null])].map(r=>r.map(q).join(',')).join('\n')}
 /* Hora de la captura: la del registro, si se apuntó el mismo día de la jornada */
 function capHM(c,j){if(!c.createdAt)return null;const d=new Date(c.createdAt),f=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return f===j.fecha?`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:null}
 function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Este navegador no permite descargar aquí')}}
