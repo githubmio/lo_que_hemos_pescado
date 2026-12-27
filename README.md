@@ -128,3 +128,16 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - **Río**: nuevo tipo de pesca «Ninfa».
 - **Previsto / Lo que pasó** sale plegado; se abre al tocarlo.
 - **ID de cliente de Google**: si el campo está vacío, se usa el de Pesca Galicia (sus Ajustes o su `config.js`), y Pesca Galicia usa el de aquí si no tiene uno.
+
+## Estadísticas, ir a la jornada desde Análisis y «Cancelar» (versión 25)
+
+- **Análisis** tiene dos pestañas: **Estadísticas** (nueva) y **Explorar y cruzar** (lo de antes). Las dos usan los mismos filtros: búsqueda, fechas, periodo y el nuevo **Lugar donde habéis pescado** (lista agrupada de todos los lugares con sus jornadas y piezas).
+- **Estadísticas**: cifras clave, «Lo más destacado» y tablas por grupos:
+  - Cuándo: hora de las capturas (gráfico de 24 h y las 2 mejores horas seguidas), luz al capturar, respecto a la salida/puesta del sol, momento del día.
+  - Mar y luna: marea al capturar, coeficiente de marea (estimado por la luna y el sol), periodo solunar (mayor ±1 h del paso de la luna, menor ±30 min de su salida/puesta), luna, oleaje ese día, mar los 3 días antes.
+  - Tiempo: presión al capturar, presión durante la jornada (subiendo/estable/bajando), viento y dirección al capturar.
+  - Cómo y dónde: tipo de pesca, especies con su récord, lugares, entorno.
+  - Fechas: resumen por meses (con totales por año y la mejor jornada de cada mes), estación, día de la semana.
+  - Las tablas «por piezas» dicen cuándo salieron las capturas; las tablas «por jornada» cuentan también las salidas sin capturas (piezas por jornada y % con capturas). En gris, grupos con pocas jornadas. Tocar una fila abre esas capturas en «Explorar».
+- **Mayor pieza, pieza más larga y mejor jornada** (y los récords por especie y las mejores jornadas del mes) abren esa jornada en Jornadas y resaltan la pieza.
+- **Jornada en marcha**: botón **Cancelar** junto a «Guardar captura»: borrar lo escrito, salir sin cerrar la jornada o, si no tiene capturas, descartarla (se puede deshacer).
