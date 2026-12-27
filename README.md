@@ -112,3 +112,11 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - **Previsión de Pesca Galicia en la jornada** (`jornada.pgPrev`): botón «Hacer la previsión» (abre Pesca Galicia en ese punto y la guarda) y se enlaza sola la previsión de ese día hecha a menos de 5 km. «Ver la previsión» la abre en Pesca Galicia tal como era.
 - **Quién tiene acceso** (Datos, solo el dueño): lista de las invitaciones de Pesca Galicia de este móvil: quién ve lo pescado, quién tiene la app vacía y cuáles están anuladas.
 - Arreglado: la lista de «Ya capturados» del pez se veía montada; los avisos largos mostraban un botón «Deshacer» que no hacía nada.
+
+## Copia de la previsión en la jornada, copias mensuales y clave para importar (versión 23)
+
+- **La jornada guarda su propia copia de la previsión de Pesca Galicia**: entera y comprimida (`jornada.pgPrev.gz`, unos 10–12 kB) y un resumen (`jornada.pgPrev.res`). Va con la copia de Drive y con lo compartido, así que se puede ver dentro de un año aunque Pesca Galicia ya no la tenga. «Ver la previsión» abre Pesca Galicia con esa copia, con el día de la jornada.
+- Las jornadas enlazadas antes copian la previsión solas si todavía está en Pesca Galicia de ese móvil.
+- **Previsto / Lo que pasó** (detalle de la jornada): viento, oleaje, temperatura, cielo y lluvia, presión, mareas, temporal previo y pesca (nota prevista y mejor franja frente a las piezas y sus horas).
+- **Copias mensuales automáticas en Drive**: en la subcarpeta «Copias mensuales» se guarda `Lo que hemos pescado copia aaaa-mm.json`, una por mes (se actualiza una vez al día durante ese mes).
+- **Importar una copia pide la clave** (`admin`). Es solo para evitar un toque por error: no es una protección real, porque el código de la web es público.
