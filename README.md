@@ -141,3 +141,7 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
   - Las tablas «por piezas» dicen cuándo salieron las capturas; las tablas «por jornada» cuentan también las salidas sin capturas (piezas por jornada y % con capturas). En gris, grupos con pocas jornadas. Tocar una fila abre esas capturas en «Explorar».
 - **Mayor pieza, pieza más larga y mejor jornada** (y los récords por especie y las mejores jornadas del mes) abren esa jornada en Jornadas y resaltan la pieza.
 - **Jornada en marcha**: botón **Cancelar** junto a «Guardar captura»: borrar lo escrito, salir sin cerrar la jornada o, si no tiene capturas, descartarla (se puede deshacer).
+
+## Icono nuevo (versión 26)
+
+- Icono de la cesta con el pez: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (con margen para los móviles que recortan el icono en círculo), `apple-touch-icon.png` (iPhone), `favicon-32.png` e `icon.svg`.
