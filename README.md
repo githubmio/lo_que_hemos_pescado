@@ -120,3 +120,11 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - **Previsto / Lo que pasó** (detalle de la jornada): viento, oleaje, temperatura, cielo y lluvia, presión, mareas, temporal previo y pesca (nota prevista y mejor franja frente a las piezas y sus horas).
 - **Copias mensuales automáticas en Drive**: en la subcarpeta «Copias mensuales» se guarda `Lo que hemos pescado copia aaaa-mm.json`, una por mes (se actualiza una vez al día durante ese mes).
 - **Importar una copia pide la clave** (`admin`). Es solo para evitar un toque por error: no es una protección real, porque el código de la web es público.
+
+## Buscar jornadas, fechas permitidas y ID de Google compartido (versión 24)
+
+- **Jornadas**: filtros «Desde», «Hasta» y «Lugar». El lugar se elige solo entre los ya guardados, agrupados aunque estén escritos con distintas mayúsculas o tildes, con el número de jornadas de cada uno. Se ve el total de jornadas y piezas que cumplen el filtro.
+- **Fechas**: no se pueden guardar jornadas posteriores a hoy. Las de años anteriores solo con la clave (`admin`), que vale hasta cerrar la app.
+- **Río**: nuevo tipo de pesca «Ninfa».
+- **Previsto / Lo que pasó** sale plegado; se abre al tocarlo.
+- **ID de cliente de Google**: si el campo está vacío, se usa el de Pesca Galicia (sus Ajustes o su `config.js`), y Pesca Galicia usa el de aquí si no tiene uno.
