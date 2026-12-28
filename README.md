@@ -149,3 +149,12 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 ## Lugares agrupados por entorno (versión 27)
 
 - En los buscadores de Jornadas y Análisis, «Lugar donde habéis pescado» muestra solo el nombre de cada lugar, agrupado en Puertos, Mar, Embalses, Ríos y Otros (embarcación o sin entorno). Cada lugar va en el entorno con el que más se ha usado.
+
+## Lugares: solo el nombre y el tipo de lugar aparte (versión 28)
+
+- **Tipos de lugar**: Playa, Espigón, Rocas, Puerto, Embarcación, Río y Embalse. «Mar» se desglosa en Playa, Espigón y Rocas; las jornadas antiguas de «Mar» que no se pueden clasificar solas quedan como «Mar (sin detallar)» hasta que las cambies. Para mareas, oleaje y Pesca Galicia, Playa, Espigón y Rocas cuentan como mar.
+- **Nombres sin el tipo**: «Puerto de X», «Porto de X» → «X» (Puerto); «Playa de/da/do X», «Praia X» → «X» (Playa); «Espigón de X» → «X» (Espigón); «Rocas…» de Mar → Rocas. Se aplica al cargar, al juntar datos de Drive o de otro móvil y al guardar.
+- **Cambios pedidos**: Porto/Puerto de Cariño → Cariño (Puerto); Puerto de Celeiro (Viveiro) → Celeiro (Puerto); Puerto de Ribadeo → Ribadeo (Puerto); Playa de perros cerca de Area Longa → Lóngara (Playa); Playa Area Longa (San Miguel de Reinante) → Arealonga (Playa); Rocas cerca playa As Pasadas → Pasada (Playa); Portomarín sitio AC, pero debajo del puente → Portomarín sitio AC; Curso Insua de Seivane → Insua de Seivane; Francos cola del embalse → Cola (Embalse).
+- Un lugar es nombre + tipo: «Cariño» puerto y «Cariño» playa son lugares distintos.
+- **Drive y datos › Cambiar el nombre o el tipo de un lugar**: para corregir cualquier lugar (y los «Mar (sin detallar)»).
+- La detección por GPS ya da el tipo: Puerto, Espigón, Playa, Rocas, Embalse o Río, con el nombre sin «Porto de» ni «Praia».
