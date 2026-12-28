@@ -145,3 +145,7 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 ## Icono nuevo (versión 26)
 
 - Icono de la cesta con el pez: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (con margen para los móviles que recortan el icono en círculo), `apple-touch-icon.png` (iPhone), `favicon-32.png` e `icon.svg`.
+
+## Lugares agrupados por entorno (versión 27)
+
+- En los buscadores de Jornadas y Análisis, «Lugar donde habéis pescado» muestra solo el nombre de cada lugar, agrupado en Puertos, Mar, Embalses, Ríos y Otros (embarcación o sin entorno). Cada lugar va en el entorno con el que más se ha usado.
