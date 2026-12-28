@@ -158,3 +158,7 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - Un lugar es nombre + tipo: «Cariño» puerto y «Cariño» playa son lugares distintos.
 - **Drive y datos › Cambiar el nombre o el tipo de un lugar**: para corregir cualquier lugar (y los «Mar (sin detallar)»).
 - La detección por GPS ya da el tipo: Puerto, Espigón, Playa, Rocas, Embalse o Río, con el nombre sin «Porto de» ni «Praia».
+
+## Orden de Análisis (versión 29)
+
+- Después de «Todas las capturas» van las pestañas «Agrupar y cruzar» (primera, se abre por defecto) y «Estadísticas». En «Agrupar y cruzar»: Agrupar por y Cruzar con, después «Jornadas muy buenas», «Por qué se pescó (o no)», el resumen (mayor pieza, pieza más larga, mejor jornada…) y el detalle de capturas.
