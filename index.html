@@ -206,6 +206,14 @@ nav.tabs .nb:empty{display:none}
 .st-t tr.yr td{font-weight:800;background:var(--chip)}.st-m td:first-child{text-align:left}.st-t td.rec{white-space:normal}
 .lnk{background:none;border:0;padding:0;color:var(--sea2);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;text-align:left}
 .st-note{font-size:12px;color:var(--mut);margin:8px 0 0}
+.ex-card h3{margin-bottom:0}.ex-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}.ex-kpis div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.ex-kpis b{display:block;font-size:21px;line-height:1.15}.ex-kpis span{font-size:12px;color:var(--mut)}.ex-kpis .ok b{color:#1f7a4d}.ex-kpis .ko b{color:#b3261e}
+.ex-bar{height:10px;border-radius:6px;background:color-mix(in srgb,#b3261e 22%,transparent);overflow:hidden;margin:10px 0 4px}.ex-bar i{display:block;height:100%;background:#2e9a62;border-radius:6px 0 0 6px}
+.ex-rach{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 14px}.ex-rach li{font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)}.ex-rach span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.ex-m{display:flex;gap:4px;align-items:flex-end;height:150px;margin-top:14px}.ex-m .mo{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;min-width:0}
+.ex-m .bb{flex:1;width:100%;max-width:34px;position:relative}.ex-m .bb i{position:absolute;left:0;right:0;bottom:0;border-radius:5px 5px 1px 1px}.ex-m .bb i.n{background:color-mix(in srgb,var(--sea2) 22%,transparent)}.ex-m .bb i.c{background:#2e9a62;left:22%;right:22%}
+.ex-m .pc{font-size:10px;color:var(--mut);margin-bottom:2px}.ex-m .t{font-size:10px;color:var(--mut);margin-top:3px;white-space:nowrap}
+.ex-leg{font-size:12px;color:var(--mut);margin:6px 0 0}.ex-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px -1px 8px}.ex-leg i.n{background:color-mix(in srgb,var(--sea2) 22%,transparent)}.ex-leg i.c{background:#2e9a62}
 @media(max-width:560px){.st-t{font-size:12.5px}.st-t td.l{min-width:118px}.st-t td.b,.st-t th.b{width:20%}.st-t td,.st-t th{padding-left:4px;padding-right:4px}.st-card{padding:14px 12px}}
 .st-h{display:flex;align-items:flex-end;gap:2px;height:150px;padding-top:4px}.st-h .hb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;background:none;padding:0;cursor:pointer;min-width:0}
 .st-h .hb i{width:100%;border-radius:4px 4px 1px 1px;background:color-mix(in srgb,var(--sea2) 50%,transparent)}.st-h .hb.on i{background:var(--sea2)}.st-h .v{font-size:10px;color:var(--mut);min-height:13px}.st-h .t{font-size:10px;color:var(--mut);height:14px;margin-top:3px}
@@ -247,7 +255,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='29 (28 dic 2026)';   // mismo número que V en sw.js (lqhp-v29): cámbialos juntos
+const VERSION='30 (28 dic 2026)';   // mismo número que V en sw.js (lqhp-v30): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -1694,6 +1702,7 @@ function paintEst(){const v=$('#a-est');if(!v)return;const{R,JS,pz,capF}=stBase(
   v.innerHTML=`<section class="card st-head"><div class="st-kpis"><div><b>${fN(JS.length)}</b><span>jornadas</span></div><div><b>${pct(con,JS.length)}</b><span>con capturas</span></div><div><b>${fN(piezas)}</b><span>piezas</span></div><div><b>${JS.length?f1(piezas/JS.length):'–'}</b><span>piezas por jornada</span></div><div><b>${new Set(R.map(r=>r.c.pez)).size}</b><span>especies</span></div></div>
      ${hl.length?`<h3 class="st-sec" style="margin-top:14px">Lo más destacado</h3><ul class="st-hl">${hl.map(([l,b])=>`<li><span>${esc(l)}</span>${b.k?`<b>${esc(lab(b.d,b.k))}</b> · `:''}${esc(b.txt)}</li>`).join('')}</ul>`:''}
      <p class="st-note">${capF?'Con filtros de captura (pez, cebo, búsqueda…) solo cuentan las jornadas donde hubo esas capturas. ':''}Toca cualquier fila para ver esas capturas en «Explorar». Las tablas por piezas dicen cuándo salieron; las tablas por jornada comparan con las salidas sin capturas.</p></section>
+   <h3 class="st-sec">Salidas</h3><section class="card ex-card">${exitoHtml()}</section>
    <h3 class="st-sec">Cuándo</h3><div class="st-grid">${H.html}${T.luz.html}${T.sol.html}${T.momento.html}</div>
    ${sec('Mar y luna',['marea','coef','solun','luna','ola','ola3'])}
    ${sec('Tiempo',['pres','tend','viento','vdir'])}
@@ -1716,6 +1725,42 @@ function cancelSheet(a,tot,f){const dirty=cDirty(f);
     if(x==='clear'){render();toast('Captura borrada del formulario')}
     else if(x==='exit'){st.active=null;st.storm=null;saveSt();clearInterval(stormT);location.hash='jornadas';toast(`${a.lugar||'La jornada'} sigue abierta: la tienes en Jornadas y en Pescar.`,6000)}
     else if(x==='discard'){st.storm=null;clearInterval(stormT);delJ(a.id)}})}
+
+/* ---------- v30: jornadas a las que habéis ido frente a jornadas con capturas ---------- */
+function exitoHtml(){const R=filtered(),pz=new Map();R.forEach(r=>pz.set(r.j.id,(pz.get(r.j.id)||0)+r.c.cantidad));
+  const capF=!!an.q.trim()||an.f.some(f=>!JDIMS.has(f.d));
+  const JS=J().filter(j=>j.fecha&&(!an.from||j.fecha>=an.from)&&(!an.to||j.fecha<=an.to)&&(!an.lug||anLugKey(j)===an.lug)&&an.f.every(f=>!JDIMS.has(f.d)||dvs(f.d,{j,c:{}}).includes(f.v)))
+    .sort((a,b)=>a.fecha.localeCompare(b.fecha)||MOMENTOS.indexOf(a.momento)-MOMENTOS.indexOf(b.momento));
+  const head=`<h3>🎣 Jornadas idas y jornadas con capturas</h3>`;
+  if(!JS.length)return`${head}<p class="small muted">No hay jornadas con estos filtros.</p>`;
+  const N=JS.length,con=JS.filter(j=>pz.get(j.id)),sin=N-con.length,p=R.reduce((a,r)=>a+r.c.cantidad,0);
+  // rachas, en orden de fecha
+  let cur=0,curCon=null,bestCon=0,bestSin=0,run=0,runCon=null;
+  JS.forEach(j=>{const c=!!pz.get(j.id);if(c===runCon)run++;else{runCon=c;run=1}if(c)bestCon=Math.max(bestCon,run);else bestSin=Math.max(bestSin,run)});cur=run;curCon=runCon;
+  const lastCon=[...JS].reverse().find(j=>pz.get(j.id)),sinceLast=lastCon?JS.length-1-JS.indexOf(lastCon):null;
+  // por mes (los 12 últimos con jornadas)
+  const mm=new Map();JS.forEach(j=>{const k=j.fecha.slice(0,7),o=mm.get(k)||{k,n:0,c:0,p:0};o.n++;if(pz.get(j.id))o.c++;o.p+=pz.get(j.id)||0;mm.set(k,o)});
+  const months=[...mm.values()].sort((a,b)=>a.k.localeCompare(b.k)).slice(-12),mx=Math.max(1,...months.map(x=>x.n));
+  const ys=new Map();JS.forEach(j=>{const k=j.fecha.slice(0,4),o=ys.get(k)||{k,n:0,c:0,p:0};o.n++;if(pz.get(j.id))o.c++;o.p+=pz.get(j.id)||0;ys.set(k,o)});
+  const yl=[...ys.values()].sort((a,b)=>b.k.localeCompare(a.k));
+  const pctN=(a,b)=>b?Math.round(a/b*100):0,mesC=k=>fF(k+'-01',{month:'short'}).replace('.','')+(months.some(x=>x.k.slice(0,4)!==k.slice(0,4))?` ${k.slice(2,4)}`:'');
+  return`${head}<p class="small muted" style="margin-top:2px">${capF?'Cuenta como «con capturas» la jornada en la que salió lo que has filtrado. ':''}Incluye las salidas sin capturas.</p>
+   <div class="ex-kpis">
+    <div><b>${fN(N)}</b><span>jornadas idas</span></div>
+    <div class="ok"><b>${fN(con.length)}</b><span>con capturas · ${pctN(con.length,N)} %</span></div>
+    <div class="ko"><b>${fN(sin)}</b><span>sin capturas · ${pctN(sin,N)} %</span></div>
+    <div><b>${f1(p/N)}</b><span>piezas por jornada ida</span></div>
+    <div><b>${con.length?f1(p/con.length):'–'}</b><span>piezas por jornada con capturas</span></div></div>
+   <div class="ex-bar" title="${pctN(con.length,N)} % de las jornadas con capturas"><i style="width:${pctN(con.length,N)}%"></i></div>
+   <ul class="ex-rach">
+    <li><span>Ahora mismo</span><b>${cur===1?`1 jornada ${curCon?'con':'sin'} capturas`:`${cur} jornadas seguidas ${curCon?'con':'sin'} capturas`}</b></li>
+    <li><span>Mejor racha</span><b>${bestCon===1?'1 jornada con capturas':`${bestCon} jornadas seguidas con capturas`}</b></li>
+    <li><span>Racha más larga sin nada</span><b>${bestSin} ${bestSin===1?'jornada':'jornadas'}</b></li>
+    <li><span>Última jornada con capturas</span><b>${lastCon?`<button type="button" class="lnk" data-goj="${esc(lastCon.id)}">${esc(fF(lastCon.fecha,{day:'numeric',month:'short',year:'numeric'}))} · ${esc(lastCon.lugar||'')}</button>${sinceLast?` <small class="muted">(después, ${sinceLast} sin capturas)</small>`:''}`:'–'}</b></li></ul>
+   ${months.length>1?`<div class="ex-m" aria-label="Jornadas idas y con capturas por mes">${months.map(x=>`<div class="mo" title="${esc(fF(x.k+'-01',{month:'long',year:'numeric'}))}: ${x.n} idas, ${x.c} con capturas, ${x.p} piezas"><span class="pc">${pctN(x.c,x.n)} %</span><div class="bb"><i class="n" style="height:${Math.round(x.n/mx*100)}%"></i><i class="c" style="height:${Math.round(x.c/mx*100)}%"></i></div><span class="t">${esc(mesC(x.k))}</span></div>`).join('')}</div>
+    <p class="ex-leg"><i class="n"></i>idas <i class="c"></i>con capturas · arriba, % de jornadas con capturas</p>`:''}
+   ${yl.length?`<table class="st-t" style="margin-top:10px"><thead><tr><th>Año</th><th>Idas</th><th>Con capturas</th><th>Sin capturas</th><th>Piezas</th><th>Piezas/jornada</th></tr></thead><tbody>${yl.map(y=>`<tr><td class="l">${y.k}</td><td>${y.n}</td><td>${y.c} (${pctN(y.c,y.n)} %)</td><td>${y.n-y.c}</td><td>${fN(y.p)}</td><td>${f1(y.p/y.n)}</td></tr>`).join('')}</tbody></table>`:''}`}
+function bindGoj(el){$$('[data-goj]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();goToJ(b.dataset.goj,b.dataset.goc)})}
 
 const DIM={
  pez:{l:'Pez',g:r=>r.c.pez},lugar:{l:'Lugar',g:r=>r.j.lugar},quien:{l:'Quién',g:r=>r.c.quien},
@@ -1794,6 +1839,7 @@ function renderAnalisis(){
    <div id="a-est"></div><div id="a-exp">
    <div class="grid2"><div class="card"><h3>Agrupar por</h3><div class="scrollx" id="ad"></div><div class="seg" id="am" style="margin-top:8px"></div><div id="ab"></div></div>
    <div class="card"><h3>Cruzar con</h3><select id="a2"></select><div id="ax" class="scroll" style="margin-top:10px"></div></div></div>
+   <div class="card ex-card" id="aexito"></div>
    <div class="card star-card" id="astar"></div><div class="card" id="anotas"></div>
    <h3 class="st-sec">Resumen</h3><div class="kpis" id="ak"></div>
    <div class="card" id="adt"></div></div>`;
@@ -1812,6 +1858,7 @@ function paintA(){
   $$('#ap .chip',v).forEach(b=>b.onclick=()=>{an.from=b.dataset.f;an.to=b.dataset.t;$('#af',v).value=an.from;$('#at',v).value=an.to;paintA()});
   $('#acr',v).innerHTML=`<button class="c root" type="button" data-i="-1">Todas las capturas</button>`+an.f.map((f,i)=>`<span class="muted">›</span><button class="c" type="button" data-i="${i}" title="Quitar este filtro y los siguientes">${esc(DIM[f.d].l)}: ${esc(lab(f.d,f.v))} ✕</button>`).join('');
   $$('#acr .c',v).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;an.f=i<0?[]:an.f.slice(0,i);paintA()});
+  if(an.tab==='exp'){const ex=$('#aexito',v);ex.innerHTML=exitoHtml();bindGoj(ex)}
   $('#anotas',v).innerHTML=notasHtml();
   $('#astar',v).innerHTML=starHtml();const asf=$('#astarF',v);if(asf)asf.onclick=()=>{an.f=an.f.some(f=>f.d==='estrella')?an.f.filter(f=>f.d!=='estrella'):[...an.f,{d:'estrella',v:'★ Muy buena'}];paintA()};
   const best=rs.filter(r=>r.c.pesoG!=null).sort((a,b)=>b.c.pesoG-a.c.pesoG)[0];

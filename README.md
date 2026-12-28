@@ -162,3 +162,7 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 ## Orden de Análisis (versión 29)
 
 - Después de «Todas las capturas» van las pestañas «Agrupar y cruzar» (primera, se abre por defecto) y «Estadísticas». En «Agrupar y cruzar»: Agrupar por y Cruzar con, después «Jornadas muy buenas», «Por qué se pescó (o no)», el resumen (mayor pieza, pieza más larga, mejor jornada…) y el detalle de capturas.
+
+## Jornadas idas y jornadas con capturas (versión 30)
+
+- Tarjeta «🎣 Jornadas idas y jornadas con capturas» en Análisis (en «Agrupar y cruzar», después de Agrupar por, y al principio de «Estadísticas»): jornadas idas, con y sin capturas (%), piezas por jornada ida y por jornada con capturas, barra de éxito, rachas (ahora, mejor racha con capturas, racha más larga sin nada, última jornada con capturas), gráfico de los 12 últimos meses (idas frente a con capturas y su %) y tabla por años. Respeta los filtros; con filtros de captura (pez, cebo…) cuenta como «con capturas» la jornada en la que salió eso.
