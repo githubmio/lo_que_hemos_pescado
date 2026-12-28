@@ -170,3 +170,12 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 ## Orden de «Agrupar y cruzar» (versión 31)
 
 - Agrupar por y Cruzar con → Jornadas idas y con capturas → Resumen → Detalle de capturas → ★ Jornadas muy buenas → 📝 Por qué se pescó (o no), al final de todo.
+
+## Mis señuelos con foto, quién pesca y Análisis en pestañas (versión 32)
+
+- **Pestaña «Señuelos»** (nueva en la barra de abajo): alta de cada señuelo con foto (se reduce en el móvil a 360 px), nombre, tipo (minnow, vinilo, paseante, popper, jig, cucharilla, jibionera…), tamaño, peso, color, marca y notas; «Retirado» para los perdidos (conservan sus estadísticas). Cada tarjeta muestra las piezas, jornadas y % de jornadas con capturas. Los señuelos escritos a mano en capturas antiguas se pueden dar de alta con un toque y sus capturas se vinculan solas.
+- **Al apuntar una captura**: fila con las fotos de tus señuelos más usados y «Mis señuelos» para elegir por foto (agrupados por tipo, con buscador y «Añadir señuelo nuevo»). La captura guarda `senueloId` y el nombre.
+- **Al cerrar cada sitio**: «¿Qué señuelos usaste?» (opcional, con foto), también los que no dieron nada (`jornada.senuelos`). Así se calcula piezas por jornada en la que se usó.
+- **¿Quién pesca?** al empezar la jornada (obligatorio, Jose y/o Dani; recuerda la última elección) → `jornada.pescadores`. En las jornadas antiguas se deduce «Dani y Jose» si pescaron los dos.
+- **Análisis en pestañas**: Agrupar y cruzar · Resumen (cifras, lo más destacado, jornadas idas y con capturas) · Horas y luz · Fechas · Mar y luna · Tiempo · Cómo y dónde (mis señuelos con foto, tipo de señuelo, especies, tipo de pesca, quién pesca, lugares) · Destacadas y notas. La barra de pestañas se desliza y queda fija arriba.
+- Nuevos datos para agrupar: «Señuelo (mis señuelos)», «Tipo de señuelo», «Quién pesca». CSV con «Quién pesca», «Señuelo de mis señuelos» y «Tipo de señuelo».
