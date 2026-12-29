@@ -185,3 +185,16 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - Arreglado: los cambios en «Mis señuelos» no contaban como cambios sin publicar, así que los invitados seguían viendo los nombres antiguos. Ahora se publican solos como el resto.
 - En el móvil de un invitado, lo del dueño (jornadas, capturas y señuelos) manda siempre sobre lo que se haya cambiado allí; los señuelos del dueño se ven pero no se pueden editar.
 - «Cambiar el nombre o el tipo de un lugar» pide la clave (`admin`, en minúsculas).
+
+## Ruta en coche, cañas, vehículos y «Mantenimientos» (versión 34)
+
+- **Iniciar ruta** (opcional, en Pescar): eliges el vehículo y el GPS graba desde casa. «📍 He llegado al pesquero» busca el sitio (nombre y tipo de lugar; si no lo encuentra, queda en blanco). Después, como siempre: empezar a apuntar capturas, cambiar de sitio o terminar la jornada. Al terminar la jornada la ruta sigue («Volviendo a casa») hasta **«Llegar a casa · finalizar viaje»**. Se guarda en el recorrido de la salida `viaje`: vehículo, km de ida y vuelta, litros y coste (con el consumo y el precio de ese día).
+- **Mantenimientos** (antes «Señuelos»): Señuelos · Cañas · Vehículos.
+  - Cañas de partida: Roja 2,4 · Naranja 3,3 · Surfcasting 4,2 · Negra 2,7 · Lubinas 3,2 · Miguel · Enana. Las cañas escritas a mano se asignan solas (negra → Negra 2,7; naranja y naranja 3.6 → Naranja 3,3; roja → Roja 2,4; Surf Casting → Surfcasting 4,2; negra acantilados (3.0) → Lubinas 3,2; Miguel; enana). Las que no se reconocen («Otra») se asignan a mano en Cañas.
+  - Vehículos de partida: Toyota (gasolina, 5,5 l/100 km, 1,60 €/l) y Autocaravana (diésel, 12 l/100 km, 1,70 €/l). Editables.
+- **Captura**: botones con las cañas (la última usada ya marcada); se puede seguir escribiendo.
+- **Quién pesca**: «Solo Jose» o «Jose y Dani».
+- **Calorías de cada uno** con su peso (Datos: Jose y Dani, 62 kg por defecto). Si vais los dos, cuentan para los dos.
+- **Análisis › Resumen › «Viajes y ejercicio»**: km en coche, combustible, gasto por viaje y por pieza, km caminando y kcal de Jose y de Dani, por meses. **Cómo y dónde**: tabla de cañas.
+- Señuelos: «Minou» pasa a «Minnow» y «pluma hundida» a «Ninfa» en todos los datos.
+- CSV: vehículo, km en coche, gasto y km a pie.

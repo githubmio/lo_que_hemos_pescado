@@ -225,6 +225,11 @@ nav.tabs .nb:empty{display:none}
 .sen-alta{display:flex;flex-wrap:wrap;gap:6px}.sen-alta .chip{cursor:pointer}
 .sen-t td.l{min-width:150px}.sen-row{display:inline-flex;align-items:center;gap:8px}.sen-row small{display:block;color:var(--mut);font-size:11px}.sen-mini{width:44px;height:33px;object-fit:cover;border-radius:6px;flex:none;font-size:16px}
 .cap-sen{width:40px;height:30px;object-fit:cover;border-radius:6px;float:right;margin-left:8px;font-size:14px}
+.cpick,.vpick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.cp{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.cp[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}.cp small{opacity:.75;font-weight:500}
+.route-card .rc-h{display:flex;justify-content:space-between;align-items:baseline}.trk-bar.viaje{border-color:#1F6FB2}
+.mant-t{margin-bottom:12px}.mlist{display:grid;gap:8px;margin-top:12px}.mrow{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}.mrow.ret{opacity:.55}
+.mic{font-size:24px;flex:none}.mb{flex:1;min-width:0;display:flex;flex-direction:column}.mb small,.mu small{color:var(--mut);font-size:12px}.mu{text-align:right;font-size:13px;display:flex;flex-direction:column;align-items:flex-end}
+.asig{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}.asig select{max-width:55%}
 .sen-chips .chip{display:inline-flex;align-items:center;gap:6px}.chip-img{width:30px;height:22px;object-fit:cover;border-radius:4px;font-size:12px}
 .ex-card h3{margin-bottom:0}.ex-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}.ex-kpis div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
 .ex-kpis b{display:block;font-size:21px;line-height:1.15}.ex-kpis span{font-size:12px;color:var(--mut)}.ex-kpis .ok b{color:#1f7a4d}.ex-kpis .ko b{color:#b3261e}
@@ -265,7 +270,7 @@ nav.tabs .nb:empty{display:none}
   <a href="#jornadas" data-v="jornadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Jornadas</a>
   <a href="#revision" data-v="revision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 13l2 2 4-4"/></svg>Revisión<b class="nb" id="nbR"></b></a>
   <a href="#analisis" data-v="analisis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>Análisis</a>
-  <a href="#senuelos" data-v="senuelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4 8-5 12-3l4-3v12l-4-3c-4 2-9 1-12-3z"/><circle cx="14.5" cy="11" r="1"/><path d="M8 14v4a2 2 0 0 0 4 0"/></svg>Señuelos</a>
+  <a href="#senuelos" data-v="senuelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4 8-5 12-3l4-3v12l-4-3c-4 2-9 1-12-3z"/><circle cx="14.5" cy="11" r="1"/><path d="M8 14v4a2 2 0 0 0 4 0"/></svg>Mantenimientos</a>
   <a href="#datos" data-v="datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>Drive y datos</a>
 </nav>
 
@@ -277,7 +282,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='33 (28 dic 2026)';   // mismo número que V en sw.js (lqhp-v33): cámbialos juntos
+const VERSION='34 (29 dic 2026)';   // mismo número que V en sw.js (lqhp-v34): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -323,11 +328,11 @@ const ICO={
 const IC={edit:sv('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>'),del:sv('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'),dup:sv('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/>')};
 
 /* ---------- datos ---------- */
-let db={jornadas:[],capturas:[],senuelos:[]}, st={}, tok=null, memOnly=false;
+let db={jornadas:[],capturas:[],senuelos:[],canas:[],vehiculos:[]}, st={}, tok=null, memOnly=false;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){memOnly=true;return null}}
 function load(){
   try{const d=JSON.parse(ls(K));if(d&&d.jornadas)db=d}catch(e){}
-  if(!Array.isArray(db.senuelos))db.senuelos=[];
+  ['senuelos','canas','vehiculos'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
   try{st=JSON.parse(ls(KS))||{}}catch(e){st={}}
   try{tok=JSON.parse(ls(KT))}catch(e){}
   if(!db.seeded&&SEED){
@@ -415,7 +420,7 @@ function migrateJ(j){let ch=false;
       j.momentoMar=`${j.mareaAprox==='<1h'?'A menos de 1 h':'Entre 1 y 2 h'} de la ${j.mareaRef.toLowerCase()}`}
     j.mareaSent=null;j.mareaMin=null;ch=true}
   return ch}
-function migrateAll(){let n=0;db.jornadas.forEach(j=>{if(migrateJ(j))n++});return n}
+function migrateAll(){let n=0;db.jornadas.forEach(j=>{if(migrateJ(j))n++});n+=seedMant();n+=migrate34();return n}
 function moon(f){const d=pd(f);if(!d)return null;const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14);
   let age=((d.getTime()-ref)/864e5)%syn;if(age<0)age+=syn;const toNew=Math.min(age,syn-age),toFull=Math.abs(age-syn/2);
   if(toNew<=5)return{v:'En 5 días Nueva',t:toNew<.75?'Hoy es luna nueva':age<syn/2?`Luna nueva hace ${Math.round(age)} días`:`Luna nueva en ${Math.round(syn-age)} días`};
@@ -541,7 +546,7 @@ function jFormNuevo(j){
   ${field('lugar','Lugar',combo('lugar','lugar',j.lugar,'¿Dónde pescáis?'),{req:1})}</div>
   <p class="hint sitetxt" data-sitetxt>${navigator.geolocation?'📍 Buscando tu posición para saber dónde estás…':''}</p>
   ${field('entorno','Tipo de lugar',chips('entorno',entOpts(j.entorno),j.entorno),{req:1})}
-  ${field('pescadores','¿Quién pesca?',pescChips(j.pescadores||st.lastPesc||[]),{req:1,hint:`Marca a los que vais. ¿Vas con ${QUIENES.join(' o ')}? Márcalo aquí.`})}
+  ${field('pescadores','¿Quién pesca?',pescChips(j.pescadores||st.lastPesc||[]),{req:1,hint:'¿Vas solo o con Dani? Sirve para las estadísticas y las calorías.'})}
   <div class="row">${field('horaInicio','Hora de inicio',`<input type="time" name="horaInicio" value="${esc(hi)}">`,{opt:1,hint:'Con ella se calcula el momento del día.'})}
   ${field('horaFin','Hora de fin',`<input type="time" name="horaFin" value="${esc(j.horaFin||'')}">`,{opt:1,hint:'Se pone sola al pulsar «Terminar jornada».'})}</div>
   ${field('pos','Posición',`<input type="hidden" name="lat" value="${j.lat??''}"><input type="hidden" name="lon" value="${j.lon??''}"><div class="geo"><button class="btn ghost" type="button" data-geo>📍 Actualizar posición</button><span class="hint" data-geotxt>${j.lat!=null?posTxt(j.lat,j.lon):'Sin posición'}</span></div>`,{opt:1,hint:'Hace falta para guardar solos el tiempo, el viento y la marea.'})}
@@ -726,7 +731,9 @@ function hookCond(form){
   form.addEventListener('click',e=>{if(e.target.closest('.chips[data-name="entorno"] .chip,.chips[data-name="momento"] .chip'))later()});
   if($('.chips[data-name="tiempo"]',form))later();   // editar: rellena solo lo que esté vacío
   // Jornada nueva: la posición se toma sola (y con ella el sitio y el entorno)
-  if(form.dataset.nuevo&&!$('[name=lat]',form).value&&navigator.geolocation){
+  const tv=form.dataset.nuevo&&trGet();
+  if(tv?.on&&tv.viaje&&(!(tv.sitios||[]).length||tv.viaje.vuelta0!=null)){const t=$('[data-sitetxt]',form);if(t)t.textContent='De ruta: al llegar al pesquero pulsa «📍 He llegado» y se busca el sitio.'}
+  else if(form.dataset.nuevo&&!$('[name=lat]',form).value&&navigator.geolocation){
     const go=()=>{if(form.isConnected&&!$('[name=lat]',form).value)$('[data-geo]',form)?.click()};
     if(navigator.permissions?.query)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state!=='denied')go();else{const t=$('[data-sitetxt]',form);if(t)t.textContent='Sin permiso de ubicación: escribe el lugar (o da permiso al navegador).'}}).catch(go);else go()}}
 function hookGeo(form){
@@ -793,7 +800,7 @@ function cForm(c={},jid){
   ${field('peso','Peso por pieza',`<div class="wrow"><input type="text" name="peso" inputmode="decimal" autocomplete="off" value="${c.pesoG!=null?dec(kg?c.pesoG/1000:c.pesoG):''}" placeholder="p. ej. 5,5"><input type="hidden" name="unit" value="${kg?'kg':'g'}"><div class="seg" style="margin:0"><button type="button" data-unit="g" aria-pressed="${!kg}">g</button><button type="button" data-unit="kg" aria-pressed="${kg}">kg</button></div></div><div class="hint" data-pesohint></div>`,{opt:1})}
   ${field('longitud','Longitud (cm)',`<input type="text" name="longitud" inputmode="decimal" autocomplete="off" value="${esc(dec(c.longitudCm))}" placeholder="p. ej. 42,5">`,{opt:1})}</div>
   ${field('tamano','Tamaño',combo('tamano','tamano',c.tamano,'Pequeño, mediano…'),{req:1})}
-  ${field('cana','Caña',combo('cana','cana',c.cana,'¿Qué caña?'),{req:1})}
+  ${(()=>{const cid=c.canaId||(!c.id&&!c.cana&&canaById(st.lastCana)?st.lastCana:'');const cv=c.cana||(cid?canaTxt(canaById(cid)):'');return field('cana','Caña',`${canaPickHtml(cid)}<input type="hidden" name="canaId" value="${esc(cid)}">${combo('cana','cana',cv,'O escríbela…')}`,{req:1})})()}
   ${field('arte','Señuelo o cebo',`<div class="seg" role="group"><button type="button" data-tipo="senuelo" aria-pressed="${tipo==='senuelo'}">Señuelo</button><button type="button" data-tipo="cebo" aria-pressed="${tipo==='cebo'}">Cebo</button></div>
     <div data-box="senuelo" ${tipo!=='senuelo'?'hidden':''}><input type="hidden" name="senueloId" value="${esc(c.senueloId||'')}"><div class="lsel">${lselHtml(c.senueloId)}</div>${combo('senuelo','senuelo',c.senuelo,'O escríbelo: vinilo, cucharilla…')}</div>
     <div data-box="cebo" ${tipo!=='cebo'?'hidden':''}>${combo('cebo','cebo',c.cebo,'Sardina, maíz…')}</div>`,{req:1,hint:'Uno de los dos, nunca ambos.'})}
@@ -809,7 +816,7 @@ function readC(form,base={}){
   if(!setErr(form,e))return null;
   if(p!=null&&(d.unit==='kg'||String(d.peso).match(/[.,]/)))p*=1000;
   return{...base,id:base.id||uid('c'),quien:d.quien.trim(),pez:d.pez.trim(),cantidad:n,tamano:d.tamano.trim(),pesoG:p==null?null:Math.round(p),longitudCm:L,
-    cana:d.cana.trim(),senuelo:d.tipo==='senuelo'?a:null,cebo:d.tipo==='cebo'?a:null,senueloId:d.tipo==='senuelo'&&senById(d.senueloId)?d.senueloId:null,detalle:d.detalle.trim()||null}}
+    cana:d.cana.trim(),canaId:canaById(d.canaId)&&d.cana.trim()===canaTxt(canaById(d.canaId))?d.canaId:canaDe(d.cana)&&norm(canaTxt(canaById(canaDe(d.cana))))===norm(d.cana)?canaDe(d.cana):null,senuelo:d.tipo==='senuelo'?a:null,cebo:d.tipo==='cebo'?a:null,senueloId:d.tipo==='senuelo'&&senById(d.senueloId)?d.senueloId:null,detalle:d.detalle.trim()||null}}
 
 /* ---------- hoja modal, toast ---------- */
 const bg=$('#sheetbg'),sh=$('#sheet');
@@ -1210,6 +1217,7 @@ async function siteToForm(form,lat,lon){const txt=$('[data-sitetxt]',form);if(tx
   let r=null;try{r=await detectSite(lat,lon)}catch(e){}
   if(!form.isConnected)return;
   if(!r){if(txt)txt.textContent=navigator.onLine?'No se reconoce el sitio: escribe el lugar.':'Sin conexión: escribe el lugar.';return}
+  {const fx={lugar:r.lugar,entorno:r.entorno};lugFix(fx);r={...r,lugar:fx.lugar,entorno:fx.entorno}}   // sin «Praia de», «Porto de»…
   const li=$('[name=lugar]',form);
   if(r.lugar&&li&&(!li.value.trim()||li.dataset.auto)){li.value=r.lugar;li.dataset.auto='1';li.closest('.field')?.classList.add('autof');li.dispatchEvent(new Event('input',{bubbles:true}))}
   if(r.entorno)autoChip(form,'entorno',r.entorno);
@@ -1318,6 +1326,7 @@ function trStop(save=true){const t=trGet();trUnwatch();trSet(null);if(!t||!save)
   const ids=(t.sitios||[t.jid]).filter(id=>jById(id));ids.forEach(id=>{const x=jById(id);if(x.salidaId!==t.salida&&t.salida)put('jornadas',{...x,salidaId:t.salida})});
   const j=jById(ids[0]);if(!j)return null;
   const rc=t.pts.length>=2?trBuild(t):{v:1,km:{caminar:0,correr:0,vehiculo:0},min:{caminar:0,correr:0,vehiculo:0},kcal:st.peso?0:null,peso:st.peso||null,huecos:0,kmHuecos:0,completo:true,desde:null,hasta:null,ruta:'',seg:[]};
+  if(t.viaje)rc.viaje=viajeDe(t,trSummary(t.pts,null));
   j.recorrido=rc;put('jornadas',j);return rc}
 /** Recorrido de la jornada o, si es un sitio de una salida, el de toda la salida */
 function salRc(j){if(j.recorrido)return{rc:j.recorrido,own:j,propio:1};if(!j.salidaId)return null;const o=J().find(x=>x.salidaId===j.salidaId&&x.recorrido);return o?{rc:o.recorrido,own:o}:null}
@@ -1327,20 +1336,20 @@ function rcTxt(rc){if(!rc)return'';const p=Object.keys(MODOS).filter(m=>rc.km[m]
   return(p.length?p.join(' · '):'Sin desplazamiento')+(rc.kcal?` · ${fN(rc.kcal)} kcal`:'')}
 /** Barra del recorrido en la jornada activa */
 function trBarHtml(a){const t=trGet();
-  if(!a){if(!t?.on)return'';const S=trSummary(t.pts,st.peso||null),n=(t.sitios||[]).filter(id=>jById(id)).length;   // entre un sitio y otro
+  if(!a){if(!t?.on)return'';if(t.viaje&&(!(t.sitios||[]).length||t.viaje.vuelta0!=null))return viajeBarHtml(t);const S=trSummary(t.pts,st.peso||null),n=(t.sitios||[]).filter(id=>jById(id)).length;   // entre un sitio y otro
     return`<div class="trk-bar on"><div class="trk-h"><b>🧭 Salida en curso</b><span>${kmF(kmTot(S.km))} km</span></div>
       <div class="trk-m">${Object.keys(MODOS).map(m=>`<span>${MODOS[m].ic} ${kmF(S.km[m])}</span>`).join('')}${S.kcal!=null?`<span>🔥 ${fN(S.kcal)} kcal</span>`:''}<span>${n} sitio${n===1?'':'s'}</span></div>
       <p class="hint">Sigue grabando mientras vas al siguiente sitio. Al llegar, pulsa «Empezar a apuntar capturas».</p>
       <button class="btn" type="button" id="trkStop">Terminar salida</button></div>`}
   if(t?.on&&t.jid===a.id){const S=trSummary(t.pts,st.peso||null),mv=Math.round(S.min.caminar+S.min.correr+S.min.vehiculo);
     return`<div class="trk-bar on"><div class="trk-h"><b>📍 Grabando recorrido</b><span>${kmF(kmTot(S.km))} km</span></div>
-      <div class="trk-m">${Object.keys(MODOS).map(m=>`<span>${MODOS[m].ic} ${kmF(S.km[m])}</span>`).join('')}<span>⏱ ${mv} min</span>${S.kcal!=null?`<span>🔥 ${fN(S.kcal)} kcal</span>`:''}</div>
+      <div class="trk-m">${Object.keys(MODOS).map(m=>`<span>${MODOS[m].ic} ${kmF(S.km[m])}</span>`).join('')}<span>⏱ ${mv} min</span>${S.kcal!=null?`<span>🔥 ${fN(S.kcal)} kcal</span>`:''}${t.viaje?`<span>💶 ${eur(costeDe(S.km.vehiculo,vehById(t.viaje.veh)))}</span>`:''}</div>
       <p class="hint">${TRK.err==='perm'?'⚠️ Sin permiso de ubicación: no se está grabando.':TRK.err==='gps'?'⚠️ Sin señal del GPS ahora mismo.':`GPS ±${t.acc??'?'} m · ${S.huecos?`${S.huecos} tramo${S.huecos>1?'s':''} con la pantalla apagada (en línea recta) · `:''}Mantén la app abierta mientras os desplazáis: la pantalla no se apagará.`}${st.peso?'':' Pon tu peso en Datos para calcular las calorías.'}</p>
       <button class="btn" type="button" id="trkStop">Parar recorrido</button></div>`}
   if(a.recorrido)return`<div class="trk-bar"><div class="trk-h"><b>Recorrido</b><span>${kmF(kmTot(a.recorrido.km))} km</span></div><div class="trk-m"><span>${rcTxt(a.recorrido)}</span></div>${a.recorrido.ruta?`<button class="btn ghost" type="button" data-ruta="${esc(a.id)}">🗺️ Ver ruta</button>`:''}</div>`;
   return a.fecha===today()?`<button class="btn ghost wide trk-start" type="button" id="trkGo">📍 Registrar recorrido (km)</button>`:''}
 function trPaint(){const el=$('#trkBar');if(!el||cur!=='pescar')return;const a=st.active&&jById(st.active);el.innerHTML=trBarHtml(a||null);trHook()}
-function trHook(){const b=$('#trkStop');if(b)b.onclick=()=>{const rc=trStop(true);render();toast(rc?`Recorrido guardado: ${kmF(kmTot(rc.km))} km`:'Recorrido parado')};
+function trHook(){viajeHook();const b=$('#trkStop');if(b)b.onclick=()=>{const rc=trStop(true);render();toast(rc?`Recorrido guardado: ${kmF(kmTot(rc.km))} km`:'Recorrido parado')};
   const g=$('#trkGo');if(g)g.onclick=()=>trStart(st.active)}
 document.addEventListener('visibilitychange',()=>{const t=trGet();if(!t?.on)return;
   if(document.visibilityState==='visible'){trWatch();trPaint()}});
@@ -1368,7 +1377,7 @@ async function showRoute(id){const j=jById(id),rc=j?.recorrido;if(!rc?.ruta)retu
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ruta]');if(b){e.preventDefault();showRoute(b.dataset.ruta)}});
 
 /* ---------- vista Pescar ---------- */
-const jTags=j=>[compDe(j)&&`👥 ${compDe(j)}`,(()=>{const x=salRc(j);return x&&`🧭 ${x.propio?'':'Salida: '}${kmF(kmTot(x.rc.km))} km${x.rc.kcal?` · ${fN(x.rc.kcal)} kcal`:''}`})(),j.entorno,j.momento,(j.horaInicio||j.horaFin)&&`${j.horaInicio||'?'}–${j.horaFin||'?'}`,j.lat!=null&&'📍 Con posición',j.tiempo&&`${ICO[j.tiempo]||''}${esc(j.tiempo)}`,j.luna!=null&&`Luna ${lunaTxt(j.luna)}`,j.temperatura!=null&&`${j.temperatura} °C`,j.momentoMar,j.viento&&'Viento '+j.viento,j.fuerzaViento&&'Viento: '+j.fuerzaViento,j.vientoCosta&&'Viento '+j.vientoCosta.toLowerCase(),j.tipoPesca?.length&&'🎣 '+[].concat(j.tipoPesca).join(', ')].filter(Boolean).map(t=>`<span class="tag">${t.includes('<svg')?t:esc(t)}</span>`).join('');
+const jTags=j=>[compDe(j)&&`👥 ${compDe(j)}`,(()=>{const x=salRc(j);return x&&`🧭 ${x.propio?'':'Salida: '}${kmF(kmTot(x.rc.km))} km${(x.rc.km.caminar||0)+(x.rc.km.correr||0)>=0.01?` (🚶 ${kmF((x.rc.km.caminar||0)+(x.rc.km.correr||0))})`:''}${kcalTxt(x.rc,x.own)?` · ${kcalTxt(x.rc,x.own)}`:''}`})(),(()=>{const x=salRc(j);return x?.rc.viaje&&viajeTxt(x.rc.viaje)})(),j.entorno,j.momento,(j.horaInicio||j.horaFin)&&`${j.horaInicio||'?'}–${j.horaFin||'?'}`,j.lat!=null&&'📍 Con posición',j.tiempo&&`${ICO[j.tiempo]||''}${esc(j.tiempo)}`,j.luna!=null&&`Luna ${lunaTxt(j.luna)}`,j.temperatura!=null&&`${j.temperatura} °C`,j.momentoMar,j.viento&&'Viento '+j.viento,j.fuerzaViento&&'Viento: '+j.fuerzaViento,j.vientoCosta&&'Viento '+j.vientoCosta.toLowerCase(),j.tipoPesca?.length&&'🎣 '+[].concat(j.tipoPesca).join(', ')].filter(Boolean).map(t=>`<span class="tag">${t.includes('<svg')?t:esc(t)}</span>`).join('');
 const capLine=c=>`${c.senueloId&&senById(c.senueloId)?senImg(senById(c.senueloId),'cap-sen'):''}<b>${esc(c.pez)}</b> · ${esc(c.quien)}<div>${[c.tamano,fP(c.pesoG),fL(c.longitudCm),c.cana,c.senuelo?'Señuelo: '+c.senuelo:'Cebo: '+c.cebo].filter(Boolean).map(esc).join(' · ')}</div>`;
 function capList(cs,opts={}){if(!cs.length)return `<p class="empty">Aún no hay capturas en esta jornada.</p>`;
   return `<ul class="caps">${cs.map(c=>`<li data-c="${esc(c.id)}"><span class="n">${c.cantidad}</span><div class="t">${capLine(c)}${capCC(c)}</div>${opts.dup?`<button class="ib" data-a="dup" title="Otra igual" aria-label="Repetir captura">+1</button>`:''}<button class="ib" data-a="edit" aria-label="Editar">${IC.edit}</button></li>`).join('')}</ul>`}
@@ -1378,17 +1387,17 @@ function renderPescar(){
   const v=$('#v-pescar'),a=st.active&&jById(st.active);
   if(!a){const rec=J().sort((x,y)=>(y.fecha||'').localeCompare(x.fecha||'')||(y.updatedAt-x.updatedAt)).slice(0,4);
     const pre=st.preJ||{},byR=capsBy();
-    const trk=trGet()?.on?`<div class="card"><div id="trkBar">${trBarHtml(null)}</div></div>`:'';
+    const trk=trGet()?.on?`<div class="card"><div id="trkBar">${trBarHtml(null)}</div></div>`:viajeCardHtml();
     v.innerHTML=`${trk}<h2>${pre.sitio?'Nuevo sitio':pre.fecha?'Otro momento de la jornada':'Nueva jornada'}</h2><div class="card">${jForm(pre,{nuevo:1})}<button class="btn pri wide" id="startJ" type="button">Empezar a apuntar capturas</button><button class="btn wide" id="zeroJ" type="button" style="margin-top:8px">Guardar jornada sin capturas</button><a class="btn wide ghost" id="pgNew" href="${PG_APP}" style="margin-top:8px;text-decoration:none">📄 Antes, hacer la previsión en Pesca Galicia</a><p class="hint" style="margin:6px 0 0">La previsión que guardes allí hoy, cerca de aquí, se enlaza sola a la jornada.</p></div>
     ${rec.length?`<h3 style="margin-top:20px">O sigue en una jornada reciente</h3>${rec.map(j=>`<button class="jo" type="button" data-cont="${esc(j.id)}"><div class="d"><b>${pd(j.fecha)?.getDate()??'?'}</b><span>${fF(j.fecha,{month:'short'})}</span></div><div class="b"><div class="p">${esc(j.lugar||'Sin lugar')}${mBadge(faltan(j,byR.get(j.id)).n)}</div><div class="m">${esc([j.momento,j.entorno].filter(Boolean).join(' · '))}</div></div></button>`).join('')}`:''}`;
     const f=$('form',v);hookJ(f);
     trHook();
-    $('#startJ').onclick=()=>{keepAlive();askNotif();const r=readJ(f);if(!r)return;const wantTr=!!$('[name=track]',f)?.checked;
+    $('#startJ').onclick=()=>{keepAlive();askNotif();const r=readJ(f);if(!r)return;{const tp=trGet();const lp=tp?.on&&tp.pts[tp.pts.length-1];if(lp&&r.lat==null){r.lat=lp[0];r.lon=lp[1]}}const wantTr=!!$('[name=track]',f)?.checked;
       const same=r.momento&&J().find(x=>x.fecha===r.fecha&&norm(x.lugar)===norm(r.lugar)&&x.momento===r.momento);
       if(same){st.active=same.id;toast('Esa jornada ya existía: sigues en ella')}else{put('jornadas',r);st.active=r.id;fillJornada(r.id)}
       if($('[name=track]',f))st.trackDef=wantTr;
       if(r.pescadores)st.lastPesc=r.pescadores;
-      const t=trGet();if(t?.on){t.jid=st.active;t.sitios=[...new Set([...(t.sitios||[]),st.active])];trSet(t);const x=jById(st.active);if(x&&t.salida)put('jornadas',{...x,salidaId:t.salida})}   // la salida sigue en este sitio
+      const t=trGet();if(t?.on){t.jid=st.active;t.sitios=[...new Set([...(t.sitios||[]),st.active])];if(t.viaje){const km=trSummary(t.pts,null).km.vehiculo;if(t.viaje.kmIda==null)t.viaje.kmIda=km;t.viaje.vuelta0=null}trSet(t);const x=jById(st.active);if(x&&t.salida)put('jornadas',{...x,salidaId:t.salida})}   // la salida sigue en este sitio
       st.preJ=null;saveSt();render();scrollTo(0,0);stormStart();if(wantTr&&!t?.on)trStart(st.active)};
     $('#pgNew').onclick=async e=>{e.preventDefault();toast('Buscando tu posición…');const p=await posNow(),fe=$('[name=fecha]',f)?.value||today();location.href=pgNewLink(p?.lat,p?.lon,fe)};
     $('#zeroJ').onclick=async()=>{keepAlive();const r=readJ(f);if(!r)return;const x=await cierreSheet(r,{titulo:'Jornada sin capturas'});if(!x)return;r.tipoPesca=x.tipos;r.notas=x.notas;r.senuelos=x.sen?.length?x.sen:null;if($('[name=track]',f)?.checked)setTimeout(()=>toast('El recorrido solo se graba con «Empezar a apuntar capturas»: esta jornada se guarda sin él.',7000),3600);
@@ -1409,7 +1418,7 @@ function renderPescar(){
    <div class="grid2"><div class="card"><h3>Nueva captura</h3>${cForm(draft)}<div class="btns cbtns"><button class="btn ghost" id="cancC" type="button">Cancelar</button><button class="btn pri" id="saveC" type="button">Guardar captura</button></div></div>
    <div class="card"><h3>Capturas de hoy <span class="muted small">· ${tot} piezas</span></h3>${capList(cs,{dup:1})}${tot?'':'<p class="hint">Si no pescáis nada, pulsa «Terminar jornada» igualmente: la salida sin capturas sirve para saber qué condiciones no funcionan.</p>'}</div></div>`;
   const f=$('.cform',v);wire(f);
-  $('#saveC').onclick=()=>{keepAlive();const r=readC(f);if(!r)return;r.jornadaId=a.id;r.createdAt=Date.now();put('capturas',r);capSnap(r.id);
+  $('#saveC').onclick=()=>{keepAlive();const r=readC(f);if(!r)return;if(r.canaId){st.lastCana=r.canaId;saveSt()}r.jornadaId=a.id;r.createdAt=Date.now();put('capturas',r);capSnap(r.id);
     pendingRender=false;render();$('#v-pescar .cform').scrollIntoView({block:'start'});scrollBy(0,-80);toast(`${r.cantidad} × ${r.pez} guardado`)};
   $('#cancC').onclick=()=>cancelSheet(a,tot,f);
   $('#eJ').onclick=()=>editJ(a);
@@ -1419,7 +1428,8 @@ function renderPescar(){
   $('#oM').onclick=async()=>{const x=await cierreSheet(a);if(!x)return;put('jornadas',{...(jById(a.id)||a),tipoPesca:x.tipos,notas:x.notas,senuelos:x.sen?.length?x.sen:null});closeJ(a);const t=trGet();if(t?.on){t.jid=null;trSet(t)}   // el recorrido sigue hasta «Terminar jornada»
     st.preJ={fecha:a.fecha,sitio:1};st.active=null;saveSt();render();scrollTo(0,0);
     toast(`${a.lugar} cerrado${tot?` con ${tot} piezas`:' sin capturas'}. Al llegar al siguiente sitio, pulsa «Empezar a apuntar capturas».`,7000)};
-  $('#fin').onclick=async()=>{const x=await cierreSheet(a,{titulo:'Terminar jornada'});if(!x)return;put('jornadas',{...(jById(a.id)||a),tipoPesca:x.tipos,notas:x.notas,senuelos:x.sen?.length?x.sen:null});closeJ(a);const t=trGet(),rc=t?.on?trStop(true):null;
+  $('#fin').onclick=async()=>{const x=await cierreSheet(a,{titulo:'Terminar jornada'});if(!x)return;put('jornadas',{...(jById(a.id)||a),tipoPesca:x.tipos,notas:x.notas,senuelos:x.sen?.length?x.sen:null});closeJ(a);const t=trGet();let rc=null;
+    if(t?.on&&t.viaje){t.jid=null;t.viaje.vuelta0=trSummary(t.pts,null).km.vehiculo;trSet(t);setTimeout(()=>toast('Jornada terminada. La ruta sigue: al llegar a casa pulsa «Llegar a casa».',8000),2600)}else if(t?.on)rc=trStop(true);
     st.active=null;st.storm=null;saveSt();clearInterval(stormT);render();toast((tot?`Jornada terminada: ${tot} piezas`:'Salida sin capturas guardada: también cuenta para las conclusiones')+(rc?` · Recorrido: ${rcTxt(rc)}`:''),rc?7000:undefined)};
   bindCaps(v)}
 
@@ -1720,6 +1730,7 @@ function paintStats(tab){const v=$('#a-'+tab);if(!v)return;const{R,JS,pz,capF}=s
     viento:()=>stCap('vientoCap',R,{title:'Viento al capturar'}),
     vdir:()=>stCap('vientoDir',R,{title:'Dirección del viento al capturar'}),
     senTipo:()=>stCap('senTipo',R,{title:'Tipo de señuelo',sub:'Piezas con cada tipo (minnow, vinilo…)'}),
+    cana:()=>stCap('canaCat',R,{title:'Cañas',sub:'Piezas con cada caña'}),
     momento:()=>stJor('momento',JS,pz,{title:'Momento del día'}),
     tipo:()=>stJor('tipoPesca',JS,pz,{title:'Tipo de pesca',sub:'Por jornada; una jornada con varios tipos cuenta en cada uno'}),
     comp:()=>stJor('compania',JS,pz,{title:'Quién pesca',sub:'Jornadas solo o acompañado'}),
@@ -1743,7 +1754,7 @@ function paintStats(tab){const v=$('#a-'+tab);if(!v)return;const{R,JS,pz,capF}=s
   if(tab==='fechas')v.innerHTML=grid('',['estacion','dia'],stMonths(JS,pz,R))+foot;
   if(tab==='mar')v.innerHTML=grid('',['marea','coef','solun','luna','ola','ola3'])+foot;
   if(tab==='tiempo')v.innerHTML=grid('',['pres','tend','viento','vdir'])+foot;
-  if(tab==='como')v.innerHTML=grid('Señuelos',['senTipo'],stSenuelos(JS,R))+grid('Pesca',['tipo','comp'],stSpecies(R))+grid('Lugares',['lugar','entorno'])+foot;
+  if(tab==='como')v.innerHTML=grid('Señuelos',['senTipo'],stSenuelos(JS,R))+grid('Pesca',['tipo','cana','comp'],stSpecies(R))+grid('Lugares',['lugar','entorno'])+foot;
   $$('[data-d][data-v]',v).forEach(el=>el.onclick=e=>{if(e.target.closest('[data-goj]'))return;an.tab='exp';drill(el.dataset.d,el.dataset.v);scrollTo({top:$('#acr')?.offsetTop-70||0,behavior:'smooth'})});
   $$('[data-mon]',v).forEach(b=>b.onclick=()=>{const k=b.dataset.mon,[y,mo]=k.split('-').map(Number);an.from=k+'-01';an.to=`${k}-${String(new Date(y,mo,0).getDate()).padStart(2,'0')}`;$('#af').value=an.from;$('#at').value=an.to;paintA()});
   $$('[data-goj]',v).forEach(b=>b.onclick=e=>{e.stopPropagation();goToJ(b.dataset.goj,b.dataset.goc)})}
@@ -1886,8 +1897,8 @@ document.addEventListener('input',e=>{if(e.target.name!=='senuelo')return;const 
 
 /** Pantalla «Señuelos»: mantenimiento con foto y lo que ha pescado cada uno */
 let senQ='',senT='',senRet=false;
-function renderSenuelos(){const v=$('#v-senuelos'),all=S(),uso=senUso(J(),rowsAll());
-  if(!$('#senq',v)){v.innerHTML=`<div class="sen-hd"><h2 style="margin:0">Mis señuelos</h2><button class="btn pri" type="button" id="senAdd">➕ Añadir</button></div>
+function renderSenuelos(){const v=$('#mantB'),all=S(),uso=senUso(J(),rowsAll());
+  if(!$('#senq',v)){v.innerHTML=`<div class="sen-hd"><h3 style="margin:0">Mis señuelos</h3><button class="btn pri" type="button" id="senAdd">➕ Añadir</button></div>
     <p class="small muted" style="margin:4px 0 10px">Guarda cada señuelo con su foto. Al apuntar una captura lo eliges tocando su foto, y al cerrar cada sitio marcas los que usaste: así sabrás cuáles dan mejor resultado (Análisis › Cómo y dónde).</p>
     <input type="search" id="senq" placeholder="Buscar: nombre, color, marca…" autocomplete="off"><div class="scrollx" id="senf" style="margin:10px 0"></div><div id="senl"></div>`;
     $('#senAdd',v).onclick=()=>senEdit({});$('#senq',v).oninput=e=>{senQ=e.target.value;renderSenuelos()}}
@@ -1905,6 +1916,147 @@ function renderSenuelos(){const v=$('#v-senuelos'),all=S(),uso=senUso(J(),rowsAl
   $$('[data-sen]',v).forEach(b=>b.onclick=()=>senEdit(senById(b.dataset.sen)));
   $$('[data-alta]',v).forEach(b=>b.onclick=()=>senEdit({nombre:b.dataset.alta,tipo:senTipoDe({senuelo:b.dataset.alta})}))}
 
+/* ---------- v34: cañas y vehículos (pestaña «Mantenimientos») ---------- */
+const CANAS_INI=[['cana-roja','Roja',2.4],['cana-naranja','Naranja',3.3],['cana-surf','Surfcasting',4.2],['cana-negra','Negra',2.7],['cana-lubinas','Lubinas',3.2],['cana-miguel','Miguel',null],['cana-enana','Enana',null]];
+const VEH_INI=[['veh-toyota','Toyota','Gasolina',5.5,1.60],['veh-autocaravana','Autocaravana','Diésel',12,1.70]];
+const CA=()=>(db.canas||[]).filter(x=>!x.deleted),VH=()=>(db.vehiculos||[]).filter(x=>!x.deleted);
+const canaById=id=>id&&(db.canas||[]).find(x=>x.id===id&&!x.deleted)||null,vehById=id=>id&&(db.vehiculos||[]).find(x=>x.id===id&&!x.deleted)||null;
+const canaTxt=c=>c?`${c.nombre}${c.longM!=null?' '+dec(c.longM):''}`:'';
+/** Caña del catálogo que corresponde a un texto escrito a mano («caña negra acantilados 3.0» → Lubinas 3,2) */
+function canaDe(t){const n=norm(t||'');if(!n)return null;
+  const id=/acantilad|lubina/.test(n)?'cana-lubinas':/surf/.test(n)?'cana-surf':/negra/.test(n)?'cana-negra':/naranja/.test(n)?'cana-naranja':/roja/.test(n)?'cana-roja':/miguel/.test(n)?'cana-miguel':/enana/.test(n)?'cana-enana':null;
+  if(id&&canaById(id))return id;const c=CA().find(x=>norm(canaTxt(x))===n||n.includes(norm(x.nombre)));return c?.id||null}
+/** Cañas y vehículos de partida (ids fijos: en todos los móviles son los mismos registros) */
+function seedMant(){let ch=0;if(!Array.isArray(db.canas))db.canas=[];if(!Array.isArray(db.vehiculos))db.vehiculos=[];
+  CANAS_INI.forEach(([id,nombre,longM])=>{if(!db.canas.some(x=>x.id===id)){db.canas.push({id,nombre,longM,updatedAt:1});ch++}});
+  VEH_INI.forEach(([id,nombre,combustible,consumo,precio])=>{if(!db.vehiculos.some(x=>x.id===id)){db.vehiculos.push({id,nombre,combustible,consumo,precio,updatedAt:1});ch++}});
+  return ch}
+/** Cañas escritas a mano → catálogo; «Minou» → «Minnow»; «pluma hundida» → «Ninfa» */
+const SEN_REN=[[/\bminou\b/gi,'Minnow'],[/\bpluma hundida\b/gi,'Ninfa']];
+const senRen=t=>{let o=String(t||'');SEN_REN.forEach(([re,v])=>{o=o.replace(re,v)});return o};
+function migrate34(){let n=0;const now=Date.now();
+  (db.capturas||[]).forEach(c=>{if(c.comp||c.deleted)return;let ch=false;
+    if(c.cana&&!c.canaId){const id=canaDe(c.cana);if(id){c.canaId=id;c.cana=canaTxt(canaById(id));ch=true}}
+    if(c.senuelo&&senRen(c.senuelo)!==c.senuelo){c.senuelo=senRen(c.senuelo);ch=true}
+    if(c.cebo&&senRen(c.cebo)!==c.cebo){c.cebo=senRen(c.cebo);ch=true}
+    if(ch){c.updatedAt=now;n++}});
+  (db.senuelos||[]).forEach(l=>{if(l.comp||l.deleted)return;const nn=senRen(l.nombre);if(nn!==l.nombre){l.nombre=nn;l.updatedAt=now;n++}});
+  return n}
+
+/* Elegir la caña en la captura: botones con las cañas (la última usada ya marcada) */
+function canaPickHtml(id){const L=CA().filter(c=>!c.retirado||c.id===id);if(!L.length)return'';
+  return`<div class="cpick">${L.map(c=>`<button type="button" class="cp" data-cid="${esc(c.id)}" aria-pressed="${c.id===id}">${esc(canaTxt(c))}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.cpick [data-cid]');if(!b)return;e.preventDefault();const f=b.closest('form'),c=canaById(b.dataset.cid);if(!f||!c)return;
+  const h=$('[name=canaId]',f),t=$('[name=cana]',f);if(h)h.value=c.id;if(t)t.value=canaTxt(c);$$('.cpick [data-cid]',f).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));clearErr($('[data-f=cana]',f))});
+document.addEventListener('input',e=>{if(e.target.name!=='cana')return;const f=e.target.closest('form'),h=f&&$('[name=canaId]',f);if(!h||!h.value)return;
+  if(e.target.value.trim()!==canaTxt(canaById(h.value))){h.value='';$$('.cpick [data-cid]',f).forEach(x=>x.setAttribute('aria-pressed','false'))}});
+
+/* ---------- v34: viaje en coche (ruta de casa al pesquero y vuelta) ---------- */
+const litrosDe=(km,v)=>v?.consumo?km*v.consumo/100:null,costeDe=(km,v)=>{const l=litrosDe(km,v);return l!=null&&v.precio?l*v.precio:null};
+const eur=x=>x==null?'–':x.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+const l1=x=>x==null?'–':x.toLocaleString('es-ES',{maximumFractionDigits:1});
+function trStartViaje(vehId){const v=vehById(vehId);if(!v){toast('Elige el vehículo');return}
+  if(!navigator.geolocation){toast('Este móvil no da la posición: no se puede grabar la ruta.',7000);return}
+  toast('Buscando la señal del GPS…');
+  navigator.geolocation.getCurrentPosition(p=>{const now=Date.now();st.lastVeh=vehId;saveSt();
+      trSet({jid:null,sitios:[],salida:uid('s'),on:true,start:now,seen:now,acc:Math.round(p.coords.accuracy||99),viaje:{veh:vehId},
+        pts:p.coords.accuracy<=60?[[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6),now,Math.round(p.coords.accuracy)]]:[]});
+      trWatch();render();toast(`🚗 Ruta en ${v.nombre} grabándose. Deja la app abierta (puede ir en el soporte del coche).`,7000)},
+    e=>toast(e.code===1?'No se puede grabar la ruta: la app no tiene permiso de ubicación.':'No se puede grabar la ruta: el GPS está apagado o no hay señal.',8000),
+    {enableHighAccuracy:true,timeout:20000,maximumAge:0})}
+/** Resumen del viaje para guardar (km en coche de ida y vuelta, litros y coste con el consumo y precio de ese día) */
+function viajeDe(t,S){const v=vehById(t.viaje?.veh),km=S.km.vehiculo,ida=t.viaje.kmIda!=null?Math.min(t.viaje.kmIda,km):km,vu=t.viaje.vuelta0!=null?Math.max(0,km-t.viaje.vuelta0):0,r2=x=>Math.round(x*100)/100;
+  return{veh:t.viaje.veh,vehNombre:v?.nombre||'Vehículo',combustible:v?.combustible||null,consumo:v?.consumo??null,precio:v?.precio??null,kmIda:r2(ida),kmVuelta:r2(vu),kmCoche:r2(km),
+    litros:litrosDe(km,v)!=null?r2(litrosDe(km,v)):null,coste:costeDe(km,v)!=null?r2(costeDe(km,v)):null,casa:!!t.viaje.casa}}
+function viajeTxt(vj){if(!vj)return'';return`🚗 ${vj.vehNombre} · ${kmF(vj.kmCoche)} km${vj.kmVuelta?` (ida ${kmF(vj.kmIda)}, vuelta ${kmF(vj.kmVuelta)})`:''}${vj.litros!=null?` · ${l1(vj.litros)} l`:''}${vj.coste!=null?` · ${eur(vj.coste)}`:''}`}
+/** Calorías de cada uno: con su peso y los minutos caminando o corriendo del recorrido */
+const pesoDe=q=>q==='Dani'?(st.pesoDani??62):st.peso||null;
+function kcalRc(rc,peso){if(!rc||!peso)return null;let k=0;['caminar','correr'].forEach(m=>{const mi=rc.min?.[m]||0,km=rc.km?.[m]||0;if(mi>0)k+=metDe(m,km/(mi/60))*peso*mi/60});return Math.round(k)}
+function quienesSal(j){const p=j.pescadores?.length?j.pescadores:compDe(j)?.includes(' y ')?QUIENES:['Jose'];return QUIENES.filter(q=>p.includes(q))}
+function kcalTxt(rc,j){const qs=quienesSal(j).map(q=>[q,kcalRc(rc,pesoDe(q))]).filter(x=>x[1]);return qs.length?`🔥 ${qs.map(([q,k])=>`${q} ${fN(k)} kcal`).join(' · ')}`:''}
+/** Barra de la ruta antes de llegar al pesquero o de vuelta a casa */
+function viajeBarHtml(t){const S=trSummary(t.pts,st.peso||null),v=vehById(t.viaje.veh),km=S.km.vehiculo,mv=Math.round((Date.now()-t.start)/60000),vuelta=t.viaje.vuelta0!=null;
+  return`<div class="trk-bar on viaje"><div class="trk-h"><b>${vuelta?'🏠 Volviendo a casa':'🚗 Ruta al pesquero'}</b><span>${kmF(km)} km</span></div>
+    <div class="trk-m"><span>🚗 ${esc(v?.nombre||'')}</span><span>⛽ ${l1(litrosDe(km,v))} l</span><span>💶 ${eur(costeDe(km,v))}</span>${S.km.caminar+S.km.correr>=0.01?`<span>🚶 ${kmF(S.km.caminar+S.km.correr)} km</span>`:''}<span>⏱ ${mv} min</span></div>
+    <p class="hint">${TRK.err==='perm'?'⚠️ Sin permiso de ubicación: no se está grabando.':TRK.err==='gps'?'⚠️ Sin señal del GPS ahora mismo.':vuelta?'Cuando llegues, pulsa «Llegar a casa». Si paras en otro pesquero, rellena abajo y pulsa «Empezar a apuntar capturas».':'Al llegar al pesquero, rellena abajo (el sitio se busca solo) y pulsa «Empezar a apuntar capturas».'}</p>
+    <div class="btns"><button class="btn sea" type="button" id="trkArr">📍 He llegado al pesquero</button>${vuelta?'<button class="btn pri" type="button" id="trkHome">🏠 Llegar a casa · finalizar viaje</button>':''}<button class="btn ghost" type="button" id="trkCancel">${vuelta?'Terminar sin vuelta':'Cancelar ruta'}</button></div></div>`}
+function viajeCardHtml(){if(trGet()?.on)return'';const L=VH().filter(v=>!v.retirado);if(!L.length)return'';const sel=vehById(st.lastVeh)?st.lastVeh:L[0].id;
+  return`<div class="card route-card"><div class="rc-h"><b>🚗 ¿Salís de casa?</b><span class="small muted">Opcional</span></div>
+    <p class="small muted" style="margin:4px 0 8px">Graba con el GPS la ruta hasta el pesquero y la vuelta: km y gasto de combustible.</p>
+    <div class="vpick">${L.map(v=>`<button type="button" class="cp" data-vid="${esc(v.id)}" aria-pressed="${v.id===sel}">${esc(v.nombre)} <small>${l1(v.consumo)} l/100</small></button>`).join('')}</div>
+    <button class="btn sea wide" type="button" id="viajeGo" data-veh="${esc(sel)}" style="margin-top:8px">Iniciar ruta</button></div>`}
+function viajeHook(){const ar=$('#trkArr');if(ar)ar.onclick=()=>{const f=$('#v-pescar form');if(!f)return;['lat','lon'].forEach(n=>{const i=$(`[name=${n}]`,f);if(i)i.value=''});const li=$('[name=lugar]',f);if(li&&li.dataset.auto)li.value='';$('[data-geo]',f)?.click();f.scrollIntoView({behavior:'smooth',block:'start'})};
+  const g=$('#viajeGo');if(g){$$('.vpick [data-vid]').forEach(b=>b.onclick=()=>{$$('.vpick [data-vid]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));g.dataset.veh=b.dataset.vid});g.onclick=()=>trStartViaje(g.dataset.veh)}
+  const h=$('#trkHome');if(h)h.onclick=()=>{const t=trGet();if(t?.viaje)t.viaje.casa=true,trSet(t);const rc=trStop(true);render();toast(rc?.viaje?`Viaje guardado: ${viajeTxt(rc.viaje)}`:'Ruta terminada',8000)};
+  const c=$('#trkCancel');if(c)c.onclick=()=>{const t=trGet();if(t?.viaje?.vuelta0!=null){const rc=trStop(true);render();toast(rc?.viaje?`Viaje guardado: ${viajeTxt(rc.viaje)}`:'Ruta terminada',7000);return}
+    if(!(t?.sitios||[]).length){trStop(false);render();toast('Ruta cancelada: no se guarda nada.')}else{const rc=trStop(true);render();toast('Ruta guardada')}}}
+
+/* ---------- v34: pantalla «Mantenimientos» (señuelos, cañas y vehículos) ---------- */
+const MANT_T=[['sen','🎣 Señuelos'],['canas','🎏 Cañas'],['veh','🚗 Vehículos']];
+function renderMant(){const v=$('#v-senuelos');if(!MANT_T.some(t=>t[0]===st.mantTab))st.mantTab='sen';
+  if(!$('#mantB',v)){v.innerHTML=`<h2 style="margin:0 0 10px">Mantenimientos</h2><div class="aseg mant-t" role="tablist">${MANT_T.map(([k,l])=>`<button type="button" role="tab" data-mt="${k}">${l}</button>`).join('')}</div><div id="mantB"></div>`;
+    $$('[data-mt]',v).forEach(b=>b.onclick=()=>{st.mantTab=b.dataset.mt;saveSt();$('#mantB').innerHTML='';renderMant()})}
+  $$('[data-mt]',v).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mt===st.mantTab)));
+  if(st.mantTab==='sen')renderSenuelos();else if(st.mantTab==='canas')renderCanas();else renderVeh()}
+function canaEdit(c={}){const s=ovOpen(c.id?'Editar caña':'Nueva caña',`<form class="senf" novalidate>
+   <div class="row3">${field('nombre','Nombre',`<input type="text" name="nombre" value="${esc(c.nombre||'')}" placeholder="Ej.: Negra" autocomplete="off">`,{req:1})}${field('longM','Longitud (m)',`<input type="text" name="longM" inputmode="decimal" value="${esc(dec(c.longM))}" placeholder="2,7">`,{opt:1})}</div>
+   ${field('uso','Para qué la usas',`<input type="text" name="uso" value="${esc(c.uso||'')}" placeholder="Spinning, surfcasting, eging…">`,{opt:1})}
+   ${field('notas','Notas',`<textarea name="notas" placeholder="Carrete, hilo, acción…">${esc(c.notas||'')}</textarea>`,{opt:1})}
+   ${c.id?`<label class="trk-chk"><input type="checkbox" name="retirado" ${c.retirado?'checked':''}><span><b>Retirada</b>: deja de salir para elegir, pero conserva sus estadísticas.</span></label>`:''}
+   <div class="btns"><button class="btn ghost" type="button" data-ovclose>Cancelar</button><button class="btn pri" type="button" id="cnOk">Guardar</button></div></form>`,'senov');
+  $('#cnOk',s).onclick=()=>{const f=$('form',s),d=Object.fromEntries(new FormData(f)),e={};if(!d.nombre.trim())e.nombre='Obligatorio';const L=num(d.longM);if(L!=null&&(isNaN(L)||L<=0||L>8))e.longM='En metros';if(!setErr(f,e))return;
+    const rec={...c,id:c.id||uid('k'),nombre:d.nombre.trim(),longM:L,uso:d.uso.trim()||null,notas:d.notas.trim()||null,retirado:!!d.retirado||null};put('canas',rec);
+    const t=canaTxt(rec);C().filter(x=>x.canaId===rec.id&&x.cana!==t&&!x.comp).forEach(x=>put('capturas',{...x,cana:t}));ovClose();toast('✓ Caña guardada');render()}}
+function renderCanas(){const v=$('#mantB'),L=CA(),uso=new Map();
+  rowsAll().forEach(r=>{const id=r.c.canaId;if(!id)return;const o=uso.get(id)||{p:0,js:new Set(),sp:new Map()};o.p+=r.c.cantidad;o.js.add(r.j.id);o.sp.set(r.c.pez,(o.sp.get(r.c.pez)||0)+r.c.cantidad);uso.set(id,o)});
+  const sin=new Map();C().filter(c=>c.cana&&!c.canaId).forEach(c=>{const k=norm(c.cana),o=sin.get(k)||{n:c.cana,p:0};o.p+=c.cantidad;sin.set(k,o)});
+  v.innerHTML=`<div class="sen-hd"><p class="small muted" style="margin:0">Elige la caña al apuntar cada captura; aquí ves lo que ha pescado cada una.</p><button class="btn pri" type="button" id="cnAdd">➕ Añadir</button></div>
+   <div class="mlist">${L.sort((a,b)=>!!a.retirado-!!b.retirado||(uso.get(b.id)?.p||0)-(uso.get(a.id)?.p||0)).map(c=>{const u=uso.get(c.id),sp=u?[...u.sp].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).join(', '):'';
+     return`<button type="button" class="mrow${c.retirado?' ret':''}" data-cn="${esc(c.id)}"><span class="mic">🎏</span><span class="mb"><b>${esc(canaTxt(c))}${c.longM!=null?' m':''}</b><small>${esc([c.uso,c.retirado&&'retirada'].filter(Boolean).join(' · '))}</small></span><span class="mu">${u?`<b>${fN(u.p)}</b> piezas · ${u.js.size} jornadas${sp?`<small>${esc(sp)}</small>`:''}`:'<small>Sin capturas</small>'}</span></button>`}).join('')}</div>
+   ${sin.size?`<div class="card" style="margin-top:14px"><h3>Cañas escritas a mano sin asignar</h3><p class="small muted">Elige a qué caña corresponde cada una: sus capturas se cambian todas.</p>
+     ${[...sin.values()].sort((a,b)=>b.p-a.p).map(o=>`<div class="asig"><span>${esc(o.n)} <small class="muted">(${o.p} piezas)</small></span><select data-asig="${esc(o.n)}"><option value="">Asignar a…</option>${L.filter(c=>!c.retirado).map(c=>`<option value="${esc(c.id)}">${esc(canaTxt(c))}</option>`).join('')}</select></div>`).join('')}</div>`:''}`;
+  $('#cnAdd',v).onclick=()=>canaEdit({});$$('[data-cn]',v).forEach(b=>b.onclick=()=>canaEdit(canaById(b.dataset.cn)));
+  $$('[data-asig]',v).forEach(sl=>sl.onchange=()=>{const c=canaById(sl.value);if(!c)return;const k=norm(sl.dataset.asig),L2=C().filter(x=>x.cana&&!x.canaId&&norm(x.cana)===k&&!x.comp);
+    L2.forEach(x=>put('capturas',{...x,canaId:c.id,cana:canaTxt(c)}));toast(`✓ ${L2.length} capturas → ${canaTxt(c)}`);render()})}
+function vehEdit(x={}){const s=ovOpen(x.id?'Editar vehículo':'Nuevo vehículo',`<form class="senf" novalidate>
+   ${field('nombre','Nombre',`<input type="text" name="nombre" value="${esc(x.nombre||'')}" placeholder="Ej.: Toyota" autocomplete="off">`,{req:1})}
+   ${field('combustible','Combustible',chips('combustible',['Gasolina','Diésel','Híbrido','Eléctrico','GLP'],x.combustible),{opt:1})}
+   <div class="row">${field('consumo','Consumo (l/100 km)',`<input type="text" name="consumo" inputmode="decimal" value="${esc(dec(x.consumo))}" placeholder="5,5">`,{req:1})}${field('precio','Precio (€/litro)',`<input type="text" name="precio" inputmode="decimal" value="${esc(dec(x.precio))}" placeholder="1,60">`,{req:1})}</div>
+   <p class="hint">El coste de cada viaje se guarda con el consumo y el precio de ese día: si los cambias, los viajes anteriores no cambian.</p>
+   ${x.id?`<label class="trk-chk"><input type="checkbox" name="retirado" ${x.retirado?'checked':''}><span><b>Retirado</b>: deja de salir para elegir.</span></label>`:''}
+   <div class="btns"><button class="btn ghost" type="button" data-ovclose>Cancelar</button><button class="btn pri" type="button" id="vhOk">Guardar</button></div></form>`,'senov');
+  $('#vhOk',s).onclick=()=>{const f=$('form',s),d=Object.fromEntries(new FormData(f)),e={};if(!d.nombre.trim())e.nombre='Obligatorio';const c=num(d.consumo),p=num(d.precio);
+    if(c==null||isNaN(c)||c<=0||c>60)e.consumo='Litros cada 100 km';if(p==null||isNaN(p)||p<=0||p>5)e.precio='Euros por litro';if(!setErr(f,e))return;
+    put('vehiculos',{...x,id:x.id||uid('v'),nombre:d.nombre.trim(),combustible:d.combustible||null,consumo:c,precio:p,retirado:!!d.retirado||null});ovClose();toast('✓ Vehículo guardado');render()}}
+/** Viajes guardados (uno por salida) */
+function viajes(JS){const m=new Map();(JS||J()).forEach(j=>{const x=salRc(j);if(x&&!m.has(x.own.id))m.set(x.own.id,{j:x.own,rc:x.rc})});return[...m.values()]}
+function renderVeh(){const v=$('#mantB'),V=viajes().filter(x=>x.rc.viaje),u=new Map();V.forEach(x=>{const o=u.get(x.rc.viaje.veh)||{n:0,km:0,l:0,e:0};o.n++;o.km+=x.rc.viaje.kmCoche;o.l+=x.rc.viaje.litros||0;o.e+=x.rc.viaje.coste||0;u.set(x.rc.viaje.veh,o)});
+  v.innerHTML=`<div class="sen-hd"><p class="small muted" style="margin:0">Para «Iniciar ruta» en Pescar: con el consumo y el precio del combustible se calcula el gasto de cada viaje.</p><button class="btn pri" type="button" id="vhAdd">➕ Añadir</button></div>
+   <div class="mlist">${VH().map(x=>{const o=u.get(x.id);return`<button type="button" class="mrow${x.retirado?' ret':''}" data-vh="${esc(x.id)}"><span class="mic">${/auto|caravan/i.test(x.nombre)?'🚐':'🚗'}</span><span class="mb"><b>${esc(x.nombre)}</b><small>${esc([x.combustible,`${l1(x.consumo)} l/100 km`,`${(x.precio||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:3})} €/l`].filter(Boolean).join(' · '))}</small></span><span class="mu">${o?`<b>${o.n}</b> viajes · ${kmF(o.km)} km<small>${l1(o.l)} l · ${eur(o.e)}</small>`:'<small>Sin viajes</small>'}</span></button>`}).join('')}</div>`;
+  $('#vhAdd',v).onclick=()=>vehEdit({});$$('[data-vh]',v).forEach(b=>b.onclick=()=>vehEdit(vehById(b.dataset.vh)))}
+
+/* ---------- v34: Análisis › viajes y ejercicio ---------- */
+function viajesHtml(JS,pz){const V=viajes(JS);const head='<h3>🚗 Viajes y ejercicio</h3>';
+  if(!V.length)return`${head}<p class="small muted">Sin recorridos en este periodo. En «Pescar», pulsa «Iniciar ruta» al salir de casa (o marca «Registrar recorrido» al empezar) para guardar km, gasto y calorías.</p>`;
+  const T={via:0,km:0,l:0,e:0,pie:0,kJ:0,kD:0,pzV:0,veh:new Map()},mm=new Map();
+  V.forEach(({j,rc})=>{const vj=rc.viaje,pie=(rc.km.caminar||0)+(rc.km.correr||0),qs=quienesSal(j),kJ=qs.includes('Jose')?kcalRc(rc,pesoDe('Jose'))||0:0,kD=qs.includes('Dani')?kcalRc(rc,pesoDe('Dani'))||0:0;
+    const sal=j.salidaId?J().filter(x=>x.salidaId===j.salidaId):[j],piezas=sal.reduce((a,x)=>a+(pz.get(x.id)||0),0);
+    const k=(j.fecha||'').slice(0,7),o=mm.get(k)||{k,via:0,km:0,e:0,pie:0,kJ:0,kD:0};
+    if(vj){T.via++;T.km+=vj.kmCoche;T.l+=vj.litros||0;T.e+=vj.coste||0;T.pzV+=piezas;o.via++;o.km+=vj.kmCoche;o.e+=vj.coste||0;const w=T.veh.get(vj.vehNombre)||{n:0,km:0,e:0};w.n++;w.km+=vj.kmCoche;w.e+=vj.coste||0;T.veh.set(vj.vehNombre,w)}
+    T.pie+=pie;T.kJ+=kJ;T.kD+=kD;o.pie+=pie;o.kJ+=kJ;o.kD+=kD;mm.set(k,o)});
+  const months=[...mm.values()].sort((a,b)=>b.k.localeCompare(a.k));
+  return`${head}<p class="small muted" style="margin-top:2px">${V.length} ${V.length===1?'salida con recorrido':'salidas con recorrido'}. Las calorías son de cada uno con su peso (si ibais los dos, cuentan para los dos).</p>
+   <div class="ex-kpis">
+    <div><b>${kmF(T.km)}</b><span>km en coche · ${T.via} ${T.via===1?'viaje':'viajes'}</span></div>
+    <div><b>${eur(T.e)}</b><span>combustible · ${l1(T.l)} l</span></div>
+    <div><b>${T.via?eur(T.e/T.via):'–'}</b><span>por viaje</span></div>
+    <div><b>${T.pzV?eur(T.e/T.pzV):'–'}</b><span>por pieza pescada</span></div>
+    <div><b>${kmF(T.pie)}</b><span>km caminando</span></div>
+    <div><b>${fN(T.kJ)}</b><span>kcal Jose</span></div>
+    <div><b>${fN(T.kD)}</b><span>kcal Dani</span></div></div>
+   ${T.veh.size>1?`<p class="small" style="margin:8px 0 0">${[...T.veh].map(([n,w])=>`<b>${esc(n)}</b>: ${w.n} viajes · ${kmF(w.km)} km · ${eur(w.e)}`).join(' &nbsp;·&nbsp; ')}</p>`:''}
+   <div class="scroll"><table class="st-t" style="margin-top:10px"><thead><tr><th>Mes</th><th>Viajes</th><th>Km coche</th><th>Gasto</th><th>Km a pie</th><th>kcal Jose</th><th>kcal Dani</th></tr></thead><tbody>${months.map(o=>`<tr><td class="l">${esc(fF(o.k+'-01',{month:'short',year:'numeric'}))}</td><td>${o.via||'–'}</td><td>${o.km?kmF(o.km):'–'}</td><td>${o.e?eur(o.e):'–'}</td><td>${kmF(o.pie)}</td><td>${o.kJ?fN(o.kJ):'–'}</td><td>${o.kD?fN(o.kD):'–'}</td></tr>`).join('')}</tbody></table></div>`}
+
 /** Tarjeta de Análisis: rendimiento de cada señuelo del catálogo */
 function stSenuelos(JS,R){const uso=senUso(JS,R),L=[...uso.values()].map(u=>({...u,l:senById(u.id)})).filter(x=>x.l);
   const head='<header><h3>Mis señuelos</h3><p>Piezas con cada uno y en cuántas jornadas lo usaste (marcado al cerrar el sitio o con capturas)</p></header>';
@@ -1917,7 +2069,8 @@ function stSenuelos(JS,R){const uso=senUso(JS,R),L=[...uso.values()].map(u=>({..
 const COMP_O=()=>[...QUIENES.map(q=>`Solo ${q}`),QUIENES.join(' y ')];
 function compDe(j){let p=j.pescadores;if(!p?.length){const qs=new Set(C().filter(c=>c.jornadaId===j.id).map(c=>c.quien));if(QUIENES.every(q=>qs.has(q)))p=QUIENES;else return null}
   p=QUIENES.filter(q=>p.includes(q));return p.length===QUIENES.length?QUIENES.join(' y '):p.length===1?`Solo ${p[0]}`:null}
-const pescChips=(val,o={})=>`<div class="chips" data-name="pescadores" data-multi="1" ${o.opt?'data-opt="1"':''}><input type="hidden" name="pescadores" value="${esc((val||[]).join('|'))}">${QUIENES.map(q=>`<button type="button" class="chip" aria-pressed="${(val||[]).includes(q)}" data-v="${esc(q)}"><span>${esc(q)}</span></button>`).join('')}</div>`;
+const pescChips=(val,o={})=>{const both=(val||[]).includes('Dani'),has=(val||[]).length;return`<div class="chips" data-name="pescadores" ${o.opt?'data-opt="1"':''}><input type="hidden" name="pescadores" value="${has?(both?'Jose|Dani':'Jose'):''}"><button type="button" class="chip" aria-pressed="${has&&!both}" data-v="Jose"><span>Solo Jose</span></button><button type="button" class="chip" aria-pressed="${both}" data-v="Jose|Dani"><span>Jose y Dani</span></button></div>`};
+const pescChipsOld=(val,o={})=>`<div class="chips" data-name="pescadores" data-multi="1" ${o.opt?'data-opt="1"':''}><input type="hidden" name="pescadores" value="${esc((val||[]).join('|'))}">${QUIENES.map(q=>`<button type="button" class="chip" aria-pressed="${(val||[]).includes(q)}" data-v="${esc(q)}"><span>${esc(q)}</span></button>`).join('')}</div>`;
 const pescVal=v=>{const a=String(v||'').split('|').filter(x=>QUIENES.includes(x));return a.length?a:null};
 
 const DIM={
@@ -1948,7 +2101,8 @@ const DIM={
  olaDia:{l:'Oleaje ese día',g:r=>olaBand(r.j.olaPrev?.hoy),o:OLA_BANDS},
  senCat:{l:'Señuelo (mis señuelos)',g:r=>r.c.senueloId?senById(r.c.senueloId)?.nombre||null:null,m:'(no elegido de mis señuelos)'},
  senTipo:{l:'Tipo de señuelo',g:r=>r.c.id?senTipoDe(r.c):null,o:SEN_TIPOS,m:'(con cebo)'},
- compania:{l:'Quién pesca',g:r=>compDe(r.j),o:COMP_O(),m:'(sin dato)'}
+ compania:{l:'Quién pesca',g:r=>compDe(r.j),o:COMP_O(),m:'(sin dato)'},
+ canaCat:{l:'Caña',g:r=>r.c.canaId?canaTxt(canaById(r.c.canaId))||null:r.c.cana||null,m:'(sin caña)'}
 };
 /** Jornadas con estrella: qué tienen en común frente a todas (las del periodo elegido) */
 function starHtml(){const inP=j=>(!an.from||j.fecha>=an.from)&&(!an.to||j.fecha<=an.to)&&(!an.lug||anLugKey(j)===an.lug);
@@ -2002,7 +2156,7 @@ function renderAnalisis(){
     <div class="grid2"><div class="card"><h3>Agrupar por</h3><div class="scrollx" id="ad"></div><div class="seg" id="am" style="margin-top:8px"></div><div id="ab"></div></div>
     <div class="card"><h3>Cruzar con</h3><select id="a2"></select><div id="ax" class="scroll" style="margin-top:10px"></div></div></div>
     <div class="card" id="adt"></div></div>
-   <div class="apanel" id="a-res"><div class="kpis" id="ak"></div><div id="a-hl"></div><div class="card ex-card" id="aexito"></div></div>
+   <div class="apanel" id="a-res"><div class="kpis" id="ak"></div><div id="a-hl"></div><div class="card ex-card" id="aexito"></div><div class="card ex-card" id="aviaje"></div></div>
    <div class="apanel" id="a-cuando"></div><div class="apanel" id="a-fechas"></div><div class="apanel" id="a-mar"></div><div class="apanel" id="a-tiempo"></div><div class="apanel" id="a-como"></div>
    <div class="apanel" id="a-notas"><div class="card star-card" id="astar"></div><div class="card" id="anotas"></div></div>`;
    $('#alug',v).addEventListener('change',e=>{an.lug=e.target.value;paintA()});
@@ -2022,7 +2176,7 @@ function paintA(){
   $$('#ap .chip',v).forEach(b=>b.onclick=()=>{an.from=b.dataset.f;an.to=b.dataset.t;$('#af',v).value=an.from;$('#at',v).value=an.to;paintA()});
   $('#acr',v).innerHTML=`<button class="c root" type="button" data-i="-1">Todas las capturas</button>`+an.f.map((f,i)=>`<span class="muted">›</span><button class="c" type="button" data-i="${i}" title="Quitar este filtro y los siguientes">${esc(DIM[f.d].l)}: ${esc(lab(f.d,f.v))} ✕</button>`).join('');
   $$('#acr .c',v).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;an.f=i<0?[]:an.f.slice(0,i);paintA()});
-  if(an.tab==='res'){const ex=$('#aexito',v);ex.innerHTML=exitoHtml();bindGoj(ex)}
+  if(an.tab==='res'){const ex=$('#aexito',v);ex.innerHTML=exitoHtml();bindGoj(ex);const b=stBase();$('#aviaje',v).innerHTML=viajesHtml(b.JS,b.pz)}
   $('#anotas',v).innerHTML=notasHtml();
   $('#astar',v).innerHTML=starHtml();const asf=$('#astarF',v);if(asf)asf.onclick=()=>{an.f=an.f.some(f=>f.d==='estrella')?an.f.filter(f=>f.d!=='estrella'):[...an.f,{d:'estrella',v:'★ Muy buena'}];paintA()};
   const best=rs.filter(r=>r.c.pesoG!=null).sort((a,b)=>b.c.pesoG-a.c.pesoG)[0];
@@ -2068,7 +2222,7 @@ async function pgCidFetch(){try{const r=await fetch('/pesca_galicia/config.js',{
 const SCOPE='https://www.googleapis.com/auth/drive.file',FILE='lo-que-hemos-pescado.json',CSVF='Lo que hemos pescado.csv',FOLDER='Datos app Lo que hemos pescado',FMIME='application/vnd.google-apps.folder',DAPI='https://www.googleapis.com/drive/v3/files';
 let syncing=false,lastErr='';
 const tokOk=()=>tok&&tok.exp>Date.now()+60000;
-const pending=()=>{const t=st.lastSync||0;return db.jornadas.filter(x=>x.updatedAt>t).length+db.capturas.filter(x=>x.updatedAt>t).length+(db.senuelos||[]).filter(x=>x.updatedAt>t).length};
+const pending=()=>{const t=st.lastSync||0;return db.jornadas.filter(x=>x.updatedAt>t).length+db.capturas.filter(x=>x.updatedAt>t).length+['senuelos','canas','vehiculos'].reduce((a,k)=>a+(db[k]||[]).filter(x=>x.updatedAt>t).length,0)};
 function loadGis(){return new Promise((res,rej)=>{if(window.google?.accounts?.oauth2)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>res();s.onerror=()=>rej(new Error('No se pudo cargar el acceso de Google'));document.head.appendChild(s)})}
 async function getToken(force){if(!force&&tokOk())return tok.t;if(!gcid())throw new Error('Falta el ID de cliente de Google (mira los pasos abajo)');await loadGis();
   return new Promise((res,rej)=>{const c=google.accounts.oauth2.initTokenClient({client_id:gcid(),scope:SCOPE,
@@ -2098,7 +2252,7 @@ async function putFile(id,name,mime,body,folder){
   const b='lqhp'+Math.random().toString(36).slice(2),meta={name,mimeType:mime,parents:[folder]};
   const data=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${mime}\r\n\r\n${body}\r\n--${b}--`;
   const r=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:data});return(await r.json()).id}
-function mergeIn(rem){let n=0;const blk=new Set(invG('lqhp.blocked')||[]);for(const k of['jornadas','capturas','senuelos']){if(!Array.isArray(db[k]))db[k]=[];const m=new Map(db[k].map(x=>[x.id,x]));(rem[k]||[]).forEach(r=>{if(blk.has(r.id))return;const l=m.get(r.id);if(!l||(r.updatedAt||0)>(l.updatedAt||0)){m.set(r.id,r);n++}});db[k]=[...m.values()]}
+function mergeIn(rem){let n=0;const blk=new Set(invG('lqhp.blocked')||[]);for(const k of['jornadas','capturas','senuelos','canas','vehiculos']){if(!Array.isArray(db[k]))db[k]=[];const m=new Map(db[k].map(x=>[x.id,x]));(rem[k]||[]).forEach(r=>{if(blk.has(r.id))return;const l=m.get(r.id);if(!l||(r.updatedAt||0)>(l.updatedAt||0)){m.set(r.id,r);n++}});db[k]=[...m.values()]}
   migrateAll();
   if(st.active&&!jById(st.active)){st.active=null;saveSt()}return n}
 async function sync(interactive){
@@ -2112,7 +2266,7 @@ async function sync(interactive){
     const js=await list(`name='${FILE}'`);let got=0;
     for(const f of js){try{got+=mergeIn(await(await api(`${DAPI}/${f.id}?alt=media`)).json())}catch(e){if(e.status!==404)throw e}}
     if(js[0])await moveIn(js[0],folder);
-    const body=JSON.stringify({app:'lo-que-hemos-pescado',v:1,guardado:new Date().toISOString(),jornadas:db.jornadas,capturas:db.capturas,senuelos:db.senuelos});
+    const body=JSON.stringify({app:'lo-que-hemos-pescado',v:1,guardado:new Date().toISOString(),jornadas:db.jornadas,capturas:db.capturas,senuelos:db.senuelos,canas:db.canas,vehiculos:db.vehiculos});
     st.fileId=await putFile(js[0]?.id,FILE,'application/json',body,folder);
     try{await monthCopy(folder,body)}catch(e){if(e.auth)throw e;console.warn('Copia mensual',e)}
     for(const f of js.slice(1))await trash(f.id);
@@ -2143,10 +2297,10 @@ addEventListener('online',()=>{paintPill();sync(false)});addEventListener('offli
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});
 
 /* ---------- export / import ---------- */
-function csv(){const H=['Fecha','Lugar','Momento','El tiempo','Luna','Temperatura','Momento del mar','Tipo de lugar','Viento','Fuerza viento','Notas jornada','Quien','Pez','Cantidad','Tamaño pez','Peso (g)','Longitud (cm)','Caña','Señuelo','Cebo','Detalle','Hora inicio','Hora fin','Latitud','Longitud','Hora captura','Marea: referencia','Marea: antes o después','Marea: minutos','Mirando al mar hacia (°)','Viento respecto a la costa','Tipo de pesca','Km caminando','Km corriendo','Km en vehículo','Minutos en movimiento','Kcal','Recorrido completo','Latitud captura','Longitud captura','Tiempo en la captura','Temperatura en la captura','Viento en la captura','Marea en la captura','Tormenta en la captura','Condiciones de toda la jornada','Jornada muy buena (★)','Quién pesca','Señuelo de mis señuelos','Tipo de señuelo','Luz al capturar','Respecto al sol al capturar','Marea al capturar (franja)','Ola máx. 3 días antes (m)','Mar los 3 días antes','Previsión de Pesca Galicia'];
+function csv(){const H=['Fecha','Lugar','Momento','El tiempo','Luna','Temperatura','Momento del mar','Tipo de lugar','Viento','Fuerza viento','Notas jornada','Quien','Pez','Cantidad','Tamaño pez','Peso (g)','Longitud (cm)','Caña','Señuelo','Cebo','Detalle','Hora inicio','Hora fin','Latitud','Longitud','Hora captura','Marea: referencia','Marea: antes o después','Marea: minutos','Mirando al mar hacia (°)','Viento respecto a la costa','Tipo de pesca','Km caminando','Km corriendo','Km en vehículo','Minutos en movimiento','Kcal','Recorrido completo','Latitud captura','Longitud captura','Tiempo en la captura','Temperatura en la captura','Viento en la captura','Marea en la captura','Tormenta en la captura','Condiciones de toda la jornada','Jornada muy buena (★)','Quién pesca','Señuelo de mis señuelos','Tipo de señuelo','Vehículo','Km en coche','Gasto combustible (€)','Km a pie','Luz al capturar','Respecto al sol al capturar','Marea al capturar (franja)','Ola máx. 3 días antes (m)','Mar los 3 días antes','Previsión de Pesca Galicia'];
   const q=v=>{v=v==null?'':String(v);return/[",\n;]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
   const conC=new Set(C().map(c=>c.jornadaId)),vacias=J().filter(j=>!conC.has(j.id)).map(j=>({j,c:{}}));   // salidas sin capturas: una fila sin pez
-  return '﻿'+[H,...[...rowsAll(),...vacias].sort((a,b)=>(a.j.fecha||'').localeCompare(b.j.fecha||'')).map(({j,c})=>[j.fecha,j.lugar,j.momento,j.tiempo,j.luna,j.temperatura,j.momentoMar,j.entorno,j.viento,j.fuerzaViento,j.notas,c.quien,c.pez,c.cantidad,c.tamano,c.pesoG,c.longitudCm,c.cana,c.senuelo,c.cebo,c.detalle,j.horaInicio,j.horaFin,j.lat,j.lon,c.id?capHM(c,j):null,j.mareaRef,j.mareaSent,j.mareaMin,j.orientacion,j.vientoCosta,j.tipoPesca?.length?[].concat(j.tipoPesca).join(' + '):null,...(j.recorrido?[j.recorrido.km.caminar,j.recorrido.km.correr,j.recorrido.km.vehiculo,Math.round(j.recorrido.min.caminar+j.recorrido.min.correr+j.recorrido.min.vehiculo),j.recorrido.kcal,j.recorrido.completo?'Sí':'No (con huecos)']:[null,null,null,null,null,null]),...(c?[c.lat,c.lon,c.cond?.tiempo,c.cond?.temperatura,c.cond?.viento?`${c.cond.viento} ${c.cond.vientoKmh} km/h`:c.cond?.fuerzaViento,c.cond?.mar?`${c.cond.mar.momentoMar}${c.cond.mar.estado?' ('+c.cond.mar.estado.toLowerCase()+')':''}`:null,c.cond?.tormenta]:[null,null,null,null,null,null,null]),j.rango?rangoParts(j.rango).join(' · '):null,j.estrella?'Sí':null,compDe(j),c?.senueloId?senById(c.senueloId)?.nombre||null:null,c?.id?senTipoDe(c):null,...csvV22(j,c)])].map(r=>r.map(q).join(',')).join('\n')}
+  return '﻿'+[H,...[...rowsAll(),...vacias].sort((a,b)=>(a.j.fecha||'').localeCompare(b.j.fecha||'')).map(({j,c})=>[j.fecha,j.lugar,j.momento,j.tiempo,j.luna,j.temperatura,j.momentoMar,j.entorno,j.viento,j.fuerzaViento,j.notas,c.quien,c.pez,c.cantidad,c.tamano,c.pesoG,c.longitudCm,c.cana,c.senuelo,c.cebo,c.detalle,j.horaInicio,j.horaFin,j.lat,j.lon,c.id?capHM(c,j):null,j.mareaRef,j.mareaSent,j.mareaMin,j.orientacion,j.vientoCosta,j.tipoPesca?.length?[].concat(j.tipoPesca).join(' + '):null,...(j.recorrido?[j.recorrido.km.caminar,j.recorrido.km.correr,j.recorrido.km.vehiculo,Math.round(j.recorrido.min.caminar+j.recorrido.min.correr+j.recorrido.min.vehiculo),j.recorrido.kcal,j.recorrido.completo?'Sí':'No (con huecos)']:[null,null,null,null,null,null]),...(c?[c.lat,c.lon,c.cond?.tiempo,c.cond?.temperatura,c.cond?.viento?`${c.cond.viento} ${c.cond.vientoKmh} km/h`:c.cond?.fuerzaViento,c.cond?.mar?`${c.cond.mar.momentoMar}${c.cond.mar.estado?' ('+c.cond.mar.estado.toLowerCase()+')':''}`:null,c.cond?.tormenta]:[null,null,null,null,null,null,null]),j.rango?rangoParts(j.rango).join(' · '):null,j.estrella?'Sí':null,compDe(j),c?.senueloId?senById(c.senueloId)?.nombre||null:null,c?.id?senTipoDe(c):null,...(()=>{const x=salRc(j),vj=x?.rc.viaje,own=x&&x.own.id===j.id;return[own&&vj?vj.vehNombre:null,own&&vj?vj.kmCoche:null,own&&vj?vj.coste:null,own?Math.round(((x.rc.km.caminar||0)+(x.rc.km.correr||0))*100)/100:null]})(),...csvV22(j,c)])].map(r=>r.map(q).join(',')).join('\n')}
 /* Hora de la captura: la del registro, si se apuntó el mismo día de la jornada */
 function capHM(c,j){if(!c.createdAt)return null;const d=new Date(c.createdAt),f=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return f===j.fecha?`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:null}
 function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Este navegador no permite descargar aquí')}}
@@ -2155,9 +2309,9 @@ function download(name,text,type){try{const a=document.createElement('a');a.href
 function renderDatos(){
   const v=$('#v-datos'),n=pending(),inc=pendJ().length;
   v.innerHTML=`<h2>Google Drive y datos</h2>${sharedCard()}
-  <div class="card"><h3>Tu peso (para las calorías)</h3>
-   <p class="small">Con él se calculan las calorías de los tramos caminando o corriendo del recorrido. Solo se guarda en este móvil: no se comparte ni va a Drive.</p>
-   <div class="row"><label class="mini">Peso (kg)<input type="number" inputmode="decimal" min="25" max="250" step="0.5" id="peso" value="${st.peso??''}" placeholder="p. ej. 78"></label></div></div>
+  <div class="card"><h3>Pesos (para las calorías)</h3>
+   <p class="small">Con ellos se calculan las calorías de cada uno en los tramos caminando o corriendo. Si vas solo, cuentan solo para Jose; si vais los dos, para los dos. Solo se guardan en este móvil.</p>
+   <div class="row"><label class="mini">Jose (kg)<input type="number" inputmode="decimal" min="25" max="250" step="0.5" id="peso" value="${st.peso??''}" placeholder="p. ej. 78"></label><label class="mini">Dani (kg)<input type="number" inputmode="decimal" min="25" max="250" step="0.5" id="pesoDani" value="${st.pesoDani??62}"></label></div></div>
   <div class="card"><h3>Copia en tu Google Drive</h3>
    <p class="small">${st.lastSync?`Última copia: <b>${new Date(st.lastSync).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'})}</b>. ${n?`Hay <b>${n}</b> cambios pendientes de subir.`:'Todo está subido.'}`:'Todavía no se ha guardado nada en Drive. Todo se guarda en este dispositivo y funciona sin cobertura.'}</p>
    ${lastErr?`<p class="err">${esc(lastErr)}</p>`:''}
@@ -2192,10 +2346,11 @@ function renderDatos(){
   $('#auto').onchange=e=>{st.auto=e.target.checked;saveSt()};
   $('#sy').onclick=()=>{st.clientId=$('#cid').value.trim();saveSt();sync(true)};
   const d=$('#disc');if(d)d.onclick=()=>{try{google.accounts.oauth2.revoke(tok?.t,()=>{})}catch(e){}tok=null;ls(KT,'null');st.email=null;st.connected=false;saveSt();renderDatos();paintPill()};
+  $('#pesoDani').onchange=e=>{const w=num(e.target.value,1);if(w==null||isNaN(w)||w<25||w>250){toast('Pon un peso entre 25 y 250 kg');return}st.pesoDani=w;saveSt();toast(`Peso de Dani: ${fN(w)} kg`)};
   $('#peso').onchange=e=>{const w=num(e.target.value,1);if(w!=null&&(isNaN(w)||w<25||w>250)){toast('Pon un peso entre 25 y 250 kg');return}st.peso=w;saveSt();toast(w?`Peso guardado: ${fN(w)} kg`:'Peso borrado: no se calcularán calorías')};
   const shb=$('#shPub');if(shb)shb.onclick=async()=>{shb.disabled=true;try{await sharedPublish(true);invS('lqhp.dataKeyNew',null)}catch(e){toast(e.message)}finally{renderDatos()}};
   $('#xcsv').onclick=()=>download(`lo-que-hemos-pescado-${today()}.csv`,csv(),'text/csv');
-  $('#xjson').onclick=()=>download(`lo-que-hemos-pescado-${today()}.json`,JSON.stringify({jornadas:db.jornadas,capturas:db.capturas,senuelos:db.senuelos}),'application/json');
+  $('#xjson').onclick=()=>download(`lo-que-hemos-pescado-${today()}.json`,JSON.stringify({jornadas:db.jornadas,capturas:db.capturas,senuelos:db.senuelos,canas:db.canas,vehiculos:db.vehiculos}),'application/json');
   $('#impBtn').onclick=impAsk;
   $('#rnFrom').onchange=()=>{const l=lugaresAgr().find(x=>x.k===$('#rnFrom').value);if(l){$('#rnTo').value=l.name;$('#rnEnt').value=ENTORNOS.includes(l.ent)?l.ent:''}};
   $('#rnGo').onclick=async()=>{const k=$('#rnFrom').value,to=$('#rnTo').value.trim().replace(/\s+/g,' '),ent=$('#rnEnt').value;
@@ -2209,7 +2364,7 @@ function renderDatos(){
 
 /* ---------- navegación ---------- */
 let cur='pescar';
-const VIEWS={pescar:renderPescar,jornadas:renderJornadas,revision:renderRevision,analisis:renderAnalisis,senuelos:renderSenuelos,datos:renderDatos};
+const VIEWS={pescar:renderPescar,jornadas:renderJornadas,revision:renderRevision,analisis:renderAnalisis,senuelos:renderMant,datos:renderDatos};
 $$('nav.tabs a').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.v==='revision')rv.only=null}));
 function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'pescar';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+cur));$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));render()}
 function render(){VIEWS[cur]();paintPill();paintNav();const a=st.active&&jById(st.active);$('#sub').textContent=a?`Pescando en ${a.lugar}`:'Cuaderno de capturas'}
@@ -2282,18 +2437,18 @@ const aesKey=(k,use)=>crypto.subtle.importKey('raw',unb64(k),'AES-GCM',false,[us
 function ownerDataKey(){const ad=invG(INVK.admin);if(!ad)return null;
   if(!ad.dataKey){ad.dataKey=b64e(crypto.getRandomValues(new Uint8Array(32)));invS(INVK.admin,ad);invS('lqhp.dataKeyNew',1)}
   role.key=ad.dataKey;return ad.dataKey}
-const ownRecs=()=>({jornadas:db.jornadas.filter(x=>!x.comp),capturas:db.capturas.filter(x=>!x.comp),senuelos:(db.senuelos||[]).filter(x=>!x.comp)});
+const ownRecs=()=>({jornadas:db.jornadas.filter(x=>!x.comp),capturas:db.capturas.filter(x=>!x.comp),senuelos:(db.senuelos||[]).filter(x=>!x.comp),canas:(db.canas||[]).filter(x=>!x.comp),vehiculos:(db.vehiculos||[]).filter(x=>!x.comp)});
 async function sharedEncrypt(){const key=ownerDataKey();if(!key)throw new Error('Faltan las llaves del dueño en este móvil');
   const d=ownRecs(),iv=crypto.getRandomValues(new Uint8Array(12));
   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(key,'encrypt'),new TextEncoder().encode(JSON.stringify(d)));
   return{text:JSON.stringify({_leeme:'Datos cifrados de «Lo que hemos pescado». Solo se leen con una invitación que permita ver lo pescado. Súbelo tal cual a la raíz del repositorio de la app.',
-    v:1,at:new Date().toISOString(),ids:[...d.jornadas,...d.capturas,...d.senuelos].map(x=>x.id),iv:b64e(iv),datos:b64e(ct)}),n:d.jornadas.filter(x=>!x.deleted).length,c:d.capturas.filter(x=>!x.deleted).length}}
+    v:1,at:new Date().toISOString(),ids:[...d.jornadas,...d.capturas,...d.senuelos,...d.canas,...d.vehiculos].map(x=>x.id),iv:b64e(iv),datos:b64e(ct)}),n:d.jornadas.filter(x=>!x.deleted).length,c:d.capturas.filter(x=>!x.deleted).length}}
 async function sharedDecrypt(f,key){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(f.iv)},await aesKey(key,'decrypt'),unb64(f.datos));
   return JSON.parse(new TextDecoder().decode(pt))}
 /** Quita del móvil lo del dueño (sin permiso para verlo) y no deja que vuelva a entrar */
 function sharedPurge(ids){const blk=new Set([...(invG(KBLK)||[]),...ids]);invS(KBLK,[...blk]);
   const n0=db.jornadas.length+db.capturas.length;
-  db.jornadas=db.jornadas.filter(x=>!blk.has(x.id));db.capturas=db.capturas.filter(x=>!blk.has(x.id));db.senuelos=(db.senuelos||[]).filter(x=>!blk.has(x.id));
+  db.jornadas=db.jornadas.filter(x=>!blk.has(x.id));db.capturas=db.capturas.filter(x=>!blk.has(x.id));['senuelos','canas','vehiculos'].forEach(k=>{db[k]=(db[k]||[]).filter(x=>!blk.has(x.id))});
   if(st.active&&!jById(st.active)){st.active=null;saveSt()}
   if(n0!==db.jornadas.length+db.capturas.length){save(true);softRender()}}
 async function sharedSync(){if(shBusy)return;shBusy=true;
@@ -2304,9 +2459,9 @@ async function sharedSync(){if(shBusy)return;shBusy=true;
       if(!f){invS(KSH,{falta:1});return}
       let d;try{d=await sharedDecrypt(f,role.key)}catch(e){sharedPurge([...OLD_SEED_IDS,...f.ids]);invS(KSH,{err:1});return}
       invS(KBLK,null);
-      [...d.jornadas,...d.capturas,...(d.senuelos||[])].forEach(x=>x.comp=1);
-      {const inc=new Set([...d.jornadas,...d.capturas,...(d.senuelos||[])].map(x=>x.id));let ch=0;   // lo del dueño manda sobre cambios hechos aquí
-       for(const k of['jornadas','capturas','senuelos']){const a=db[k]||[],b=a.filter(x=>!(x.comp&&inc.has(x.id)));ch+=a.length-b.length;db[k]=b}if(ch)save(true)}
+      const all3=[...d.jornadas,...d.capturas,...(d.senuelos||[]),...(d.canas||[]),...(d.vehiculos||[])];all3.forEach(x=>x.comp=1);
+      {const inc=new Set(all3.map(x=>x.id));let ch=0;   // lo del dueño manda sobre cambios hechos aquí
+       for(const k of['jornadas','capturas','senuelos','canas','vehiculos']){const a=db[k]||[],b=a.filter(x=>!(x.comp&&inc.has(x.id)));ch+=a.length-b.length;db[k]=b}if(ch)save(true)}
       const n=mergeIn(d);if(n){save(true);softRender()}
       invS(KSH,{at:f.at,n:d.jornadas.filter(x=>!x.deleted).length});return}
     if(role.r==='owner'&&f&&role.key){   // el dueño: recupera lo suyo si lo perdió (p. ej., al borrar datos del navegador)
@@ -2314,7 +2469,7 @@ async function sharedSync(){if(shBusy)return;shBusy=true;
     if(role.r==='owner')sharedAuto();
   }finally{shBusy=false;if(cur==='datos')renderDatos()}}
 /** Cambios propios sin publicar desde la última vez */
-function sharedPending(){const p=invG(KPUB);const t=p?.ms||0;const d=ownRecs();return[...d.jornadas,...d.capturas,...d.senuelos].filter(x=>(x.updatedAt||0)>t).length}
+function sharedPending(){const p=invG(KPUB);const t=p?.ms||0;const d=ownRecs();return[...d.jornadas,...d.capturas,...d.senuelos,...d.canas,...d.vehiculos].filter(x=>(x.updatedAt||0)>t).length}
 function lqRepoGuess(){const m=location.hostname.match(/^([^.]+)\.github\.io$/);const r=location.pathname.split('/').filter(Boolean)[0];return m&&r&&!/\.html$/.test(r)?`${m[1]}/${r}`:''}
 async function sharedPublish(interactive){
   const {text,n,c}=await sharedEncrypt(),ms=Date.now(),gh=invG('pg.invGh'),repo=lqRepoGuess();
