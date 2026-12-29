@@ -270,7 +270,7 @@ nav.tabs .nb:empty{display:none}
   <a href="#jornadas" data-v="jornadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Jornadas</a>
   <a href="#revision" data-v="revision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 13l2 2 4-4"/></svg>Revisión<b class="nb" id="nbR"></b></a>
   <a href="#analisis" data-v="analisis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>Análisis</a>
-  <a href="#senuelos" data-v="senuelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4 8-5 12-3l4-3v12l-4-3c-4 2-9 1-12-3z"/><circle cx="14.5" cy="11" r="1"/><path d="M8 14v4a2 2 0 0 0 4 0"/></svg>Mantenimientos</a>
+  <a href="#senuelos" data-v="senuelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4 8-5 12-3l4-3v12l-4-3c-4 2-9 1-12-3z"/><circle cx="14.5" cy="11" r="1"/><path d="M8 14v4a2 2 0 0 0 4 0"/></svg>Maestros</a>
   <a href="#datos" data-v="datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>Drive y datos</a>
 </nav>
 
@@ -282,7 +282,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='34 (29 dic 2026)';   // mismo número que V en sw.js (lqhp-v34): cámbialos juntos
+const VERSION='35 (29 dic 2026)';   // mismo número que V en sw.js (lqhp-v35): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -546,7 +546,7 @@ function jFormNuevo(j){
   ${field('lugar','Lugar',combo('lugar','lugar',j.lugar,'¿Dónde pescáis?'),{req:1})}</div>
   <p class="hint sitetxt" data-sitetxt>${navigator.geolocation?'📍 Buscando tu posición para saber dónde estás…':''}</p>
   ${field('entorno','Tipo de lugar',chips('entorno',entOpts(j.entorno),j.entorno),{req:1})}
-  ${field('pescadores','¿Quién pesca?',pescChips(j.pescadores||st.lastPesc||[]),{req:1,hint:'¿Vas solo o con Dani? Sirve para las estadísticas y las calorías.'})}
+  ${field('pescadores','¿Quién pesca?',pescChips(j.pescadores||st.lastPesc||[]),{req:1,hint:'¿Quién pesca hoy? Sirve para las estadísticas y las calorías.'})}
   <div class="row">${field('horaInicio','Hora de inicio',`<input type="time" name="horaInicio" value="${esc(hi)}">`,{opt:1,hint:'Con ella se calcula el momento del día.'})}
   ${field('horaFin','Hora de fin',`<input type="time" name="horaFin" value="${esc(j.horaFin||'')}">`,{opt:1,hint:'Se pone sola al pulsar «Terminar jornada».'})}</div>
   ${field('pos','Posición',`<input type="hidden" name="lat" value="${j.lat??''}"><input type="hidden" name="lon" value="${j.lon??''}"><div class="geo"><button class="btn ghost" type="button" data-geo>📍 Actualizar posición</button><span class="hint" data-geotxt>${j.lat!=null?posTxt(j.lat,j.lon):'Sin posición'}</span></div>`,{opt:1,hint:'Hace falta para guardar solos el tiempo, el viento y la marea.'})}
@@ -1343,7 +1343,7 @@ function trBarHtml(a){const t=trGet();
       <button class="btn" type="button" id="trkStop">Terminar salida</button></div>`}
   if(t?.on&&t.jid===a.id){const S=trSummary(t.pts,st.peso||null),mv=Math.round(S.min.caminar+S.min.correr+S.min.vehiculo);
     return`<div class="trk-bar on"><div class="trk-h"><b>📍 Grabando recorrido</b><span>${kmF(kmTot(S.km))} km</span></div>
-      <div class="trk-m">${Object.keys(MODOS).map(m=>`<span>${MODOS[m].ic} ${kmF(S.km[m])}</span>`).join('')}<span>⏱ ${mv} min</span>${S.kcal!=null?`<span>🔥 ${fN(S.kcal)} kcal</span>`:''}${t.viaje?`<span>💶 ${eur(costeDe(S.km.vehiculo,vehById(t.viaje.veh)))}</span>`:''}</div>
+      <div class="trk-m">${Object.keys(MODOS).map(m=>`<span>${MODOS[m].ic} ${kmF(S.km[m])}</span>`).join('')}<span>⏱ ${mv} min</span>${S.kcal!=null?`<span>🔥 ${fN(S.kcal)} kcal</span>`:''}${t.viaje?`<span>💶 ${eur(costeDe(S.km.vehiculo,{...(vehById(t.viaje.veh)||{}),consumo:t.viaje.consumo??vehById(t.viaje.veh)?.consumo,precio:t.viaje.precio??vehById(t.viaje.veh)?.precio}))}</span>`:''}</div>
       <p class="hint">${TRK.err==='perm'?'⚠️ Sin permiso de ubicación: no se está grabando.':TRK.err==='gps'?'⚠️ Sin señal del GPS ahora mismo.':`GPS ±${t.acc??'?'} m · ${S.huecos?`${S.huecos} tramo${S.huecos>1?'s':''} con la pantalla apagada (en línea recta) · `:''}Mantén la app abierta mientras os desplazáis: la pantalla no se apagará.`}${st.peso?'':' Pon tu peso en Datos para calcular las calorías.'}</p>
       <button class="btn" type="button" id="trkStop">Parar recorrido</button></div>`}
   if(a.recorrido)return`<div class="trk-bar"><div class="trk-h"><b>Recorrido</b><span>${kmF(kmTot(a.recorrido.km))} km</span></div><div class="trk-m"><span>${rcTxt(a.recorrido)}</span></div>${a.recorrido.ruta?`<button class="btn ghost" type="button" data-ruta="${esc(a.id)}">🗺️ Ver ruta</button>`:''}</div>`;
@@ -1959,13 +1959,13 @@ function trStartViaje(vehId){const v=vehById(vehId);if(!v){toast('Elige el vehí
   if(!navigator.geolocation){toast('Este móvil no da la posición: no se puede grabar la ruta.',7000);return}
   toast('Buscando la señal del GPS…');
   navigator.geolocation.getCurrentPosition(p=>{const now=Date.now();st.lastVeh=vehId;saveSt();
-      trSet({jid:null,sitios:[],salida:uid('s'),on:true,start:now,seen:now,acc:Math.round(p.coords.accuracy||99),viaje:{veh:vehId},
+      trSet({jid:null,sitios:[],salida:uid('s'),on:true,start:now,seen:now,acc:Math.round(p.coords.accuracy||99),viaje:{veh:vehId,consumo:v.consumo,precio:v.precio},
         pts:p.coords.accuracy<=60?[[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6),now,Math.round(p.coords.accuracy)]]:[]});
       trWatch();render();toast(`🚗 Ruta en ${v.nombre} grabándose. Deja la app abierta (puede ir en el soporte del coche).`,7000)},
     e=>toast(e.code===1?'No se puede grabar la ruta: la app no tiene permiso de ubicación.':'No se puede grabar la ruta: el GPS está apagado o no hay señal.',8000),
     {enableHighAccuracy:true,timeout:20000,maximumAge:0})}
 /** Resumen del viaje para guardar (km en coche de ida y vuelta, litros y coste con el consumo y precio de ese día) */
-function viajeDe(t,S){const v=vehById(t.viaje?.veh),km=S.km.vehiculo,ida=t.viaje.kmIda!=null?Math.min(t.viaje.kmIda,km):km,vu=t.viaje.vuelta0!=null?Math.max(0,km-t.viaje.vuelta0):0,r2=x=>Math.round(x*100)/100;
+function viajeDe(t,S){const v0=vehById(t.viaje?.veh),v={...(v0||{}),consumo:t.viaje.consumo??v0?.consumo,precio:t.viaje.precio??v0?.precio},km=S.km.vehiculo,ida=t.viaje.kmIda!=null?Math.min(t.viaje.kmIda,km):km,vu=t.viaje.vuelta0!=null?Math.max(0,km-t.viaje.vuelta0):0,r2=x=>Math.round(x*100)/100;
   return{veh:t.viaje.veh,vehNombre:v?.nombre||'Vehículo',combustible:v?.combustible||null,consumo:v?.consumo??null,precio:v?.precio??null,kmIda:r2(ida),kmVuelta:r2(vu),kmCoche:r2(km),
     litros:litrosDe(km,v)!=null?r2(litrosDe(km,v)):null,coste:costeDe(km,v)!=null?r2(costeDe(km,v)):null,casa:!!t.viaje.casa}}
 function viajeTxt(vj){if(!vj)return'';return`🚗 ${vj.vehNombre} · ${kmF(vj.kmCoche)} km${vj.kmVuelta?` (ida ${kmF(vj.kmIda)}, vuelta ${kmF(vj.kmVuelta)})`:''}${vj.litros!=null?` · ${l1(vj.litros)} l`:''}${vj.coste!=null?` · ${eur(vj.coste)}`:''}`}
@@ -1975,7 +1975,7 @@ function kcalRc(rc,peso){if(!rc||!peso)return null;let k=0;['caminar','correr'].
 function quienesSal(j){const p=j.pescadores?.length?j.pescadores:compDe(j)?.includes(' y ')?QUIENES:['Jose'];return QUIENES.filter(q=>p.includes(q))}
 function kcalTxt(rc,j){const qs=quienesSal(j).map(q=>[q,kcalRc(rc,pesoDe(q))]).filter(x=>x[1]);return qs.length?`🔥 ${qs.map(([q,k])=>`${q} ${fN(k)} kcal`).join(' · ')}`:''}
 /** Barra de la ruta antes de llegar al pesquero o de vuelta a casa */
-function viajeBarHtml(t){const S=trSummary(t.pts,st.peso||null),v=vehById(t.viaje.veh),km=S.km.vehiculo,mv=Math.round((Date.now()-t.start)/60000),vuelta=t.viaje.vuelta0!=null;
+function viajeBarHtml(t){const S=trSummary(t.pts,st.peso||null),v0=vehById(t.viaje.veh),v={...(v0||{}),consumo:t.viaje.consumo??v0?.consumo,precio:t.viaje.precio??v0?.precio},km=S.km.vehiculo,mv=Math.round((Date.now()-t.start)/60000),vuelta=t.viaje.vuelta0!=null;
   return`<div class="trk-bar on viaje"><div class="trk-h"><b>${vuelta?'🏠 Volviendo a casa':'🚗 Ruta al pesquero'}</b><span>${kmF(km)} km</span></div>
     <div class="trk-m"><span>🚗 ${esc(v?.nombre||'')}</span><span>⛽ ${l1(litrosDe(km,v))} l</span><span>💶 ${eur(costeDe(km,v))}</span>${S.km.caminar+S.km.correr>=0.01?`<span>🚶 ${kmF(S.km.caminar+S.km.correr)} km</span>`:''}<span>⏱ ${mv} min</span></div>
     <p class="hint">${TRK.err==='perm'?'⚠️ Sin permiso de ubicación: no se está grabando.':TRK.err==='gps'?'⚠️ Sin señal del GPS ahora mismo.':vuelta?'Cuando llegues, pulsa «Llegar a casa». Si paras en otro pesquero, rellena abajo y pulsa «Empezar a apuntar capturas».':'Al llegar al pesquero, rellena abajo (el sitio se busca solo) y pulsa «Empezar a apuntar capturas».'}</p>
@@ -1994,7 +1994,7 @@ function viajeHook(){const ar=$('#trkArr');if(ar)ar.onclick=()=>{const f=$('#v-p
 /* ---------- v34: pantalla «Mantenimientos» (señuelos, cañas y vehículos) ---------- */
 const MANT_T=[['sen','🎣 Señuelos'],['canas','🎏 Cañas'],['veh','🚗 Vehículos']];
 function renderMant(){const v=$('#v-senuelos');if(!MANT_T.some(t=>t[0]===st.mantTab))st.mantTab='sen';
-  if(!$('#mantB',v)){v.innerHTML=`<h2 style="margin:0 0 10px">Mantenimientos</h2><div class="aseg mant-t" role="tablist">${MANT_T.map(([k,l])=>`<button type="button" role="tab" data-mt="${k}">${l}</button>`).join('')}</div><div id="mantB"></div>`;
+  if(!$('#mantB',v)){v.innerHTML=`<h2 style="margin:0 0 10px">Maestros</h2><div class="aseg mant-t" role="tablist">${MANT_T.map(([k,l])=>`<button type="button" role="tab" data-mt="${k}">${l}</button>`).join('')}</div><div id="mantB"></div>`;
     $$('[data-mt]',v).forEach(b=>b.onclick=()=>{st.mantTab=b.dataset.mt;saveSt();$('#mantB').innerHTML='';renderMant()})}
   $$('[data-mt]',v).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mt===st.mantTab)));
   if(st.mantTab==='sen')renderSenuelos();else if(st.mantTab==='canas')renderCanas();else renderVeh()}
@@ -2022,7 +2022,7 @@ function vehEdit(x={}){const s=ovOpen(x.id?'Editar vehículo':'Nuevo vehículo',
    ${field('nombre','Nombre',`<input type="text" name="nombre" value="${esc(x.nombre||'')}" placeholder="Ej.: Toyota" autocomplete="off">`,{req:1})}
    ${field('combustible','Combustible',chips('combustible',['Gasolina','Diésel','Híbrido','Eléctrico','GLP'],x.combustible),{opt:1})}
    <div class="row">${field('consumo','Consumo (l/100 km)',`<input type="text" name="consumo" inputmode="decimal" value="${esc(dec(x.consumo))}" placeholder="5,5">`,{req:1})}${field('precio','Precio (€/litro)',`<input type="text" name="precio" inputmode="decimal" value="${esc(dec(x.precio))}" placeholder="1,60">`,{req:1})}</div>
-   <p class="hint">El coste de cada viaje se guarda con el consumo y el precio de ese día: si los cambias, los viajes anteriores no cambian.</p>
+   <p class="hint">Los cambios de consumo y precio solo valen hacia delante: cada viaje guarda el consumo y el precio que había al iniciar la ruta, y los viajes anteriores no cambian nunca.</p>
    ${x.id?`<label class="trk-chk"><input type="checkbox" name="retirado" ${x.retirado?'checked':''}><span><b>Retirado</b>: deja de salir para elegir.</span></label>`:''}
    <div class="btns"><button class="btn ghost" type="button" data-ovclose>Cancelar</button><button class="btn pri" type="button" id="vhOk">Guardar</button></div></form>`,'senov');
   $('#vhOk',s).onclick=()=>{const f=$('form',s),d=Object.fromEntries(new FormData(f)),e={};if(!d.nombre.trim())e.nombre='Obligatorio';const c=num(d.consumo),p=num(d.precio);
@@ -2069,7 +2069,8 @@ function stSenuelos(JS,R){const uso=senUso(JS,R),L=[...uso.values()].map(u=>({..
 const COMP_O=()=>[...QUIENES.map(q=>`Solo ${q}`),QUIENES.join(' y ')];
 function compDe(j){let p=j.pescadores;if(!p?.length){const qs=new Set(C().filter(c=>c.jornadaId===j.id).map(c=>c.quien));if(QUIENES.every(q=>qs.has(q)))p=QUIENES;else return null}
   p=QUIENES.filter(q=>p.includes(q));return p.length===QUIENES.length?QUIENES.join(' y '):p.length===1?`Solo ${p[0]}`:null}
-const pescChips=(val,o={})=>{const both=(val||[]).includes('Dani'),has=(val||[]).length;return`<div class="chips" data-name="pescadores" ${o.opt?'data-opt="1"':''}><input type="hidden" name="pescadores" value="${has?(both?'Jose|Dani':'Jose'):''}"><button type="button" class="chip" aria-pressed="${has&&!both}" data-v="Jose"><span>Solo Jose</span></button><button type="button" class="chip" aria-pressed="${both}" data-v="Jose|Dani"><span>Jose y Dani</span></button></div>`};
+const pescChips=(val,o={})=>{const a=val||[],k=a.includes('Jose')&&a.includes('Dani')?'Jose|Dani':a.includes('Dani')?'Dani':a.includes('Jose')?'Jose':'';
+  return`<div class="chips" data-name="pescadores" ${o.opt?'data-opt="1"':''}><input type="hidden" name="pescadores" value="${k}">${[['Jose','Solo Jose'],['Jose|Dani','Jose y Dani'],['Dani','Solo Dani']].map(([v,l])=>`<button type="button" class="chip" aria-pressed="${k===v}" data-v="${v}"><span>${l}</span></button>`).join('')}</div>`};
 const pescChipsOld=(val,o={})=>`<div class="chips" data-name="pescadores" data-multi="1" ${o.opt?'data-opt="1"':''}><input type="hidden" name="pescadores" value="${esc((val||[]).join('|'))}">${QUIENES.map(q=>`<button type="button" class="chip" aria-pressed="${(val||[]).includes(q)}" data-v="${esc(q)}"><span>${esc(q)}</span></button>`).join('')}</div>`;
 const pescVal=v=>{const a=String(v||'').split('|').filter(x=>QUIENES.includes(x));return a.length?a:null};
 
@@ -2506,7 +2507,7 @@ function sharedCard(){
   return ''}
 
 load();route();retryFills();setTimeout(olaBackfill,4000);setTimeout(pgBackfill,2500);
-{const t=trGet();if(t?.on){if((t.sitios||[t.jid]).some(id=>jById(id)))trWatch();else trStop(false)}}   // se cerró la app mientras grababa: la salida sigue
+{const t=trGet();if(t?.on){if(t.viaje||(t.sitios||[t.jid]).some(id=>jById(id)))trWatch();else trStop(false)}}   // una ruta en coche sigue aunque aún no haya sitio   // se cerró la app mientras grababa: la salida sigue
 if(st.active&&jById(st.active))stormStart()   // se cerró la app mientras grababa: sigue (o se guarda si la jornada ya no está activa)
 pgCidFetch();if(gcid()&&navigator.onLine)loadGis().catch(()=>{});
 if(tokOk()&&pending())sync(false);

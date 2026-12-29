@@ -198,3 +198,10 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - **Análisis › Resumen › «Viajes y ejercicio»**: km en coche, combustible, gasto por viaje y por pieza, km caminando y kcal de Jose y de Dani, por meses. **Cómo y dónde**: tabla de cañas.
 - Señuelos: «Minou» pasa a «Minnow» y «pluma hundida» a «Ninfa» en todos los datos.
 - CSV: vehículo, km en coche, gasto y km a pie.
+
+## «Maestros», precio hacia delante y «Solo Dani» (versión 35)
+
+- La pestaña «Mantenimientos» pasa a llamarse **Maestros**.
+- El consumo y el precio del combustible se toman al **iniciar la ruta**: un cambio de precio solo afecta a los viajes que se inicien después; nunca a los guardados ni al que está en curso.
+- **¿Quién pesca?**: Solo Jose · Jose y Dani · Solo Dani (las calorías, para quien vaya).
+- Arreglado: si el móvil cerraba la app durante la ruta en coche antes de llegar al pesquero, la ruta se perdía. Ahora sigue al volver a abrirla.
