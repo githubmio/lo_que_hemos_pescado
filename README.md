@@ -179,3 +179,9 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - **¿Quién pesca?** al empezar la jornada (obligatorio, Jose y/o Dani; recuerda la última elección) → `jornada.pescadores`. En las jornadas antiguas se deduce «Dani y Jose» si pescaron los dos.
 - **Análisis en pestañas**: Agrupar y cruzar · Resumen (cifras, lo más destacado, jornadas idas y con capturas) · Horas y luz · Fechas · Mar y luna · Tiempo · Cómo y dónde (mis señuelos con foto, tipo de señuelo, especies, tipo de pesca, quién pesca, lugares) · Destacadas y notas. La barra de pestañas se desliza y queda fija arriba.
 - Nuevos datos para agrupar: «Señuelo (mis señuelos)», «Tipo de señuelo», «Quién pesca». CSV con «Quién pesca», «Señuelo de mis señuelos» y «Tipo de señuelo».
+
+## Señuelos iguales en todos los móviles y clave para cambiar lugares (versión 33)
+
+- Arreglado: los cambios en «Mis señuelos» no contaban como cambios sin publicar, así que los invitados seguían viendo los nombres antiguos. Ahora se publican solos como el resto.
+- En el móvil de un invitado, lo del dueño (jornadas, capturas y señuelos) manda siempre sobre lo que se haya cambiado allí; los señuelos del dueño se ven pero no se pueden editar.
+- «Cambiar el nombre o el tipo de un lugar» pide la clave (`admin`, en minúsculas).
