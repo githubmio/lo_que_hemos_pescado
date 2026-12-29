@@ -210,3 +210,9 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 
 - En la pantalla de empezar, bajo «Antes, hacer la previsión en Pesca Galicia», se dice si ya hay una previsión de ese día en este móvil (sitio, horas y cuándo se hizo) o que aún no hay; recuerda que no hace falta «Exportar previsiones».
 - Las jornadas muestran «📄 Con previsión» o «Sin previsión» (desde que existe el enlace).
+
+## Señuelo tipo «Potera» (versión 37)
+
+- Nuevo tipo de señuelo **Potera** (en el catálogo, en los filtros y en Análisis).
+- Al abrir la app, los señuelos de tipo «Otro» que llevan «potera» en el nombre pasan solos a tipo «Potera» (se sincroniza con el resto de móviles).
+- Las capturas con un señuelo escrito a mano que contiene «potera» también cuentan como «Potera» en las estadísticas.
