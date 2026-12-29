@@ -205,3 +205,8 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - El consumo y el precio del combustible se toman al **iniciar la ruta**: un cambio de precio solo afecta a los viajes que se inicien después; nunca a los guardados ni al que está en curso.
 - **¿Quién pesca?**: Solo Jose · Jose y Dani · Solo Dani (las calorías, para quien vaya).
 - Arreglado: si el móvil cerraba la app durante la ruta en coche antes de llegar al pesquero, la ruta se perdía. Ahora sigue al volver a abrirla.
+
+## Aviso de previsión lista (versión 36)
+
+- En la pantalla de empezar, bajo «Antes, hacer la previsión en Pesca Galicia», se dice si ya hay una previsión de ese día en este móvil (sitio, horas y cuándo se hizo) o que aún no hay; recuerda que no hace falta «Exportar previsiones».
+- Las jornadas muestran «📄 Con previsión» o «Sin previsión» (desde que existe el enlace).
