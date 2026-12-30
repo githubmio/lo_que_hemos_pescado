@@ -259,6 +259,9 @@ nav.tabs .nb:empty{display:none}
 .vj-now{margin:0 0 6px;font-weight:600}
 .pzinfo{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:13px}.pzinfo:empty{display:none}.pzinfo span{display:flex;flex-direction:column}.pzinfo small{color:var(--mut)}.pzinfo em{color:#b3261e;font-style:normal;font-weight:700}
 .pz-ph{width:64px;height:48px;object-fit:cover;border-radius:8px;flex:none}
+.mrow .mb{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0;background:none;color:inherit;border-radius:0;padding:0;margin:0;white-space:normal;font:inherit;vertical-align:baseline;text-align:left}
+.mrow .mb b{display:block;max-width:100%;overflow-wrap:anywhere}.mrow .mb small{display:block;white-space:normal;overflow-wrap:anywhere}
+.mrow .mu{flex:none;max-width:42%}.mrow .mic{flex:none;width:48px;text-align:center}
 </style>
 </head>
 <body>
@@ -296,7 +299,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='42 (30 dic 2026)';   // mismo número que V en sw.js (lqhp-v42): cámbialos juntos
+const VERSION='43 (30 dic 2026)';   // mismo número que V en sw.js (lqhp-v43): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -2091,24 +2094,24 @@ function seedTallas(){let ch=0;const now=Date.now();TALLAS_INI.forEach(([n,t,pm,
   if(!p||p.talla!==undefined)return;p.talla=t;p.pesoMin=pm;p.norma=nota;p.updatedAt=now;ch++});return ch}
 const tallaTxt=p=>p?[p.talla!=null&&`talla mínima ${dec(p.talla)} cm`,p.pesoMin!=null&&`peso mínimo ${fP(p.pesoMin)}`].filter(Boolean).join(p.oMin?' o ':' · '):'';
 /* v41: tabla oficial de tamaños mínimos (pesca marítima, Galicia) que pasó Jose.
-   [nombre en la app, otros nombres, nombre científico, talla cm, peso mínimo g, grupo, nota, «X cm o Y kg»] */
+   [nombre en la app, otros nombres, talla cm, peso mínimo g, grupo, nota, «X cm o Y kg»] */
 const NORMA41='Normativa de Galicia (tabla de tamaños mínimos)';
 const TALLAS41=[
-  ['Abadejo',[],'Pollachius pollachius',30,null],['Aguja',[],'Belone belone',25,null],['Anguila',[],'Anguilla anguilla',20,null,'Mar','Tiene una nota (1) en la tabla oficial: revísala'],
-  ['Bacaladilla',[],'Micromesistius poutassou',18,null],['Barbada',[],'Ciliata mustela',20,null],['Boga',[],'Boops boops',11,null],['Breca',[],'Pagellus erythrinus',25,null],
-  ['Caballa/Xarda',['Caballa','Caballas','Xarda'],'Scomber spp.',20,null],['Cabracho',['Cabrachos'],'Scorpaena spp.',18,null],['Cabrilla',[],'Serranus cabrilla',15,null],
-  ['Chopa',[],'Spondyliosoma cantharus',23,null],['Congrio',[],'Conger conger',58,null],['Dorada',[],'Sparus aurata',19,null],['Faneca',[],'Trisopterus luscus',20,null],
-  ['Julia',[],'Coris julis',14,null],['Lenguado',['Lenguados'],'Solea spp.',24,null],['Muxo',['Lisa','Mújol','Mujol','Lisa, mújoles'],'Chelon labrosus, Mugil spp.',20,null],
-  ['Lubina',['Robaliza'],'Dicentrarchus labrax',36,null],['Maragota',['Maragota o pinto','Pinto'],'Labrus bergylta',20,null],['Merluza',[],'Merluccius merluccius',27,null],
-  ['Mero',[],'Epinephelus marginatus',50,null],['Pargo',[],'Pagrus pagrus',15,null],['Pez palo',[],'Molva dypterygia',70,null],['Pez de San Pedro',[],'Zeus faber',25,null],
-  ['Pintarroja',[],'Scyliorhinus canicula',40,null],['Rodaballo',[],'Psetta maxima',30,null],['Salmonete',['Salmonetes'],'Mullus spp.',15,null],['Sardina',[],'Sardina pilchardus',11,null],
-  ['Sargo',['Sargos'],'Diplodus spp.',22,null],['Jurel',['Jureles'],'Trachurus spp.',15,null],
-  ['Atún rojo',[],'Thunnus thynnus thynnus',115,30000,'Mar','Tiene una nota (1) en la tabla oficial',1],['Anchoa',['Bocarte'],'Engraulis encrasicolus',12,null,'Mar','10 cm o 12 cm según la nota (2) de la tabla oficial: se pone 12 por prudencia'],
-  ['Bonito del norte',['Bonito'],'Thunnus alalunga',null,1500,'Mar','Tiene una nota (3) en la tabla oficial'],['Besugo',[],'Pagellus bogaraveo',35,null,'Mar','Tiene una nota (4) en la tabla oficial'],
-  ['Pez espada',[],'Xiphias gladius',125,25000,'Mar','Tiene una nota (6) en la tabla oficial',1],['Rape',['Rapes'],'Lophius spp.',30,null,'Mar','Tiene una nota (7) en la tabla oficial'],
-  ['Raya',['Rayas'],'Raja spp.',40,null,'Mar','Tiene una nota (8) en la tabla oficial'],
-  ['Calamar',[],'Loligo vulgaris',10,null],['Choco',['Sepia'],'Sepia officinalis',8,null],['Choquito',[],'Sepia elegans',4,null],
-  ['Pulpo',[],'Octopus vulgaris',null,1000,'Mar','Respeta también la veda (en 2026, del 1 de mayo al 1 de julio)'],['Puntillas',['Puntilla'],'Alloteuthis spp.',6,null]];
+  ['Abadejo',[],30,null],['Aguja',[],25,null],['Anguila',[],20,null,'Mar','Tiene una nota (1) en la tabla oficial: revísala'],
+  ['Bacaladilla',[],18,null],['Barbada',[],20,null],['Boga',[],11,null],['Breca',[],25,null],
+  ['Caballa/Xarda',['Caballa','Caballas','Xarda'],20,null],['Cabracho',['Cabrachos'],18,null],['Cabrilla',[],15,null],
+  ['Chopa',[],23,null],['Congrio',[],58,null],['Dorada',[],19,null],['Faneca',[],20,null],
+  ['Julia',[],14,null],['Lenguado',['Lenguados'],24,null],['Muxo',['Lisa','Mújol','Mujol','Lisa, mújoles'],20,null],
+  ['Lubina',['Robaliza'],36,null],['Maragota',['Maragota o pinto','Pinto'],20,null],['Merluza',[],27,null],
+  ['Mero',[],50,null],['Pargo',[],15,null],['Pez palo',[],70,null],['Pez de San Pedro',[],25,null],
+  ['Pintarroja',[],40,null],['Rodaballo',[],30,null],['Salmonete',['Salmonetes'],15,null],['Sardina',[],11,null],
+  ['Sargo',['Sargos'],22,null],['Jurel',['Jureles'],15,null],
+  ['Atún rojo',[],115,30000,'Mar','Tiene una nota (1) en la tabla oficial',1],['Anchoa',['Bocarte'],12,null,'Mar','10 cm o 12 cm según la nota (2) de la tabla oficial: se pone 12 por prudencia'],
+  ['Bonito del norte',['Bonito'],null,1500,'Mar','Tiene una nota (3) en la tabla oficial'],['Besugo',[],35,null,'Mar','Tiene una nota (4) en la tabla oficial'],
+  ['Pez espada',[],125,25000,'Mar','Tiene una nota (6) en la tabla oficial',1],['Rape',['Rapes'],30,null,'Mar','Tiene una nota (7) en la tabla oficial'],
+  ['Raya',['Rayas'],40,null,'Mar','Tiene una nota (8) en la tabla oficial'],
+  ['Calamar',[],10,null],['Choco',['Sepia'],8,null],['Choquito',[],4,null],
+  ['Pulpo',[],null,1000,'Mar','Respeta también la veda (en 2026, del 1 de mayo al 1 de julio)'],['Puntillas',['Puntilla'],6,null]];
 /* v42: fotos de la guía de identificación (carpeta peces/). Solo se ponen si el pez nunca ha tenido foto
    (si la quitas o la cambias, se respeta). También se borran los códigos FAO guardados en la v41. */
 const FOTOS42=[['Atún rojo','atun-rojo'],['Bonito del norte','bonito-del-norte'],['Besugo','besugo'],['Jurel','jurel'],['Pez espada','pez-espada'],['Rape','rape'],['Raya','raya'],
@@ -2116,16 +2119,15 @@ const FOTOS42=[['Atún rojo','atun-rojo'],['Bonito del norte','bonito-del-norte'
   ['Chopa','chopa'],['Congrio','congrio'],['Dorada','dorada'],['Faneca','faneca'],['Gallo','gallo'],['Julia','julia'],['Lenguado','lenguado'],['Muxo','muxo'],['Maragota','maragota'],
   ['Merluza','merluza'],['Mero','mero'],['Rodaballo','rodaballo'],['Sardina','sardina'],['Sargo','sargo']];
 function seedFotos42(){if(!Array.isArray(db.peces))db.peces=[];let ch=0;const now=Date.now();
-  if(!PZ().some(x=>norm(x.nombre)==='gallo'||norm(x.nombre)==='gallos')){db.peces.push({id:pezId('Gallo'),nombre:'Gallo',grupo:'Mar',cientifico:'Lepidorhombus spp.',talla:null,pesoMin:null,norma:null,tallaV:41,updatedAt:now});ch++}
+  if(!PZ().some(x=>norm(x.nombre)==='gallo'||norm(x.nombre)==='gallos')){db.peces.push({id:pezId('Gallo'),nombre:'Gallo',grupo:'Mar',talla:null,pesoMin:null,norma:null,tallaV:41,updatedAt:now});ch++}
   FOTOS42.forEach(([n,f])=>{const p=PZ().find(x=>!x.comp&&norm(x.nombre)===norm(n));if(p&&p.foto===undefined){p.foto=`peces/${f}.jpg`;p.updatedAt=now;ch++}});
-  PZ().forEach(p=>{if(!p.comp&&'fao' in p){delete p.fao;p.updatedAt=now;ch++}});return ch}
+  PZ().forEach(p=>{if(!p.comp&&('fao' in p||'cientifico' in p)){delete p.fao;delete p.cientifico;p.updatedAt=now;ch++}});return ch}
 const NOTAS40=['Tabla de PescadeGalicia (guía de la app)','Orientativa: compruébala','Respeta la veda (en 2026, del 1 de mayo al 1 de julio)','Peso mínimo 1 kg; respeta la veda (en 2026, del 1 de mayo al 1 de julio)'];
 function seedTallas41(){if(!Array.isArray(db.peces))db.peces=[];let ch=0;const now=Date.now();
-  TALLAS41.forEach(([n,al,ci,t,pm,g='Mar',nota,oMin])=>{const names=[n,...al].map(norm);let p=PZ().find(x=>!x.comp&&names.includes(norm(x.nombre)));
+  TALLAS41.forEach(([n,al,t,pm,g='Mar',nota,oMin])=>{const names=[n,...al].map(norm);let p=PZ().find(x=>!x.comp&&names.includes(norm(x.nombre)));
     if(!p){if(PZ().some(x=>names.includes(norm(x.nombre))))return;p={id:pezId(n),nombre:n,grupo:g,updatedAt:now};db.peces.push(p);ch++}
     if(p.tallaV===41)return;
     const auto=p.talla===undefined||p.tallaV||NOTAS40.includes(p.norma)||(p.talla==null&&p.pesoMin==null);
-    if(!p.cientifico)p.cientifico=ci;
     if(auto){p.talla=t;p.pesoMin=pm;p.oMin=oMin?true:null;p.norma=nota?`${NORMA41}. ${nota}`:NORMA41}
     p.tallaV=41;p.updatedAt=now;ch++});return ch}
 const pezId=n=>'pez-'+norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -2143,7 +2145,7 @@ function pezSelHtml(val){const cnt=new Map();C().forEach(c=>{const k=norm(c.pez|
    <button type="button" class="btn ghost" data-pznew title="Añadir un pez nuevo al maestro">＋ Nuevo</button></div><div class="pzinfo">${pezInfoHtml(cur)}</div>`}
 function pezInfoHtml(p,lenCm,pesoG){if(!p)return'';const t=tallaTxt(p),bL=p.talla!=null&&lenCm!=null?lenCm<p.talla:null,bP=p.pesoMin!=null&&pesoG!=null?pesoG<p.pesoMin:null;
   const bajo=p.oMin?(bL!==null||bP!==null)&&bL!==false&&bP!==false:!!(bL||bP);
-  return`${p.foto?`<img class="pz-ph" src="${p.foto}" alt="">`:''}<span>${t?`<b>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</b>`:'Sin talla mínima en el maestro'}${p.cientifico?`<small><i>${esc(p.cientifico)}</i></small>`:''}${p.norma?`<small>${esc(p.norma)}</small>`:''}${bajo?'<em>⚠️ Por debajo del mínimo: devuélvelo al agua.</em>':''}</span>`}
+  return`${p.foto?`<img class="pz-ph" src="${p.foto}" alt="">`:''}<span>${t?`<b>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</b>`:'Sin talla mínima en el maestro'}${p.norma?`<small>${esc(p.norma)}</small>`:''}${bajo?'<em>⚠️ Por debajo del mínimo: devuélvelo al agua.</em>':''}</span>`}
 function pezInfoUpd(f){const box=f&&$('.pzinfo',f);if(!box)return;const p=pezByName($('select[name=pez]',f)?.value),L=num($('[name=longitud]',f)?.value||''),w=num($('[name=peso]',f)?.value||'');
   const g=w==null||isNaN(w)?null:($('[name=unit]',f)?.value==='kg'||/[.,]/.test($('[name=peso]',f).value)?w*1000:w);box.innerHTML=pezInfoHtml(p,L==null||isNaN(L)?null:L,g)}
 document.addEventListener('input',e=>{if(e.target.name==='longitud'||e.target.name==='peso')pezInfoUpd(e.target.closest('form'))});
@@ -2156,7 +2158,6 @@ function pezEdit(p={},onSaved){let foto=p.foto||null;const s=ovOpen(p.id?'Editar
    ${field('nombre','Nombre',`<input type="text" name="nombre" value="${esc(p.nombre||'')}" placeholder="Ej.: Lubina" autocomplete="off" autocapitalize="sentences">`,{req:1})}
    ${field('grupo','Dónde se pesca',chips('grupo',PZ_GRUPOS,p.grupo||'Mar'),{req:1})}
    <div class="row">${field('talla','Talla mínima (cm)',`<input type="text" name="talla" inputmode="decimal" value="${esc(dec(p.talla))}" placeholder="Ej.: 36">`,{opt:1})}${field('pesoMin','Peso mínimo (g)',`<input type="text" name="pesoMin" inputmode="decimal" value="${esc(dec(p.pesoMin))}" placeholder="Ej.: 1000">`,{opt:1})}</div>
-   ${field('cientifico','Nombre científico',`<input type="text" name="cientifico" value="${esc(p.cientifico||'')}" placeholder="Dicentrarchus labrax">`,{opt:1})}
    <label class="trk-chk"><input type="checkbox" name="oMin" ${p.oMin?'checked':''}><span>Vale con cumplir <b>una</b> de las dos (talla <b>o</b> peso), como en el atún rojo.</span></label>
    ${field('norma','De dónde sale la talla',`<input type="text" name="norma" value="${esc(p.norma||'')}" placeholder="Normativa, PescaREC…">`,{opt:1})}
    ${field('notas','Notas',`<textarea name="notas" placeholder="Cómo reconocerlo, temporada…">${esc(p.notas||'')}</textarea>`,{opt:1})}
@@ -2168,7 +2169,7 @@ function pezEdit(p={},onSaved){let foto=p.foto||null;const s=ovOpen(p.id?'Editar
   $('#pzOk',s).onclick=()=>{const f=$('form',s),d=Object.fromEntries(new FormData(f)),e={},nm=d.nombre.trim().replace(/\s+/g,' ');
     if(!nm)e.nombre='Obligatorio';else{const o=pezByName(nm);if(o&&o.id!==p.id)e.nombre='Ya existe';}
     const t=num(d.talla),pm=num(d.pesoMin);if(t!=null&&(isNaN(t)||t<=0||t>300))e.talla='En cm';if(pm!=null&&(isNaN(pm)||pm<=0))e.pesoMin='En gramos';if(!setErr(f,e))return;
-    const old=p.nombre,rec={...p,id:p.id||uid('p'),nombre:nm.charAt(0).toUpperCase()+nm.slice(1),grupo:d.grupo||'Mar',foto,talla:t,pesoMin:pm,oMin:!!d.oMin||null,cientifico:d.cientifico.trim()||null,norma:d.norma.trim()||null,notas:d.notas.trim()||null,retirado:!!d.retirado||null};put('peces',rec);
+    const old=p.nombre,rec={...p,id:p.id||uid('p'),nombre:nm.charAt(0).toUpperCase()+nm.slice(1),grupo:d.grupo||'Mar',foto,talla:t,pesoMin:pm,oMin:!!d.oMin||null,norma:d.norma.trim()||null,notas:d.notas.trim()||null,retirado:!!d.retirado||null};put('peces',rec);
     if(old&&old!==rec.nombre){const L=C().filter(c=>!c.comp&&norm(c.pez||'')===norm(old));L.forEach(c=>put('capturas',{...c,pez:rec.nombre}));if(L.length)toast(`✓ ${L.length} capturas cambiadas a «${rec.nombre}»`)}
     sugCache=null;ovClose();toast('✓ Pez guardado');if(onSaved)onSaved(rec);else render()}}
 function renderPeces(){const v=$('#mantB'),L=PZ(),u=new Map();
@@ -2177,7 +2178,7 @@ function renderPeces(){const v=$('#mantB'),L=PZ(),u=new Map();
   v.innerHTML=`<div class="sen-hd"><p class="small muted" style="margin:0">Solo se pueden apuntar capturas de los peces de esta lista. Al cambiar un nombre se cambian también sus capturas. Tallas de la tabla oficial de tamaños mínimos de Galicia; revisa las notas y los cambios de normativa.</p><button class="btn pri" type="button" id="pzAdd">➕ Añadir</button></div>
    ${gs.map(g=>{const l=L.filter(p=>(p.grupo||'Mar')===g).sort((a,b)=>!!a.retirado-!!b.retirado||(u.get(norm(b.nombre))?.p||0)-(u.get(norm(a.nombre))?.p||0)||a.nombre.localeCompare(b.nombre,'es'));
      return l.length?`<h3 class="pz-g">${esc(g)} <small class="muted">(${l.length})</small></h3><div class="mlist">${l.map(p=>{const x=u.get(norm(p.nombre));
-       return`<button type="button" class="mrow${p.retirado?' ret':''}" data-pz="${esc(p.id)}"><span class="mic">${p.foto?`<img class="mic-img" src="${p.foto}" alt="">`:'🐟'}</span><span class="mb"><b>${esc(p.nombre)}</b><small>${esc([tallaTxt(p)||'sin talla mínima',p.cientifico,p.retirado&&'oculto'].filter(Boolean).join(' · '))}</small></span><span class="mu">${x?`<b>${fN(x.p)}</b> piezas · ${x.js.size} jornadas${x.max?`<small>mayor ${fP(x.max)}</small>`:''}`:'<small>sin capturas</small>'}</span></button>`}).join('')}</div>`:''}).join('')}`;
+       return`<button type="button" class="mrow${p.retirado?' ret':''}" data-pz="${esc(p.id)}"><span class="mic">${p.foto?`<img class="mic-img" src="${p.foto}" alt="">`:'🐟'}</span><span class="mb"><b>${esc(p.nombre)}</b><small>${esc([tallaTxt(p)||'sin talla mínima',p.retirado&&'oculto'].filter(Boolean).join(' · '))}</small></span><span class="mu">${x?`<b>${fN(x.p)}</b> piezas · ${x.js.size} jornadas${x.max?`<small>mayor ${fP(x.max)}</small>`:''}`:'<small>sin capturas</small>'}</span></button>`}).join('')}</div>`:''}).join('')}`;
   $('#pzAdd',v).onclick=()=>pezEdit({});$$('[data-pz]',v).forEach(b=>b.onclick=()=>pezEdit(PZ().find(p=>p.id===b.dataset.pz)))}
 
 /* ---------- v38: viajes sin GPS (km estimados desde casa) ----------

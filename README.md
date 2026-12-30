@@ -253,3 +253,8 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - Carpeta nueva **`peces/`** con 30 fotos recortadas de la guía de identificación (atún rojo, bonito, besugo, jurel, pez espada, rape, raya, calamar, choco, pulpo, abadejo, aguja, boga, breca, caballa, cabracho, chopa, congrio, dorada, faneca, gallo, julia, lenguado, lisa/muxo, maragota, merluza, mero, rodaballo, sardina y sargo). Hay que subirla a GitHub junto con `index.html`.
 - Cada pez del maestro que nunca ha tenido foto toma la suya (`foto: 'peces/….jpg'`); si la cambias o la quitas, se respeta. Se añade el pez **Gallo** (sin talla en la tabla).
 - Se quitan los códigos FAO de la app y de los datos.
+
+## Sin nombre científico y textos que no se pisan (versión 43)
+
+- Se quita el nombre científico de los peces (maestro, captura, editor y datos guardados).
+- Arreglo: en las listas de Maestros (peces, cañas, señuelos, vehículos) el nombre y la talla se pisaban por un choque de estilos con la etiqueta `.mb`; ahora cada fila se ve en su sitio y los textos largos bajan de línea.
