@@ -246,6 +246,13 @@ nav.tabs .nb:empty{display:none}
 .jrange{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:10px 0 0}.jrange .mini{flex:1 1 130px;margin:0}.jrange .jlug{flex:2 1 200px}.jrange select,.jrange input{width:100%}.jrange .btn{flex:none}.pgcmp{margin:8px 0 10px}.pgcmp summary{cursor:pointer;margin-bottom:6px}.tbl.cmp td,.tbl.cmp th{text-align:left;white-space:normal;vertical-align:top}.tbl.cmp td:first-child{font-weight:700;white-space:nowrap}.tbl{border-collapse:collapse;width:100%;font-size:13px}.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.25);text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal}.sugg .chip small{opacity:.65;margin-left:4px}
 .sitio-ic{font-size:20px;line-height:24px;text-align:center}.trk-leg i.cap{width:10px;height:10px;border-radius:50%;background:#C79100}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}.chips[data-multi] .chip::before{content:'+';margin-right:6px;font-weight:800;opacity:.55}.chips[data-multi] .chip[aria-pressed=true]::before{content:'✓';opacity:1}[data-orisel]{height:44px;border-radius:12px;border:2px solid var(--line,#ccc);padding:0 10px;font:inherit;background:var(--card,#fff)}
+.mic-img{width:48px;height:48px;border-radius:10px;object-fit:cover;display:block}
+.cp-img{width:30px;height:30px;border-radius:7px;object-fit:cover;vertical-align:middle;margin:-4px 7px -4px -6px}
+.cpick .cp{display:inline-flex;align-items:center}
+.vj-ed{margin-top:12px}
+.sit-t .sit-g th{background:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding-top:10px}
+.sit-t .sit-r{cursor:pointer}.sit-t .sit-r:hover td{background:color-mix(in srgb,var(--sea) 8%,transparent)}
+.sit-b{height:4px;border-radius:3px;background:var(--line);margin-top:3px;overflow:hidden}.sit-b i{display:block;height:100%;background:var(--sea)}
 </style>
 </head>
 <body>
@@ -283,7 +290,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='37 (29 dic 2026)';   // mismo número que V en sw.js (lqhp-v37): cámbialos juntos
+const VERSION='38 (30 dic 2026)';   // mismo número que V en sw.js (lqhp-v38): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -421,7 +428,7 @@ function migrateJ(j){let ch=false;
       j.momentoMar=`${j.mareaAprox==='<1h'?'A menos de 1 h':'Entre 1 y 2 h'} de la ${j.mareaRef.toLowerCase()}`}
     j.mareaSent=null;j.mareaMin=null;ch=true}
   return ch}
-function migrateAll(){let n=0;db.jornadas.forEach(j=>{if(migrateJ(j))n++});n+=seedMant();n+=migrate34();return n}
+function migrateAll(){let n=0;db.jornadas.forEach(j=>{if(migrateJ(j))n++});n+=seedMant();n+=migrate34();n+=migrate38();return n}
 function moon(f){const d=pd(f);if(!d)return null;const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14);
   let age=((d.getTime()-ref)/864e5)%syn;if(age<0)age+=syn;const toNew=Math.min(age,syn-age),toFull=Math.abs(age-syn/2);
   if(toNew<=5)return{v:'En 5 días Nueva',t:toNew<.75?'Hoy es luna nueva':age<syn/2?`Luna nueva hace ${Math.round(age)} días`:`Luna nueva en ${Math.round(syn-age)} días`};
@@ -835,9 +842,9 @@ function delC(c){c.deleted=true;put('capturas',c);render();toast('Captura borrad
 function editC(c){const s=openSheet('Editar captura',cForm(c)+`<div class="btns"><button class="btn pri" data-s type="button">Guardar cambios</button><button class="btn danger" data-d type="button">Borrar</button></div>`);
   wire(s);$('[data-s]',s).onclick=()=>{const r=readC($('form',s),c);if(!r)return;put('capturas',r);closeSheet();render();toast('Captura actualizada')};
   $('[data-d]',s).onclick=()=>{closeSheet();delC(c)}}
-function editJ(j){const s=openSheet('Editar jornada',jForm(j)+`<div class="btns"><button class="btn pri" data-s type="button">Guardar cambios</button><button class="btn danger" data-d type="button">Borrar jornada</button></div>`);
+function editJ(j){const s=openSheet('Editar jornada',jForm(j)+vjEditHtml(j)+`<div class="btns"><button class="btn pri" data-s type="button">Guardar cambios</button><button class="btn danger" data-d type="button">Borrar jornada</button></div>`);
   const f=$('form',s);f.dataset.edit=1;f.dataset.jid=j.id;hookJ(f);
-  $('[data-s]',s).onclick=()=>{const r=readJ(f,j);if(!r)return;put('jornadas',r);closeSheet();render();toast('Jornada actualizada')};
+  $('[data-s]',s).onclick=()=>{const r=readJ(f,j);if(!r)return;if(!vjEditRead(s,r))return;put('jornadas',r);closeSheet();render();toast('Jornada actualizada')};
   $('[data-d]',s).onclick=async()=>{closeSheet();const n=C().filter(c=>c.jornadaId===j.id).length;if(await ask(`Se borrará la jornada y sus ${n} capturas.`))delJ(j.id)}}
 
 /* ---------- Condiciones de cada captura y de toda la jornada ----------
@@ -1386,7 +1393,7 @@ async function showRoute(id){const j=jById(id),rc=j?.recorrido;if(!rc?.ruta)retu
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ruta]');if(b){e.preventDefault();showRoute(b.dataset.ruta)}});
 
 /* ---------- vista Pescar ---------- */
-const jTags=j=>[compDe(j)&&`👥 ${compDe(j)}`,j.pgPrev?'📄 Con previsión':(j.fecha||'')>='2026-12-26'&&'Sin previsión',(()=>{const x=salRc(j);return x&&`🧭 ${x.propio?'':'Salida: '}${kmF(kmTot(x.rc.km))} km${(x.rc.km.caminar||0)+(x.rc.km.correr||0)>=0.01?` (🚶 ${kmF((x.rc.km.caminar||0)+(x.rc.km.correr||0))})`:''}${kcalTxt(x.rc,x.own)?` · ${kcalTxt(x.rc,x.own)}`:''}`})(),(()=>{const x=salRc(j);return x?.rc.viaje&&viajeTxt(x.rc.viaje)})(),j.entorno,j.momento,(j.horaInicio||j.horaFin)&&`${j.horaInicio||'?'}–${j.horaFin||'?'}`,j.lat!=null&&'📍 Con posición',j.tiempo&&`${ICO[j.tiempo]||''}${esc(j.tiempo)}`,j.luna!=null&&`Luna ${lunaTxt(j.luna)}`,j.temperatura!=null&&`${j.temperatura} °C`,j.momentoMar,j.viento&&'Viento '+j.viento,j.fuerzaViento&&'Viento: '+j.fuerzaViento,j.vientoCosta&&'Viento '+j.vientoCosta.toLowerCase(),j.tipoPesca?.length&&'🎣 '+[].concat(j.tipoPesca).join(', ')].filter(Boolean).map(t=>`<span class="tag">${t.includes('<svg')?t:esc(t)}</span>`).join('');
+const jTags=j=>[compDe(j)&&`👥 ${compDe(j)}`,j.pgPrev?'📄 Con previsión':(j.fecha||'')>='2026-12-26'&&'Sin previsión',(()=>{const x=salRc(j);return x&&!x.rc.estimado&&`🧭 ${x.propio?'':'Salida: '}${kmF(kmTot(x.rc.km))} km${(x.rc.km.caminar||0)+(x.rc.km.correr||0)>=0.01?` (🚶 ${kmF((x.rc.km.caminar||0)+(x.rc.km.correr||0))})`:''}${kcalTxt(x.rc,x.own)?` · ${kcalTxt(x.rc,x.own)}`:''}`})(),(()=>{const x=salRc(j);return x?.rc.viaje&&viajeTxt(x.rc.viaje)})(),j.entorno,j.momento,(j.horaInicio||j.horaFin)&&`${j.horaInicio||'?'}–${j.horaFin||'?'}`,j.lat!=null&&'📍 Con posición',j.tiempo&&`${ICO[j.tiempo]||''}${esc(j.tiempo)}`,j.luna!=null&&`Luna ${lunaTxt(j.luna)}`,j.temperatura!=null&&`${j.temperatura} °C`,j.momentoMar,j.viento&&'Viento '+j.viento,j.fuerzaViento&&'Viento: '+j.fuerzaViento,j.vientoCosta&&'Viento '+j.vientoCosta.toLowerCase(),j.tipoPesca?.length&&'🎣 '+[].concat(j.tipoPesca).join(', ')].filter(Boolean).map(t=>`<span class="tag">${t.includes('<svg')?t:esc(t)}</span>`).join('');
 const capLine=c=>`${c.senueloId&&senById(c.senueloId)?senImg(senById(c.senueloId),'cap-sen'):''}<b>${esc(c.pez)}</b> · ${esc(c.quien)}<div>${[c.tamano,fP(c.pesoG),fL(c.longitudCm),c.cana,c.senuelo?'Señuelo: '+c.senuelo:'Cebo: '+c.cebo].filter(Boolean).map(esc).join(' · ')}</div>`;
 function capList(cs,opts={}){if(!cs.length)return `<p class="empty">Aún no hay capturas en esta jornada.</p>`;
   return `<ul class="caps">${cs.map(c=>`<li data-c="${esc(c.id)}"><span class="n">${c.cantidad}</span><div class="t">${capLine(c)}${capCC(c)}</div>${opts.dup?`<button class="ib" data-a="dup" title="Otra igual" aria-label="Repetir captura">+1</button>`:''}<button class="ib" data-a="edit" aria-label="Editar">${IC.edit}</button></li>`).join('')}</ul>`}
@@ -1957,7 +1964,7 @@ function migrate34(){let n=0;const now=Date.now();
 
 /* Elegir la caña en la captura: botones con las cañas (la última usada ya marcada) */
 function canaPickHtml(id){const L=CA().filter(c=>!c.retirado||c.id===id);if(!L.length)return'';
-  return`<div class="cpick">${L.map(c=>`<button type="button" class="cp" data-cid="${esc(c.id)}" aria-pressed="${c.id===id}">${esc(canaTxt(c))}</button>`).join('')}</div>`}
+  return`<div class="cpick">${L.map(c=>`<button type="button" class="cp" data-cid="${esc(c.id)}" aria-pressed="${c.id===id}">${c.foto?`<img class="cp-img" src="${c.foto}" alt="">`:''}${esc(canaTxt(c))}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('.cpick [data-cid]');if(!b)return;e.preventDefault();const f=b.closest('form'),c=canaById(b.dataset.cid);if(!f||!c)return;
   const h=$('[name=canaId]',f),t=$('[name=cana]',f);if(h)h.value=c.id;if(t)t.value=canaTxt(c);$$('.cpick [data-cid]',f).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));clearErr($('[data-f=cana]',f))});
 document.addEventListener('input',e=>{if(e.target.name!=='cana')return;const f=e.target.closest('form'),h=f&&$('[name=canaId]',f);if(!h||!h.value)return;
@@ -1980,7 +1987,7 @@ function trStartViaje(vehId){const v=vehById(vehId);if(!v){toast('Elige el vehí
 function viajeDe(t,S){const v0=vehById(t.viaje?.veh),v={...(v0||{}),consumo:t.viaje.consumo??v0?.consumo,precio:t.viaje.precio??v0?.precio},km=S.km.vehiculo,ida=t.viaje.kmIda!=null?Math.min(t.viaje.kmIda,km):km,vu=t.viaje.vuelta0!=null?Math.max(0,km-t.viaje.vuelta0):0,r2=x=>Math.round(x*100)/100;
   return{veh:t.viaje.veh,vehNombre:v?.nombre||'Vehículo',combustible:v?.combustible||null,consumo:v?.consumo??null,precio:v?.precio??null,kmIda:r2(ida),kmVuelta:r2(vu),kmCoche:r2(km),
     litros:litrosDe(km,v)!=null?r2(litrosDe(km,v)):null,coste:costeDe(km,v)!=null?r2(costeDe(km,v)):null,casa:!!t.viaje.casa}}
-function viajeTxt(vj){if(!vj)return'';return`🚗 ${vj.vehNombre} · ${kmF(vj.kmCoche)} km${vj.kmVuelta?` (ida ${kmF(vj.kmIda)}, vuelta ${kmF(vj.kmVuelta)})`:''}${vj.litros!=null?` · ${l1(vj.litros)} l`:''}${vj.coste!=null?` · ${eur(vj.coste)}`:''}`}
+function viajeTxt(vj){if(!vj)return'';return`🚗 ${vj.vehNombre} · ${kmF(vj.kmCoche)} km${vj.estimado?` (ida y vuelta desde ${vj.origen||'casa'}, estimado)`:vj.kmVuelta?` (ida ${kmF(vj.kmIda)}, vuelta ${kmF(vj.kmVuelta)})`:''}${vj.litros!=null?` · ${l1(vj.litros)} l`:''}${vj.coste!=null?` · ${eur(vj.coste)}`:''}`}
 /** Calorías de cada uno: con su peso y los minutos caminando o corriendo del recorrido */
 const pesoDe=q=>q==='Dani'?(st.pesoDani??62):st.peso||null;
 function kcalRc(rc,peso){if(!rc||!peso)return null;let k=0;['caminar','correr'].forEach(m=>{const mi=rc.min?.[m]||0,km=rc.km?.[m]||0;if(mi>0)k+=metDe(m,km/(mi/60))*peso*mi/60});return Math.round(k)}
@@ -2010,21 +2017,26 @@ function renderMant(){const v=$('#v-senuelos');if(!MANT_T.some(t=>t[0]===st.mant
     $$('[data-mt]',v).forEach(b=>b.onclick=()=>{st.mantTab=b.dataset.mt;saveSt();$('#mantB').innerHTML='';renderMant()})}
   $$('[data-mt]',v).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mt===st.mantTab)));
   if(st.mantTab==='sen')renderSenuelos();else if(st.mantTab==='canas')renderCanas();else renderVeh()}
-function canaEdit(c={}){const s=ovOpen(c.id?'Editar caña':'Nueva caña',`<form class="senf" novalidate>
+function canaEdit(c={}){let foto=c.foto||null;const s=ovOpen(c.id?'Editar caña':'Nueva caña',`<form class="senf" novalidate>
+   <div class="senph">${foto?`<img src="${foto}" alt="">`:'<span>📷</span>'}</div>
+   <div class="btns" style="margin-top:6px"><label class="btn ghost">📷 ${foto?'Cambiar la foto':'Hacer o elegir foto'}<input type="file" accept="image/*" hidden id="cnFile"></label><button class="btn ghost" type="button" id="cnNoFoto"${foto?'':' hidden'}>Quitar foto</button></div>
    <div class="row3">${field('nombre','Nombre',`<input type="text" name="nombre" value="${esc(c.nombre||'')}" placeholder="Ej.: Negra" autocomplete="off">`,{req:1})}${field('longM','Longitud (m)',`<input type="text" name="longM" inputmode="decimal" value="${esc(dec(c.longM))}" placeholder="2,7">`,{opt:1})}</div>
    ${field('uso','Para qué la usas',`<input type="text" name="uso" value="${esc(c.uso||'')}" placeholder="Spinning, surfcasting, eging…">`,{opt:1})}
    ${field('notas','Notas',`<textarea name="notas" placeholder="Carrete, hilo, acción…">${esc(c.notas||'')}</textarea>`,{opt:1})}
    ${c.id?`<label class="trk-chk"><input type="checkbox" name="retirado" ${c.retirado?'checked':''}><span><b>Retirada</b>: deja de salir para elegir, pero conserva sus estadísticas.</span></label>`:''}
    <div class="btns"><button class="btn ghost" type="button" data-ovclose>Cancelar</button><button class="btn pri" type="button" id="cnOk">Guardar</button></div></form>`,'senov');
+  const paintPh=()=>{$('.senph',s).innerHTML=foto?`<img src="${foto}" alt="">`:'<span>📷</span>';$('#cnNoFoto',s).hidden=!foto};
+  $('#cnFile',s).onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{foto=await fotoDe(fl);paintPh()}catch(x){toast('No se pudo leer la foto')}};
+  $('#cnNoFoto',s).onclick=()=>{foto=null;paintPh()};
   $('#cnOk',s).onclick=()=>{const f=$('form',s),d=Object.fromEntries(new FormData(f)),e={};if(!d.nombre.trim())e.nombre='Obligatorio';const L=num(d.longM);if(L!=null&&(isNaN(L)||L<=0||L>8))e.longM='En metros';if(!setErr(f,e))return;
-    const rec={...c,id:c.id||uid('k'),nombre:d.nombre.trim(),longM:L,uso:d.uso.trim()||null,notas:d.notas.trim()||null,retirado:!!d.retirado||null};put('canas',rec);
+    const rec={...c,id:c.id||uid('k'),nombre:d.nombre.trim(),longM:L,uso:d.uso.trim()||null,notas:d.notas.trim()||null,foto,retirado:!!d.retirado||null};put('canas',rec);
     const t=canaTxt(rec);C().filter(x=>x.canaId===rec.id&&x.cana!==t&&!x.comp).forEach(x=>put('capturas',{...x,cana:t}));ovClose();toast('✓ Caña guardada');render()}}
 function renderCanas(){const v=$('#mantB'),L=CA(),uso=new Map();
   rowsAll().forEach(r=>{const id=r.c.canaId;if(!id)return;const o=uso.get(id)||{p:0,js:new Set(),sp:new Map()};o.p+=r.c.cantidad;o.js.add(r.j.id);o.sp.set(r.c.pez,(o.sp.get(r.c.pez)||0)+r.c.cantidad);uso.set(id,o)});
   const sin=new Map();C().filter(c=>c.cana&&!c.canaId).forEach(c=>{const k=norm(c.cana),o=sin.get(k)||{n:c.cana,p:0};o.p+=c.cantidad;sin.set(k,o)});
   v.innerHTML=`<div class="sen-hd"><p class="small muted" style="margin:0">Elige la caña al apuntar cada captura; aquí ves lo que ha pescado cada una.</p><button class="btn pri" type="button" id="cnAdd">➕ Añadir</button></div>
    <div class="mlist">${L.sort((a,b)=>!!a.retirado-!!b.retirado||(uso.get(b.id)?.p||0)-(uso.get(a.id)?.p||0)).map(c=>{const u=uso.get(c.id),sp=u?[...u.sp].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).join(', '):'';
-     return`<button type="button" class="mrow${c.retirado?' ret':''}" data-cn="${esc(c.id)}"><span class="mic">🎏</span><span class="mb"><b>${esc(canaTxt(c))}${c.longM!=null?' m':''}</b><small>${esc([c.uso,c.retirado&&'retirada'].filter(Boolean).join(' · '))}</small></span><span class="mu">${u?`<b>${fN(u.p)}</b> piezas · ${u.js.size} jornadas${sp?`<small>${esc(sp)}</small>`:''}`:'<small>Sin capturas</small>'}</span></button>`}).join('')}</div>
+     return`<button type="button" class="mrow${c.retirado?' ret':''}" data-cn="${esc(c.id)}"><span class="mic">${c.foto?`<img class="mic-img" src="${c.foto}" alt="">`:'🎏'}</span><span class="mb"><b>${esc(canaTxt(c))}${c.longM!=null?' m':''}</b><small>${esc([c.uso,c.retirado&&'retirada'].filter(Boolean).join(' · '))}</small></span><span class="mu">${u?`<b>${fN(u.p)}</b> piezas · ${u.js.size} jornadas${sp?`<small>${esc(sp)}</small>`:''}`:'<small>Sin capturas</small>'}</span></button>`}).join('')}</div>
    ${sin.size?`<div class="card" style="margin-top:14px"><h3>Cañas escritas a mano sin asignar</h3><p class="small muted">Elige a qué caña corresponde cada una: sus capturas se cambian todas.</p>
      ${[...sin.values()].sort((a,b)=>b.p-a.p).map(o=>`<div class="asig"><span>${esc(o.n)} <small class="muted">(${o.p} piezas)</small></span><select data-asig="${esc(o.n)}"><option value="">Asignar a…</option>${L.filter(c=>!c.retirado).map(c=>`<option value="${esc(c.id)}">${esc(canaTxt(c))}</option>`).join('')}</select></div>`).join('')}</div>`:''}`;
   $('#cnAdd',v).onclick=()=>canaEdit({});$$('[data-cn]',v).forEach(b=>b.onclick=()=>canaEdit(canaById(b.dataset.cn)));
@@ -2046,6 +2058,53 @@ function renderVeh(){const v=$('#mantB'),V=viajes().filter(x=>x.rc.viaje),u=new 
   v.innerHTML=`<div class="sen-hd"><p class="small muted" style="margin:0">Para «Iniciar ruta» en Pescar: con el consumo y el precio del combustible se calcula el gasto de cada viaje.</p><button class="btn pri" type="button" id="vhAdd">➕ Añadir</button></div>
    <div class="mlist">${VH().map(x=>{const o=u.get(x.id);return`<button type="button" class="mrow${x.retirado?' ret':''}" data-vh="${esc(x.id)}"><span class="mic">${/auto|caravan/i.test(x.nombre)?'🚐':'🚗'}</span><span class="mb"><b>${esc(x.nombre)}</b><small>${esc([x.combustible,`${l1(x.consumo)} l/100 km`,`${(x.precio||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:3})} €/l`].filter(Boolean).join(' · '))}</small></span><span class="mu">${o?`<b>${o.n}</b> viajes · ${kmF(o.km)} km<small>${l1(o.l)} l · ${eur(o.e)}</small>`:'<small>Sin viajes</small>'}</span></button>`}).join('')}</div>`;
   $('#vhAdd',v).onclick=()=>vehEdit({});$$('[data-vh]',v).forEach(b=>b.onclick=()=>vehEdit(vehById(b.dataset.vh)))}
+
+/* ---------- v38: viajes sin GPS (km estimados desde casa) ----------
+   Para jornadas sin ruta grabada: km de ida (se cuentan ida y vuelta), vehículo y desde dónde.
+   Se guarda como un recorrido «estimado» con solo km en coche, igual que un viaje grabado. */
+function rcEstimado(km1,vehId,origen,prev){const v=vehById(vehId)||VH()[0],mismo=prev&&prev.veh===v?.id,r2=x=>Math.round(x*100)/100,km=r2(km1*2);
+  const vv={consumo:mismo&&prev.consumo!=null?prev.consumo:v?.consumo,precio:mismo&&prev.precio!=null?prev.precio:v?.precio};
+  const viaje={veh:v?.id||null,vehNombre:v?.nombre||'Vehículo',combustible:v?.combustible||null,consumo:vv.consumo??null,precio:vv.precio??null,kmIda:r2(km1),kmVuelta:r2(km1),kmCoche:km,
+    litros:litrosDe(km,vv)!=null?r2(litrosDe(km,vv)):null,coste:costeDe(km,vv)!=null?r2(costeDe(km,vv)):null,casa:true,estimado:true,origen:origen||null};
+  return{v:1,km:{caminar:0,correr:0,vehiculo:km},min:{caminar:0,correr:0,vehiculo:0},kcal:null,peso:null,huecos:0,kmHuecos:0,completo:true,desde:null,hasta:null,ruta:'',seg:[],estimado:true,viaje}}
+/** km de ida estimados (por carretera) según el lugar de la jornada */
+const KM_SITIOS=[
+  [/ribadeo/,'Lugo',92],[/carino/,'Lugo',120],[/celeiro/,'Lugo',98],
+  [/arealonga|area longa|pasada|longara|perros/,'Lugo',100],
+  [/portosin/,'Santiago de Compostela',47],[/louro/,'Santiago de Compostela',68],
+  [/portomarin/,'Lugo',27],[/seivane/,'Lugo',30],[/embalse|^cola\b/,'Lugo',30]];
+function kmSitio(j){const t=norm(j.lugar||'');if(!t)return null;for(const[re,o,km]of KM_SITIOS)if(re.test(t))return{origen:o,km};
+  return j.entorno==='Embalse'?{origen:'Lugo',km:30}:null}
+/** v38: una sola vez en cada móvil, km a las jornadas pasadas sin ruta (una por día: si un día fuisteis a varios sitios, cuenta el más lejano) */
+function migrate38(){if(localStorage.getItem('lqhp.km38')||!J().length)return 0;const hoy=today(),veh=(vehById('veh-toyota')||VH()[0])?.id,byDay=new Map();let n=0;
+  J().filter(j=>!j.comp&&j.fecha&&j.fecha<hoy&&!salRc(j)).forEach(j=>{const k=kmSitio(j);if(!k)return;const L=byDay.get(j.fecha)||[];L.push({j,k});byDay.set(j.fecha,L)});
+  byDay.forEach(L=>{L.sort((a,b)=>MOMENTOS.indexOf(a.j.momento)-MOMENTOS.indexOf(b.j.momento));const far=L.reduce((a,b)=>b.k.km>a.k.km?b:a);
+    const sal=L.length>1?(L.find(x=>x.j.salidaId)?.j.salidaId||uid('s')):null,now=Date.now();
+    L.forEach((x,i)=>{if(sal)x.j.salidaId=sal;if(i===0)x.j.recorrido=rcEstimado(far.k.km,veh,far.k.origen);x.j.updatedAt=now;n++})});
+  localStorage.setItem('lqhp.km38','1');return n}
+function vjEditHtml(j){const x=salRc(j);if(x&&!(x.propio&&x.rc.estimado))return'';const vj=x?.rc.viaje,L=VH().filter(v=>!v.retirado||v.id===vj?.veh);if(!L.length)return'';
+  return`<div class="card vj-ed"><h3 style="margin:0 0 4px">🚗 Viaje (sin ruta del GPS)</h3><p class="small muted" style="margin:0 0 8px">Km de ida desde casa: se cuentan ida y vuelta. Déjalo vacío si no hubo viaje en coche.</p>
+   <div class="row">${field('vjKm','Km de ida',`<input type="text" name="vjKm" inputmode="decimal" value="${esc(vj?dec(vj.kmIda):'')}" placeholder="Ej.: 92">`,{opt:1})}${field('vjOri','Desde',`<input type="text" name="vjOri" value="${esc(vj?.origen||'')}" placeholder="Lugo">`,{opt:1})}</div>
+   <div class="vpick">${L.map(v=>`<button type="button" class="cp" data-vjv="${esc(v.id)}" aria-pressed="${v.id===(vj?.veh||L[0].id)}">${esc(v.nombre)}</button>`).join('')}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vjv]');if(!b)return;e.preventDefault();$$('[data-vjv]',b.closest('.vj-ed')).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+function vjEditRead(s,r){const box=$('.vj-ed',s);if(!box)return true;const raw=$('[name=vjKm]',box).value.trim(),km=num(raw);
+  if(raw&&(km==null||isNaN(km)||km<=0||km>2000)){toast('Km de ida: escribe un número');$('[name=vjKm]',box).focus();return false}
+  const veh=$('[data-vjv][aria-pressed=true]',box)?.dataset.vjv,ori=$('[name=vjOri]',box).value.trim(),prev=r.recorrido?.estimado?r.recorrido.viaje:null;
+  if(!raw){if(r.recorrido?.estimado)delete r.recorrido;return true}
+  if(prev&&prev.kmIda===km&&prev.veh===veh&&(prev.origen||'')===ori)return true;
+  r.recorrido=rcEstimado(km,veh,ori,prev);return true}
+
+/* ---------- v38: Análisis › Resumen › sitios a los que fuisteis ---------- */
+function sitiosHtml(JS,pz){const head='<h3>📍 Sitios a los que fuimos</h3>';if(!JS.length)return`${head}<p class="small muted">No hay jornadas con estos filtros.</p>`;
+  const m=new Map();JS.forEach(j=>{const k=anLugKey(j)||'·',o=m.get(k)||{k,n:0,c:0,p:0,names:new Map(),ent:j.entorno||null};o.n++;const p=pz.get(j.id)||0;if(p)o.c++;o.p+=p;const nm=(j.lugar||'').trim()||'Sin nombre';o.names.set(nm,(o.names.get(nm)||0)+1);m.set(k,o)});
+  const L=[...m.values()].map(o=>({...o,name:[...o.names].sort((a,b)=>b[1]-a[1])[0][0]})),used=new Set();
+  const gs=LUG_GRUPOS.map(([t,ents])=>{const g=L.filter(l=>ents.includes(l.ent));g.forEach(l=>used.add(l.k));return[t,g]});gs.push(['Otros',L.filter(l=>!used.has(l.k))]);
+  const tot=L.reduce((a,l)=>a+l.p,0),mx=Math.max(1,...L.map(l=>l.p)),pct=(a,b)=>b?Math.round(a/b*100):0;
+  const row=l=>`<tr${l.k!=='·'?` class="sit-r" data-lug="${esc(l.k)}"`:''}><td class="l">${esc(l.name)}<div class="sit-b"><i style="width:${Math.round(l.p/mx*100)}%"></i></div></td><td>${l.n}</td><td>${l.c}</td><td><b>${fN(l.p)}</b></td><td>${f1(l.p/l.n)}</td></tr>`;
+  return`${head}<p class="small muted" style="margin-top:2px">${L.length} ${L.length===1?'sitio':'sitios'} · ${fN(tot)} piezas en ${JS.length} jornadas. Toca un sitio para ver todo el análisis solo de ese sitio.</p>
+   <table class="st-t sit-t" style="margin-top:8px"><thead><tr><th>Sitio</th><th>Idas</th><th>Con capt.</th><th>Piezas</th><th>Por ida</th></tr></thead><tbody>
+   ${gs.filter(([,g])=>g.length).map(([t,g])=>{const gp=g.reduce((a,l)=>a+l.p,0),gn=g.reduce((a,l)=>a+l.n,0);
+     return`<tr class="sit-g"><th class="l">${esc(t)}</th><th>${gn}</th><th>${g.reduce((a,l)=>a+l.c,0)}</th><th>${fN(gp)} <small>(${pct(gp,tot)} %)</small></th><th>${f1(gp/gn)}</th></tr>${g.sort((a,b)=>b.p-a.p||b.n-a.n||a.name.localeCompare(b.name,'es')).map(row).join('')}`}).join('')}</tbody></table>`}
 
 /* ---------- v34: Análisis › viajes y ejercicio ---------- */
 function viajesHtml(JS,pz){const V=viajes(JS);const head='<h3>🚗 Viajes y ejercicio</h3>';
@@ -2169,7 +2228,7 @@ function renderAnalisis(){
     <div class="grid2"><div class="card"><h3>Agrupar por</h3><div class="scrollx" id="ad"></div><div class="seg" id="am" style="margin-top:8px"></div><div id="ab"></div></div>
     <div class="card"><h3>Cruzar con</h3><select id="a2"></select><div id="ax" class="scroll" style="margin-top:10px"></div></div></div>
     <div class="card" id="adt"></div></div>
-   <div class="apanel" id="a-res"><div class="kpis" id="ak"></div><div id="a-hl"></div><div class="card ex-card" id="aexito"></div><div class="card ex-card" id="aviaje"></div></div>
+   <div class="apanel" id="a-res"><div class="kpis" id="ak"></div><div id="a-hl"></div><div class="card ex-card" id="aexito"></div><div class="card ex-card" id="asitios"></div><div class="card ex-card" id="aviaje"></div></div>
    <div class="apanel" id="a-cuando"></div><div class="apanel" id="a-fechas"></div><div class="apanel" id="a-mar"></div><div class="apanel" id="a-tiempo"></div><div class="apanel" id="a-como"></div>
    <div class="apanel" id="a-notas"><div class="card star-card" id="astar"></div><div class="card" id="anotas"></div></div>`;
    $('#alug',v).addEventListener('change',e=>{an.lug=e.target.value;paintA()});
@@ -2189,7 +2248,8 @@ function paintA(){
   $$('#ap .chip',v).forEach(b=>b.onclick=()=>{an.from=b.dataset.f;an.to=b.dataset.t;$('#af',v).value=an.from;$('#at',v).value=an.to;paintA()});
   $('#acr',v).innerHTML=`<button class="c root" type="button" data-i="-1">Todas las capturas</button>`+an.f.map((f,i)=>`<span class="muted">›</span><button class="c" type="button" data-i="${i}" title="Quitar este filtro y los siguientes">${esc(DIM[f.d].l)}: ${esc(lab(f.d,f.v))} ✕</button>`).join('');
   $$('#acr .c',v).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;an.f=i<0?[]:an.f.slice(0,i);paintA()});
-  if(an.tab==='res'){const ex=$('#aexito',v);ex.innerHTML=exitoHtml();bindGoj(ex);const b=stBase();$('#aviaje',v).innerHTML=viajesHtml(b.JS,b.pz)}
+  if(an.tab==='res'){const ex=$('#aexito',v);ex.innerHTML=exitoHtml();bindGoj(ex);const b=stBase();$('#aviaje',v).innerHTML=viajesHtml(b.JS,b.pz);
+    const si=$('#asitios',v);si.innerHTML=sitiosHtml(b.JS,b.pz);$$('[data-lug]',si).forEach(r=>r.onclick=()=>{an.lug=r.dataset.lug;$('#alug',v).value=an.lug;paintA();scrollTo({top:0,behavior:'smooth'})})}
   $('#anotas',v).innerHTML=notasHtml();
   $('#astar',v).innerHTML=starHtml();const asf=$('#astarF',v);if(asf)asf.onclick=()=>{an.f=an.f.some(f=>f.d==='estrella')?an.f.filter(f=>f.d!=='estrella'):[...an.f,{d:'estrella',v:'★ Muy buena'}];paintA()};
   const best=rs.filter(r=>r.c.pesoG!=null).sort((a,b)=>b.c.pesoG-a.c.pesoG)[0];

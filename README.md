@@ -216,3 +216,14 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - Nuevo tipo de señuelo **Potera** (en el catálogo, en los filtros y en Análisis).
 - Al abrir la app, los señuelos de tipo «Otro» que llevan «potera» en el nombre pasan solos a tipo «Potera» (se sincroniza con el resto de móviles).
 - Las capturas con un señuelo escrito a mano que contiene «potera» también cuentan como «Potera» en las estadísticas.
+
+## Fotos de cañas, km de jornadas pasadas y sitios en el Resumen (versión 38)
+
+- **Cañas con foto** (Maestros › Cañas): se hace o se elige una foto (JPEG pequeño, se sincroniza como la de los señuelos). Sale en la lista de cañas y en los botones para elegir la caña al apuntar una captura.
+- **Km de las jornadas pasadas** (una sola vez en cada móvil, marca `lqhp.km38`): a las jornadas sin ruta del GPS se les pone un viaje «estimado» de ida y vuelta en el Toyota, con el consumo y precio actuales:
+  - Desde Lugo (km de ida por carretera, aproximados): Ribadeo 92, Cariño 120, Celeiro 98, Portomarín 27, Insua de Seivane 30, otros embalses (Cola, Castro del embalse…) 30.
+  - Desde Santiago de Compostela: Portosín 47, Louro 68.
+  - Arealonga, Pasada y Lóngara: 200 km (100 de ida y 100 de vuelta).
+  - Si un mismo día hay varias jornadas, cuenta un solo viaje al sitio más lejano y las jornadas quedan unidas como una salida.
+- **Editar jornada › Viaje (sin ruta del GPS)**: km de ida, desde dónde y vehículo. Vacío = sin viaje. Sirve para corregir los estimados o añadir el viaje a cualquier jornada sin ruta grabada.
+- **Análisis › Resumen › Sitios a los que fuimos**: cada sitio con idas, jornadas con capturas, piezas y piezas por ida, agrupados por tipo (Puertos, Playas, Espigones, Rocas, Embalses, Ríos…). Al tocar un sitio, todo el análisis se filtra por él.
