@@ -227,3 +227,10 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
   - Si un mismo día hay varias jornadas, cuenta un solo viaje al sitio más lejano y las jornadas quedan unidas como una salida.
 - **Editar jornada › Viaje (sin ruta del GPS)**: km de ida, desde dónde y vehículo. Vacío = sin viaje. Sirve para corregir los estimados o añadir el viaje a cualquier jornada sin ruta grabada.
 - **Análisis › Resumen › Sitios a los que fuimos**: cada sitio con idas, jornadas con capturas, piezas y piezas por ida, agrupados por tipo (Puertos, Playas, Espigones, Rocas, Embalses, Ríos…). Al tocar un sitio, todo el análisis se filtra por él.
+
+## Maestro de peces, tamaño y caña solo de la lista, km revisados (versión 39)
+
+- **Maestros › 🐟 Peces**: lista de peces por grupo (Mar / Río y embalse) con piezas, jornadas y la mayor pieza. Se crea sola con una lista inicial y todos los peces que ya había en las capturas. Se pueden añadir, cambiar de nombre (se cambian también sus capturas) u ocultar. Se sincroniza como cañas y vehículos (`db.peces`).
+- **Captura**: el pez se elige en un desplegable del maestro (con «＋ Nuevo» para añadirlo al momento); el tamaño solo Pequeño, Mediano o Grande; la caña solo de las del maestro (ya no se escribe a mano). En Revisión, lo mismo.
+- **Km de las jornadas antiguas**: ya no depende de una marca de «hecho una vez». En cada arranque y tras sincronizar se ponen los km a las jornadas pasadas sin viaje que encajan con los sitios de la v38 (un viaje por día). Si en Editar jornada vacías los km, queda marcada (`sinViaje`) y no se vuelven a poner.
+- **Editar jornada**: muestra siempre el viaje actual («Ahora: …»). En la segunda jornada de un mismo día dice en qué jornada está guardado el viaje; si el viaje es del GPS, lo muestra sin dejar cambiarlo.
