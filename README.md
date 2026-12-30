@@ -234,3 +234,22 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - **Captura**: el pez se elige en un desplegable del maestro (con «＋ Nuevo» para añadirlo al momento); el tamaño solo Pequeño, Mediano o Grande; la caña solo de las del maestro (ya no se escribe a mano). En Revisión, lo mismo.
 - **Km de las jornadas antiguas**: ya no depende de una marca de «hecho una vez». En cada arranque y tras sincronizar se ponen los km a las jornadas pasadas sin viaje que encajan con los sitios de la v38 (un viaje por día). Si en Editar jornada vacías los km, queda marcada (`sinViaje`) y no se vuelven a poner.
 - **Editar jornada**: muestra siempre el viaje actual («Ahora: …»). En la segunda jornada de un mismo día dice en qué jornada está guardado el viaje; si el viaje es del GPS, lo muestra sin dejar cambiarlo.
+
+## Tallas mínimas y fotos de los peces (versión 40)
+
+- Maestros › Peces: cada pez tiene **foto** (hecha o elegida en el móvil), **talla mínima (cm)**, **peso mínimo (g)** y de dónde sale la talla.
+- Se rellenan solas una vez (sin pisar lo que pongas a mano): lubina 36, sargo 22 y dorada 19 cm (tabla de PescadeGalicia de la guía); jurel 15, caballa 20, abadejo 30, rodaballo 30, congrio 58 y trucha 19 cm (orientativas); pulpo 1 kg y veda; black bass y carpa sin talla (especies invasoras). El resto queda vacío para completarlo.
+- Al apuntar una captura, debajo del pez sale su foto y su talla; si la longitud o el peso están por debajo del mínimo, avisa en rojo para devolverlo al agua.
+
+## Tabla oficial de tamaños mínimos (versión 41)
+
+- Maestros › Peces lleva la tabla de tamaños mínimos de Galicia que pasó Jose: talla (o peso) y nombre científico de unos 40 peces y cefalópodos. Los que faltaban en el maestro se añaden.
+- Sustituye a las tallas automáticas de la v40; no toca una talla que hayas cambiado tú a mano. Se aplica una vez por pez (`tallaV: 41`).
+- Atún rojo y pez espada: vale con cumplir la talla **o** el peso (casilla nueva en el editor). Anchoa: 12 cm por prudencia (la tabla dice 10/12 cm según nota).
+- Las notas (1)–(8) de la tabla no venían en la imagen: se avisa en esos peces para revisarlas.
+
+## Fotos de la guía y sin códigos FAO (versión 42)
+
+- Carpeta nueva **`peces/`** con 30 fotos recortadas de la guía de identificación (atún rojo, bonito, besugo, jurel, pez espada, rape, raya, calamar, choco, pulpo, abadejo, aguja, boga, breca, caballa, cabracho, chopa, congrio, dorada, faneca, gallo, julia, lenguado, lisa/muxo, maragota, merluza, mero, rodaballo, sardina y sargo). Hay que subirla a GitHub junto con `index.html`.
+- Cada pez del maestro que nunca ha tenido foto toma la suya (`foto: 'peces/….jpg'`); si la cambias o la quitas, se respeta. Se añade el pez **Gallo** (sin talla en la tabla).
+- Se quitan los códigos FAO de la app y de los datos.
