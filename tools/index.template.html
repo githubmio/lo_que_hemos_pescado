@@ -323,7 +323,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='44 (31 dic 2026)';   // mismo número que V en sw.js (lqhp-v44): cámbialos juntos
+const VERSION='45 (31 dic 2026)';   // mismo número que V en sw.js (lqhp-v45): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -1167,6 +1167,7 @@ async function pgReCheck(){const r=st.pgRe;if(!r)return;const j=jById(r.id);if(!
   const L=(await pgPrevs()).filter(x=>!x.deleted&&x.exportId&&x.json?.consulta?.fecha===j.fecha&&pgMs(x)>=r.at-60000).sort((a,b)=>pgMs(b)-pgMs(a));if(!L.length)return;
   const ref=await pgSnap(L[0]),k=jById(r.id);st.pgRe=null;saveSt();if(!k)return;put('jornadas',{...k,pgPrev:ref});pgRepaint(k.id);if(cur==='jornadas')render();toast(`📄 Previsión cambiada: ${pgPlace(ref)}`,5000)}
 function pgBind(root){$$('[data-pgch]',root).forEach(b=>b.onclick=()=>pgChoose(b.dataset.pgch))}
+document.addEventListener('click',e=>{const b=e.target.closest('#v-jornadas [data-pgch]');if(!b)return;e.preventDefault();pgChoose(b.dataset.pgch)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pgReCheck();if(document.hidden||!st.active)return;const a=jById(st.active);if(a&&!a.pgPrev)pgAttach(a.id).then(p=>{if(p){pgRepaint(a.id);toast('📄 Previsión de Pesca Galicia enlazada a la jornada')}})});
 
 /* ---------- v23: copia de la previsión dentro de la jornada ----------
@@ -1566,7 +1567,7 @@ function paintJ(){
     const cs=byJ.get(j.id)||[],n=cs.reduce((s,c)=>s+c.cantidad,0),sp=new Map();cs.forEach(c=>sp.set(c.pez,(sp.get(c.pez)||0)+c.cantidad));
     const fj=fm.get(j.id);
     html+=`<button class="jo" type="button" data-j="${esc(j.id)}" aria-expanded="${jOpen===j.id}"><div class="d"><b>${pd(j.fecha)?.getDate()??'?'}</b><span>${fF(j.fecha,{weekday:'short'})}</span></div><div class="b"><div class="p">${j.estrella?'<span class="star" title="Muy buena">★</span> ':''}${esc(j.lugar||'Sin lugar')}${mBadge(fj.n)}</div><div class="m">${esc([j.entorno,j.momento,j.tiempo].filter(Boolean).join(' · '))}</div><div class="sp">${[...sp].map(([p,k])=>`<span>${esc(p)} ×${k}</span>`).join('')}</div></div><div class="tot">${n}<small>piezas</small></div></button>`;
-    if(jOpen===j.id)html+=`<div class="jdet"><div class="tags" style="margin-bottom:10px">${jTags(j)}</div>${j.rango?`<p class="small rango">${rangoTxt(j.rango)}</p>`:''}${j.olaPrev?`<p class="small rango">${esc(olaTxt(j.olaPrev))}</p>`:''}${j.pgPrev?`<p class="small"><a href="${esc(pgLink(j.pgPrev))}" data-pgopen="${esc(j.id)}">📄 Ver la previsión de Pesca Galicia (hecha el ${esc(pgWhen(j.pgPrev))})</a>${j.pgPrev.gz?' <span class="muted">· guardada en la jornada</span>':''}</p>${pgCmpHtml(j)}`:''}${j.notas?`<p class="small muted">${esc(j.notas)}</p>`:''}${capList(cs.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)))}
+    if(jOpen===j.id)html+=`<div class="jdet"><div class="tags" style="margin-bottom:10px">${jTags(j)}</div>${j.rango?`<p class="small rango">${rangoTxt(j.rango)}</p>`:''}${j.olaPrev?`<p class="small rango">${esc(olaTxt(j.olaPrev))}</p>`:''}${j.pgPrev?`<p class="small"><a href="${esc(pgLink(j.pgPrev))}" data-pgopen="${esc(j.id)}">📄 Ver la previsión de Pesca Galicia (hecha el ${esc(pgWhen(j.pgPrev))})</a>${j.pgPrev.gz?' <span class="muted">· guardada en la jornada</span>':''}</p>${j.fecha===today()?`<p class="small"><button class="btn ghost sm" type="button" data-pgch="${esc(j.id)}">🔁 Cambiar la previsión</button></p>`:'<p class="small muted" style="margin-top:-4px">La previsión queda fijada: solo se puede cambiar el mismo día de la jornada.</p>'}${pgCmpHtml(j)}`:j.fecha===today()?`<p class="small"><button class="btn ghost sm" type="button" data-pgch="${esc(j.id)}">📄 Enlazar una previsión</button></p>`:''}${j.notas?`<p class="small muted">${esc(j.notas)}</p>`:''}${capList(cs.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)))}
       <div class="btns" style="margin-top:12px"><button class="btn sea" data-go="${esc(j.id)}" type="button">Añadir capturas</button><button class="btn ghost" data-ej="${esc(j.id)}" type="button">${IC.edit} Editar jornada</button><button class="btn ghost starbtn" data-star="${esc(j.id)}" type="button" aria-pressed="${!!j.estrella}">${j.estrella?'★ Muy buena':'☆ Marcar como muy buena'}</button>${salRc(j)?.rc?.ruta?`<button class="btn ghost" data-ruta="${esc(salRc(j).own.id)}" type="button">🗺️ Ver ruta</button>`:''}${fj.n?`<button class="btn ghost" data-rv="${esc(j.id)}" type="button">Rellenar lo que falta (${fj.n})</button>`:''}</div></div>`});
   if(!list.length)html=`<p class="empty">${terms.length?'Nada coincide con esa búsqueda.':'Todavía no hay jornadas.'}</p>`;
   if(list.length>jLim)html+=`<button class="btn ghost wide" id="jmore" type="button">Ver ${Math.min(40,list.length-jLim)} más (quedan ${list.length-jLim})</button>`;
@@ -2292,26 +2293,31 @@ function kmSitio(j){const t=norm(j.lugar||'');if(!t)return null;for(const[re,o,k
 /** v38: una sola vez en cada móvil, km a las jornadas pasadas sin ruta (una por día: si un día fuisteis a varios sitios, cuenta el más lejano) */
 function migrate38(){if(!J().length||!(db.vehiculos||[]).length)return 0;const hoy=today(),veh=(vehById('veh-toyota')||VH()[0])?.id,byDay=new Map(),conViaje=new Set();let n=0;
   // v39: se repite en cada arranque y tras sincronizar (por si los datos llegan después); no toca las jornadas en las que quitaste el viaje
-  J().forEach(j=>{if(j.fecha&&salRc(j))conViaje.add(j.fecha)});
-  J().filter(j=>!j.comp&&!j.sinViaje&&j.fecha&&j.fecha<hoy&&!conViaje.has(j.fecha)&&!salRc(j)).forEach(j=>{const k=kmSitio(j);if(!k)return;const L=byDay.get(j.fecha)||[];L.push({j,k});byDay.set(j.fecha,L)});
+  // v45: también las jornadas con ruta del GPS pero sin el viaje en coche (la ruta se empezó ya en el pesquero)
+  J().forEach(j=>{if(j.fecha&&salRc(j)?.rc.viaje)conViaje.add(j.fecha)});
+  J().filter(j=>!j.comp&&!j.sinViaje&&j.fecha&&j.fecha<hoy&&!conViaje.has(j.fecha)).forEach(j=>{const k=kmSitio(j);if(!k)return;const L=byDay.get(j.fecha)||[];L.push({j,k});byDay.set(j.fecha,L)});
   byDay.forEach(L=>{L.sort((a,b)=>MOMENTOS.indexOf(a.j.momento)-MOMENTOS.indexOf(b.j.momento));const far=L.reduce((a,b)=>b.k.km>a.k.km?b:a);
     const sal=L.length>1?(L.find(x=>x.j.salidaId)?.j.salidaId||uid('s')):null,now=Date.now();
+    const own=L.map(x=>salRc(x.j)).find(Boolean)?.own;
+    if(own){if(own.comp||own.sinViaje)return;own.recorrido={...own.recorrido,viaje:rcEstimado(far.k.km,veh,far.k.origen).viaje};own.updatedAt=now;n++;return}
     L.forEach((x,i)=>{if(sal)x.j.salidaId=sal;if(i===0)x.j.recorrido=rcEstimado(far.k.km,veh,far.k.origen);x.j.updatedAt=now;n++})});
   return n}
 function vjEditHtml(j){const x=salRc(j);
   if(x&&!x.propio&&x.rc.viaje)return`<div class="card vj-ed vj-info"><h3 style="margin:0 0 4px">🚗 Viaje</h3><p class="small" style="margin:0">${esc(viajeTxt(x.rc.viaje))}</p><p class="small muted" style="margin:4px 0 0">Está guardado en la jornada de ${esc(x.own.lugar||'ese día')} (${esc(x.own.momento||'')}), porque ese día fue un solo viaje. Edítalo desde esa jornada.</p></div>`;
-  if(x&&!(x.propio&&x.rc.estimado))return x.rc.viaje?`<div class="card vj-ed vj-info"><h3 style="margin:0 0 4px">🚗 Viaje</h3><p class="small" style="margin:0">${esc(viajeTxt(x.rc.viaje))}</p><p class="small muted" style="margin:4px 0 0">Grabado con el GPS: no se cambia a mano.</p></div>`:'';const vj=x?.rc.viaje,L=VH().filter(v=>!v.retirado||v.id===vj?.veh);if(!L.length)return'';
-  return`<div class="card vj-ed"><h3 style="margin:0 0 4px">🚗 Viaje (sin ruta del GPS)</h3>${vj?`<p class="small vj-now">Ahora: ${esc(viajeTxt(vj))}</p>`:''}<p class="small muted" style="margin:0 0 8px">Km de ida desde casa: se cuentan ida y vuelta. Déjalo vacío si no hubo viaje en coche.</p>
+  if(x&&!x.propio)return`<div class="card vj-ed vj-info"><h3 style="margin:0 0 4px">🚗 Viaje</h3><p class="small muted" style="margin:0">La ruta de este día está guardada en la jornada de ${esc(x.own.lugar||'ese día')} (${esc(x.own.momento||'')}): pon allí los km del coche.</p></div>`;
+  if(x&&!x.rc.estimado&&x.rc.viaje&&!x.rc.viaje.estimado)return`<div class="card vj-ed vj-info"><h3 style="margin:0 0 4px">🚗 Viaje</h3><p class="small" style="margin:0">${esc(viajeTxt(x.rc.viaje))}</p><p class="small muted" style="margin:4px 0 0">Grabado con el GPS: no se cambia a mano.</p></div>`;
+  const gps=x&&!x.rc.estimado;const vj=x?.rc.viaje,L=VH().filter(v=>!v.retirado||v.id===vj?.veh);if(!L.length)return'';
+  return`<div class="card vj-ed"><h3 style="margin:0 0 4px">🚗 Viaje en coche ${gps?'(la ruta del GPS no lo grabó)':'(sin ruta del GPS)'}</h3>${vj?`<p class="small vj-now">Ahora: ${esc(viajeTxt(vj))}</p>`:''}<p class="small muted" style="margin:0 0 8px">Km de ida desde casa: se cuentan ida y vuelta. Déjalo vacío si no hubo viaje en coche.</p>
    <div class="row">${field('vjKm','Km de ida',`<input type="text" name="vjKm" inputmode="decimal" value="${esc(vj?dec(vj.kmIda):'')}" placeholder="Ej.: 92">`,{opt:1})}${field('vjOri','Desde',`<input type="text" name="vjOri" value="${esc(vj?.origen||'')}" placeholder="Lugo">`,{opt:1})}</div>
    <div class="vpick">${L.map(v=>`<button type="button" class="cp" data-vjv="${esc(v.id)}" aria-pressed="${v.id===(vj?.veh||L[0].id)}">${esc(v.nombre)}</button>`).join('')}</div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vjv]');if(!b)return;e.preventDefault();$$('[data-vjv]',b.closest('.vj-ed')).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
 function vjEditRead(s,r){const box=$('.vj-ed:not(.vj-info)',s);if(!box)return true;const raw=$('[name=vjKm]',box).value.trim(),km=num(raw);
   if(raw&&(km==null||isNaN(km)||km<=0||km>2000)){toast('Km de ida: escribe un número');$('[name=vjKm]',box).focus();return false}
-  const veh=$('[data-vjv][aria-pressed=true]',box)?.dataset.vjv,ori=$('[name=vjOri]',box).value.trim(),prev=r.recorrido?.estimado?r.recorrido.viaje:null;
-  if(!raw){if(r.recorrido?.estimado){delete r.recorrido;r.sinViaje=true}return true}
+  const veh=$('[data-vjv][aria-pressed=true]',box)?.dataset.vjv,ori=$('[name=vjOri]',box).value.trim(),rc=r.recorrido,gps=rc&&!rc.estimado,prev=rc?.viaje?.estimado?rc.viaje:null;
+  if(!raw){if(rc?.estimado)delete r.recorrido;else if(gps&&rc.viaje?.estimado){r.recorrido={...rc};delete r.recorrido.viaje}r.sinViaje=true;return true}
   delete r.sinViaje;
   if(prev&&prev.kmIda===km&&prev.veh===veh&&(prev.origen||'')===ori)return true;
-  r.recorrido=rcEstimado(km,veh,ori,prev);return true}
+  if(gps)r.recorrido={...rc,viaje:rcEstimado(km,veh,ori,prev).viaje};else r.recorrido=rcEstimado(km,veh,ori,prev);return true}
 
 /* ---------- v38: Análisis › Resumen › sitios a los que fuisteis ---------- */
 function sitiosHtml(JS,pz){const head='<h3>📍 Sitios a los que fuimos</h3>';if(!JS.length)return`${head}<p class="small muted">No hay jornadas con estos filtros.</p>`;

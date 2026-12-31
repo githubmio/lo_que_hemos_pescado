@@ -266,3 +266,9 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - **Posición de cada captura**: se toma al guardarla (GPS; si no responde, un segundo intento con la posición aproximada). Si no hay manera, se avisa y queda marcada (`posErr`).
 - **Análisis › 🗺️ Mapa**: cada captura en su punto, con color por pez y tamaño según piezas; filtros de pez, quién y tamaño, además de los de arriba (fechas, lugar, migas). Opción de ver en gris, en el punto de la jornada, las que no tienen posición.
 - **Ventanas para preguntar** rediseñadas: icono, título centrado, botones grandes y fondo difuminado (`dlg`, `ask`, clave).
+
+## Km del coche en jornadas con ruta del GPS y cambiar la previsión desde Jornadas (versión 45)
+
+- Jornadas con ruta del GPS empezada ya en el pesquero (sin el viaje en coche): ahora también reciben los km estimados del coche desde casa (tabla de la v38), sin tocar los km a pie de la ruta. Se guardan en `recorrido.viaje` (marcado `estimado`).
+- Editar jornada › «Viaje en coche (la ruta del GPS no lo grabó)»: km de ida, desde dónde y vehículo. Vacío = sin viaje (no se vuelve a poner).
+- Jornadas › ficha de la jornada: «🔁 Cambiar la previsión» (o «📄 Enlazar una previsión») solo el mismo día; otro día pone que queda fijada.
