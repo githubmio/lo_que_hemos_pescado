@@ -258,3 +258,11 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 
 - Se quita el nombre científico de los peces (maestro, captura, editor y datos guardados).
 - Arreglo: en las listas de Maestros (peces, cañas, señuelos, vehículos) el nombre y la talla se pisaban por un choque de estilos con la etiqueta `.mb`; ahora cada fila se ve en su sitio y los textos largos bajan de línea.
+
+## Previsión obligatoria y cambiable el mismo día, mapa de capturas y ventanas nuevas (versión 44)
+
+- **Empezar una jornada de hoy exige previsión** de Pesca Galicia: si hay una a menos de 5 km se enlaza sola; si solo las hay lejos, se elige una o se hace la de aquí; si no hay ninguna, se abre Pesca Galicia en tu posición (lo rellenado se conserva al volver). Sin cobertura, se puede empezar sin previsión con la clave.
+- **Cambiar la previsión** («🔁 Cambiar la previsión» en la jornada): solo el mismo día de la jornada. Se elige otra de ese día o «Hacer una nueva aquí»: al volver de Pesca Galicia se enlaza sola la nueva (`st.pgRe`). Al día siguiente queda fijada.
+- **Posición de cada captura**: se toma al guardarla (GPS; si no responde, un segundo intento con la posición aproximada). Si no hay manera, se avisa y queda marcada (`posErr`).
+- **Análisis › 🗺️ Mapa**: cada captura en su punto, con color por pez y tamaño según piezas; filtros de pez, quién y tamaño, además de los de arriba (fechas, lugar, migas). Opción de ver en gris, en el punto de la jornada, las que no tienen posición.
+- **Ventanas para preguntar** rediseñadas: icono, título centrado, botones grandes y fondo difuminado (`dlg`, `ask`, clave).

@@ -262,6 +262,30 @@ nav.tabs .nb:empty{display:none}
 .mrow .mb{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0;background:none;color:inherit;border-radius:0;padding:0;margin:0;white-space:normal;font:inherit;vertical-align:baseline;text-align:left}
 .mrow .mb b{display:block;max-width:100%;overflow-wrap:anywhere}.mrow .mb small{display:block;white-space:normal;overflow-wrap:anywhere}
 .mrow .mu{flex:none;max-width:42%}.mrow .mic{flex:none;width:48px;text-align:center}
+.sheet.ask{position:relative;max-width:420px;padding:0 0 calc(18px + env(safe-area-inset-bottom));overflow:auto;box-shadow:0 30px 80px rgba(10,22,32,.45);animation:askIn .26s cubic-bezier(.2,1.2,.4,1)}
+@keyframes askIn{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.sheetbg:has(.sheet.ask){-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:radial-gradient(circle at 50% 35%,rgba(14,42,63,.5),rgba(10,22,32,.75))}
+.ask-x{position:absolute;top:10px;right:10px;z-index:2}
+.ask-hd{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:26px 22px 6px;background:linear-gradient(180deg,color-mix(in srgb,var(--sea) 9%,var(--card)),var(--card));border-radius:inherit}
+.ask-hd h3{margin:0;font-size:21px;line-height:1.25}
+.ask-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--sea) 12%,var(--card));box-shadow:0 0 0 6px color-mix(in srgb,var(--sea) 6%,transparent);animation:icPop .35s cubic-bezier(.2,1.4,.4,1)}
+.ask-ic.k-danger{background:color-mix(in srgb,#C0392B 15%,var(--card));box-shadow:0 0 0 6px color-mix(in srgb,#C0392B 7%,transparent)}
+.ask-ic.k-warn,.ask-ic.k-key{background:color-mix(in srgb,var(--buoy) 22%,var(--card));box-shadow:0 0 0 6px color-mix(in srgb,var(--buoy) 10%,transparent)}
+.ask-ic.k-ok{background:#DDF3E4;box-shadow:0 0 0 6px #EEF9F1}
+@keyframes icPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.sheet.ask .ask-msg{text-align:center;color:var(--mut);font-size:16px;line-height:1.45;margin:6px 22px 12px}
+.sheet.ask>.jo{margin:0 18px 8px;width:calc(100% - 36px)}
+.sheet.ask .ask-key{display:block;margin:0 22px}.sheet.ask .ask-key input{width:100%;margin-top:4px}
+.sheet.ask .ci-err{margin:6px 22px 0;text-align:center}
+.sheet.ask>.btns.ask-btns{display:flex;gap:10px;margin:14px 22px 0;padding:0;position:static;border:0;box-shadow:none;background:none}
+.sheet.ask>.btns.ask-btns.col{flex-direction:column}
+.sheet.ask>.btns.ask-btns .btn{flex:1;min-height:52px;border-radius:14px;font-weight:800;font-size:16px;white-space:normal}
+.sheet.ask>.btns.ask-btns .btn.pri{box-shadow:0 6px 16px color-mix(in srgb,var(--buoy) 35%,transparent)}
+.sheet.ask>.btns.ask-btns .btn.danger{background:#C0392B;border-color:#C0392B;color:#fff;box-shadow:0 6px 16px rgba(192,57,43,.3)}
+.mf-row{display:flex;gap:6px;align-items:center;margin-bottom:6px}.mf-row label{flex:1}.mf-row select{width:100%;margin-top:3px}
+.mf-sep{flex:none;width:1px;height:22px;background:var(--line);margin:0 4px}
+.cap-map{height:min(62vh,460px);border-radius:14px;overflow:hidden;background:var(--bg)}
+.map-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-top:8px}.map-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
@@ -299,7 +323,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='43 (30 dic 2026)';   // mismo número que V en sw.js (lqhp-v43): cámbialos juntos
+const VERSION='44 (31 dic 2026)';   // mismo número que V en sw.js (lqhp-v44): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -843,8 +867,17 @@ const bg=$('#sheetbg'),sh=$('#sheet');
 function openSheet(title,html,cls=''){sh.className='sheet'+(cls?' '+cls:'');sh.innerHTML=`<div class="hd"><h3 style="margin:0">${title}</h3><button class="ib" type="button" data-close aria-label="Cerrar">✕</button></div>${html}`;bg.classList.add('on');document.body.style.overflow='hidden';return sh}
 function closeSheet(){bg.classList.remove('on');document.body.style.overflow=''}
 bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-close]'))closeSheet()});
-function ask(msg,ok='Borrar'){return new Promise(res=>{const s=openSheet('¿Seguro?',`<p class="ask-msg">${msg}</p><div class="btns"><button class="btn ghost" data-close type="button">Cancelar</button><button class="btn danger" data-y type="button">${ok}</button></div>`,'ask');
-  $('[data-y]',s).onclick=()=>{closeSheet();res(true)};})}
+/* v44: ventana para preguntar, con icono y botones grandes */
+const ASK_IC={danger:'🗑️',warn:'⚠️',key:'🔑',info:'ℹ️',ok:'✅',ask:'❓',fish:'🎣',doc:'📄',pin:'📍'};
+function openAsk(title,html,{icon,kind='ask'}={}){sh.className='sheet ask';
+  sh.innerHTML=`<button class="ib ask-x" type="button" data-close aria-label="Cerrar">✕</button><div class="ask-hd"><span class="ask-ic k-${kind}" aria-hidden="true">${icon||ASK_IC[kind]||'❓'}</span><h3>${title}</h3></div>${html}`;
+  bg.classList.add('on');document.body.style.overflow='hidden';return sh}
+/** dlg({title, text, html, kind, icon, buttons:[{label, val, cls}]}) → valor del botón pulsado (null si se cierra) */
+function dlg(o){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;mo.disconnect();res(v)};
+  const s=openAsk(esc(o.title||''),`${o.text?`<p class="ask-msg">${o.text}</p>`:''}${o.html||''}<div class="btns ask-btns${(o.buttons||[]).length>2?' col':''}">${(o.buttons||[{label:'Aceptar',val:true,cls:'pri'}]).map((b,i)=>`<button class="btn ${b.cls||'ghost'}" type="button" data-av="${i}">${b.label}</button>`).join('')}</div>`,o);
+  $$('[data-av]',s).forEach(b=>b.onclick=()=>{const x=o.buttons?.[+b.dataset.av];if(x?.keep){x.onClick?.(s);return}closeSheet();fin(x?x.val:true)});
+  const mo=new MutationObserver(()=>{if(!bg.classList.contains('on'))fin(null)});mo.observe(bg,{attributes:true,attributeFilter:['class']})})}
+function ask(msg,ok='Borrar'){return dlg({title:'¿Seguro?',text:msg,kind:'danger',buttons:[{label:'Cancelar',val:false,cls:'ghost'},{label:ok,val:true,cls:'danger'}]}).then(v=>v===true)}
 let tT;function toast(msg,undo){const dur=typeof undo==='number'?undo:0;if(dur)undo=null;const t=$('#toast');$('span',t).textContent=msg;const b=$('button',t);b.style.display=undo?'':'none';b.onclick=()=>{undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),dur||(undo?6000:2500))}
 function delJ(id){const j=jById(id);if(!j)return;
   {const t=trGet();if(t?.on&&(t.sitios||[]).includes(id)){t.sitios=t.sitios.filter(x=>x!==id);if(t.jid===id)t.jid=null;if(t.sitios.length)trSet(t);else trStop(false)}}const cs=C().filter(c=>c.jornadaId===id);
@@ -950,7 +983,11 @@ async function capFill(id){let c=db.capturas.find(x=>x.id===id);if(!c||capQ.has(
   finally{capQ.delete(id)}}
 /** Al apuntar una captura: posición y condiciones de ese momento */
 async function capSnap(id){{const c0=db.capturas.find(x=>x.id===id),j0=c0&&jById(c0.jornadaId),p0=j0&&posDe(j0);if(c0)put('capturas',{...c0,luz:luzDe(c0.createdAt||Date.now(),p0?.lat,p0?.lon)})}   // la luz no necesita red
-  const pos=await posNow();let c=db.capturas.find(x=>x.id===id);if(!c)return;
+  let pos=await posNow();
+  // v44: si el GPS fino no responde, segundo intento con la posición aproximada (antena/wifi), en el mismo momento
+  if(!pos&&navigator.geolocation)pos=await new Promise(res=>navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(6),lon:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy||0)}),()=>res(null),{enableHighAccuracy:false,timeout:10000,maximumAge:120000}));
+  let c=db.capturas.find(x=>x.id===id);if(!c)return;
+  if(!pos){put('capturas',{...c,posErr:1});toast('📍 No se pudo tomar la posición de esta captura (GPS sin señal o sin permiso).',5000);return capFill(id)}
   if(pos){c={...c,lat:pos.lat,lon:pos.lon,acc:pos.acc,luz:luzDe(c.createdAt||Date.now(),pos.lat,pos.lon)};put('capturas',c);
     const j=jById(c.jornadaId);if(j&&j.lat==null){put('jornadas',{...j,lat:pos.lat,lon:pos.lon})}}
   capFill(id)}
@@ -1113,17 +1150,24 @@ function pgNewLink(lat,lon,fecha){const h=fecha===today()?Math.min(new Date().ge
   return lat==null?`${PG_APP}#back=${encodeURIComponent(backUrl())}`:`${PG_APP}#q=${(+lat).toFixed(5)},${(+lon).toFixed(5)},${fecha},${h},${Math.min(h+6,23)}&export=1&back=${encodeURIComponent(backUrl())}`}
 const pgWhen=p=>{const d=new Date(p.at);return isNaN(d)?'':d.toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
 const pgPlace=p=>p.lugar||`${(+p.lat).toFixed(3)}, ${(+p.lon).toFixed(3)}`;
-function pgCardHtml(j){const p=j.pgPrev,pos=posDe(j),h2=n=>String(n).padStart(2,'0');
-  if(p)return `<div class="pgprev"><div><b>📄 Previsión de Pesca Galicia</b><br><small>${esc(pgPlace(p))} · ${esc(fF(p.fecha,{day:'numeric',month:'short'}))}, de ${h2(p.desde)}:00 a ${h2(p.hasta)}:00 · hecha el ${esc(pgWhen(p))}</small></div><div class="btns"><a class="btn sea" href="${esc(pgLink(p))}" data-pgopen="${esc(j.id)}">Ver la previsión</a><button class="btn ghost" type="button" data-pgch="${esc(j.id)}">Cambiar</button></div></div>`;
+function pgCardHtml(j){const p=j.pgPrev,pos=posDe(j),h2=n=>String(n).padStart(2,'0'),hoy=j.fecha===today();
+  if(p)return `<div class="pgprev"><div><b>📄 Previsión de Pesca Galicia</b><br><small>${esc(pgPlace(p))} · ${esc(fF(p.fecha,{day:'numeric',month:'short'}))}, de ${h2(p.desde)}:00 a ${h2(p.hasta)}:00 · hecha el ${esc(pgWhen(p))}</small>${hoy?'':'<br><small class="muted">Fijada: solo se podía cambiar el día de la jornada.</small>'}</div><div class="btns"><a class="btn sea" href="${esc(pgLink(p))}" data-pgopen="${esc(j.id)}">Ver la previsión</a>${hoy?`<button class="btn ghost" type="button" data-pgch="${esc(j.id)}">🔁 Cambiar la previsión</button>`:''}</div></div>`;
   return `<div class="pgprev"><div><b>📄 Previsión de Pesca Galicia</b><br><small>Guárdala antes de empezar: queda enlazada a esta jornada para ver después qué se preveía.</small></div><div class="btns"><a class="btn sea" href="${esc(pgNewLink(pos?.lat,pos?.lon,j.fecha))}">Hacer la previsión</a><button class="btn ghost" type="button" data-pgch="${esc(j.id)}">Elegir una ya hecha</button></div></div>`}
 function pgRepaint(id){const el=$('#pgCard'),j=jById(id);if(el&&j&&st.active===id){el.innerHTML=pgCardHtml(j);pgBind(el)}}
-async function pgChoose(id){const j=jById(id);if(!j)return;const c=pgCands(j,await pgPrevs(),true);
-  if(!c.length){toast(`No hay previsiones de Pesca Galicia del ${fF(j.fecha,{day:'numeric',month:'short'})} en este móvil.`,5000);return}
-  const s=openSheet('Elige la previsión',`<p class="small" style="margin-top:0">Previsiones guardadas en Pesca Galicia para el ${esc(fF(j.fecha))}:</p>${c.map(x=>{const p=pgRef(x.r);return `<button class="jo" type="button" data-pgid="${esc(p.id)}"><div class="b"><div class="p">${esc(pgPlace(p))}${j.pgPrev?.id===p.id?' ✓':''}</div><div class="m">${String(p.desde).padStart(2,'0')}–${String(p.hasta).padStart(2,'0')} h · hecha el ${esc(pgWhen(p))}${x.d>300?` · a ${(x.d/1000).toLocaleString('es-ES',{maximumFractionDigits:1})} km`:''}</div></div></button>`}).join('')}${j.pgPrev?'<div class="btns"><button class="btn ghost" type="button" data-pgoff>Quitar el enlace</button></div>':''}`);
+async function pgChoose(id){const j=jById(id);if(!j)return;
+  if(j.pgPrev&&j.fecha!==today()){dlg({kind:'doc',title:'La previsión ya está fijada',text:'La previsión de una jornada solo se puede cambiar el mismo día. Esta queda tal cual.',buttons:[{label:'Entendido',val:1,cls:'pri'}]});return}
+  const c=pgCands(j,await pgPrevs(),true);
+  const s=openAsk('Cambiar la previsión',`<p class="ask-msg">${c.length?`Previsiones de Pesca Galicia del ${esc(fF(j.fecha))} en este móvil. Elige la del sitio donde estás pescando:`:`No hay más previsiones del ${esc(fF(j.fecha,{day:'numeric',month:'short'}))} en este móvil.`}</p>${c.map(x=>{const p=pgRef(x.r);return `<button class="jo" type="button" data-pgid="${esc(p.id)}"><div class="b"><div class="p">${esc(pgPlace(p))}${j.pgPrev?.id===p.id?' ✓ <small class="muted">(la de ahora)</small>':''}</div><div class="m">${String(p.desde).padStart(2,'0')}–${String(p.hasta).padStart(2,'0')} h · hecha el ${esc(pgWhen(p))}${x.d>300?` · a ${(x.d/1000).toLocaleString('es-ES',{maximumFractionDigits:1})} km de aquí`:''}</div></div></button>`}).join('')}
+   <div class="btns ask-btns col"><button class="btn pri" type="button" data-pgnew>📄 Hacer una nueva aquí, en Pesca Galicia</button><button class="btn ghost" type="button" data-close>Cancelar</button></div>`,{kind:'doc'});
+  $('[data-pgnew]',s).onclick=async()=>{toast('Buscando tu posición…');const p=await posNow(),q=p||posDe(j);st.pgRe={id,at:Date.now()};saveSt();location.href=pgNewLink(q?.lat,q?.lon,j.fecha)};
   $$('[data-pgid]',s).forEach(b=>b.onclick=async()=>{const x=c.find(y=>y.r.exportId===b.dataset.pgid),ref=x?await pgSnap(x.r):null,k=jById(id);if(ref&&k)put('jornadas',{...k,pgPrev:ref});closeSheet();pgRepaint(id);if(cur==='jornadas')render();toast('Previsión enlazada a la jornada')});
-  const off=$('[data-pgoff]',s);if(off)off.onclick=()=>{const k=jById(id);if(k)put('jornadas',{...k,pgPrev:null});closeSheet();pgRepaint(id);if(cur==='jornadas')render()}}
+}
+/** Al volver de Pesca Galicia tras «Hacer una nueva»: enlaza la previsión nueva (la más reciente hecha después de irse) */
+async function pgReCheck(){const r=st.pgRe;if(!r)return;const j=jById(r.id);if(!j||j.fecha!==today()||Date.now()-r.at>6*3600e3){st.pgRe=null;saveSt();return}
+  const L=(await pgPrevs()).filter(x=>!x.deleted&&x.exportId&&x.json?.consulta?.fecha===j.fecha&&pgMs(x)>=r.at-60000).sort((a,b)=>pgMs(b)-pgMs(a));if(!L.length)return;
+  const ref=await pgSnap(L[0]),k=jById(r.id);st.pgRe=null;saveSt();if(!k)return;put('jornadas',{...k,pgPrev:ref});pgRepaint(k.id);if(cur==='jornadas')render();toast(`📄 Previsión cambiada: ${pgPlace(ref)}`,5000)}
 function pgBind(root){$$('[data-pgch]',root).forEach(b=>b.onclick=()=>pgChoose(b.dataset.pgch))}
-document.addEventListener('visibilitychange',()=>{if(document.hidden||!st.active)return;const a=jById(st.active);if(a&&!a.pgPrev)pgAttach(a.id).then(p=>{if(p){pgRepaint(a.id);toast('📄 Previsión de Pesca Galicia enlazada a la jornada')}})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pgReCheck();if(document.hidden||!st.active)return;const a=jById(st.active);if(a&&!a.pgPrev)pgAttach(a.id).then(p=>{if(p){pgRepaint(a.id);toast('📄 Previsión de Pesca Galicia enlazada a la jornada')}})});
 
 /* ---------- v23: copia de la previsión dentro de la jornada ----------
    La jornada guarda la previsión entera comprimida (pgPrev.gz, ~10 kB) y un resumen
@@ -1178,9 +1222,9 @@ async function monthCopy(folder,body){const dk=today();if(st.monthDay===dk)retur
 /* ---------- v23: importar pide la clave ---------- */
 const IMP_KEY='admin';
 /** Hoja que pide la clave; onOk se llama dentro del toque (sirve para abrir el selector de archivos) */
-function keyAsk(title,text,okLabel,onOk){const s=openSheet(esc(title),`<p class="small" style="margin-top:0">${text}</p>
-  <label class="mini">Clave<input type="password" id="impKey" autocomplete="off"></label><p class="ci-err small" id="impErr" hidden>Clave incorrecta.</p>
-  <div class="btns"><button class="btn ghost" data-close type="button">Cancelar</button><button class="btn pri" id="impOk" type="button">${esc(okLabel)}</button></div>`,'ask');
+function keyAsk(title,text,okLabel,onOk){const s=openAsk(esc(title),`<p class="ask-msg">${text}</p>
+  <label class="mini ask-key">Clave<input type="password" id="impKey" autocomplete="off"></label><p class="ci-err small" id="impErr" hidden>Clave incorrecta.</p>
+  <div class="btns ask-btns"><button class="btn ghost" data-close type="button">Cancelar</button><button class="btn pri" id="impOk" type="button">${esc(okLabel)}</button></div>`,{kind:'key'});
   const go=()=>{if($('#impKey',s).value.trim()!==IMP_KEY){$('#impErr',s).hidden=false;return}closeSheet();onOk()};
   $('#impOk',s).onclick=go;$('#impKey',s).onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#impKey',s)?.focus(),150)}
 function impAsk(){keyAsk('Importar una copia','Importar junta una copia con lo que hay ahora. Para evitar errores, escribe la clave.','Elegir el archivo',()=>$('#imp').click())}
@@ -1192,6 +1236,22 @@ function fechaErr(f,e){if(!f)return;if(f>today())e.fecha='No se pueden guardar d
 function oldAsk(){if(oldOk||$('#impKey'))return;keyAsk('Jornada de un año anterior',`Solo se pueden guardar jornadas de ${today().slice(0,4)}. Para guardar datos de años anteriores, escribe la clave.`,'Desbloquear',()=>{oldOk=true;$$('input[name=fecha]').forEach(i=>i.removeAttribute('min'));toast('Desbloqueado hasta cerrar la app: vuelve a pulsar Guardar.',6000)})}
 
 /** Pantalla de empezar: ¿hay ya una previsión de Pesca Galicia de ese día en este móvil? */
+/** Al empezar una jornada de hoy: previsión obligatoria. Devuelve {ref} | {sin:1} | null (cancelado o se fue a Pesca Galicia) */
+async function pgPick(r){if(r.fecha!==today())return{sin:1};
+  const recs=await pgPrevs(),c=pgCands(r,recs,true),pos=posDe(r),near=c.filter(x=>!pos||x.d<=5000);
+  if(near.length){const x=near.sort((a,b)=>pgMs(b.r)-pgMs(a.r))[0];return{ref:await pgSnap(x.r)}}
+  const go=async()=>{st.preJ={...r};delete st.preJ.id;saveSt();toast('Buscando tu posición…');const p=await posNow()||pos;location.href=pgNewLink(p?.lat,p?.lon,r.fecha);return null};
+  const km=d=>(d/1000).toLocaleString('es-ES',{maximumFractionDigits:1});
+  if(c.length){const v=await dlg({kind:'doc',title:'La previsión de hoy es de otro sitio',
+      text:`Las previsiones de hoy que hay en este móvil están lejos de aquí. Haz una para este sitio o, si de verdad vas a pescar en uno de esos, elígelo.`,
+      buttons:[{label:'📄 Hacer la previsión de aquí',val:'new',cls:'pri'},...c.slice(0,4).map((x,i)=>({label:`Usar «${esc(pgPlace(pgRef(x.r)))}» · a ${km(x.d)} km`,val:'u'+i,cls:'ghost'})),{label:'Cancelar',val:null,cls:'ghost'}]});
+    if(v==='new')return go();if(v&&v[0]==='u')return{ref:await pgSnap(c[+v.slice(1)].r)};return null}
+  const v=await dlg({kind:'doc',title:'Primero, la previsión',
+    text:'Para empezar la jornada hace falta la previsión de hoy de Pesca Galicia. Se abre en tu posición, se guarda sola y, al pulsar «↩ Volver», sigues aquí con todo lo que habías rellenado.',
+    buttons:[{label:'📄 Hacer la previsión ahora',val:'new',cls:'pri'},{label:'🔑 Sin cobertura: empezar sin previsión',val:'key',cls:'ghost'},{label:'Cancelar',val:null,cls:'ghost'}]});
+  if(v==='new')return go();
+  if(v==='key')return new Promise(res=>{let ok=false;keyAsk('Empezar sin previsión','Solo si no hay cobertura para hacerla. Escribe la clave.','Empezar',()=>{ok=true;res({sin:1})});const mo=new MutationObserver(()=>{if(!bg.classList.contains('on')){mo.disconnect();setTimeout(()=>{if(!ok)res(null)},0)}});mo.observe(bg,{attributes:true,attributeFilter:['class']})});
+  return null}
 async function pgReadyPaint(f){const el=$('#pgReady'),b=$('#pgNew');if(!el)return;const fe=$('[name=fecha]',f)?.value||today();
   const L=(await pgPrevs()).filter(r=>!r.deleted&&r.exportId&&r.json?.consulta?.fecha===fe).sort((a,b)=>pgMs(b)-pgMs(a));if(!el.isConnected)return;
   if(!L.length){el.classList.remove('ok');if(b)b.textContent='📄 Antes, hacer la previsión en Pesca Galicia';
@@ -1416,13 +1476,15 @@ function renderPescar(){
   if(!a){const rec=J().sort((x,y)=>(y.fecha||'').localeCompare(x.fecha||'')||(y.updatedAt-x.updatedAt)).slice(0,4);
     const pre=st.preJ||{},byR=capsBy();
     const trk=trGet()?.on?`<div class="card"><div id="trkBar">${trBarHtml(null)}</div></div>`:viajeCardHtml();
-    v.innerHTML=`${trk}<h2>${pre.sitio?'Nuevo sitio':pre.fecha?'Otro momento de la jornada':'Nueva jornada'}</h2><div class="card">${jForm(pre,{nuevo:1})}<button class="btn pri wide" id="startJ" type="button">Empezar a apuntar capturas</button><button class="btn wide" id="zeroJ" type="button" style="margin-top:8px">Guardar jornada sin capturas</button><a class="btn wide ghost" id="pgNew" href="${PG_APP}" style="margin-top:8px;text-decoration:none">📄 Antes, hacer la previsión en Pesca Galicia</a><p class="hint pg-ready" id="pgReady" style="margin:6px 0 0">La app abre Pesca Galicia en tu posición y guarda la previsión sola: no hace falta pulsar «Exportar previsiones». Pulsa «↩ Volver» y, al empezar, se enlaza a la jornada.</p></div>
+    v.innerHTML=`${trk}<h2>${pre.sitio?'Nuevo sitio':pre.fecha?'Otro momento de la jornada':'Nueva jornada'}</h2><div class="card">${jForm(pre,{nuevo:1})}<button class="btn pri wide" id="startJ" type="button">Empezar a apuntar capturas</button><button class="btn wide" id="zeroJ" type="button" style="margin-top:8px">Guardar jornada sin capturas</button><a class="btn wide ghost" id="pgNew" href="${PG_APP}" style="margin-top:8px;text-decoration:none">📄 Hacer la previsión en Pesca Galicia (obligatoria para empezar)</a><p class="hint pg-ready" id="pgReady" style="margin:6px 0 0">La app abre Pesca Galicia en tu posición y guarda la previsión sola: no hace falta pulsar «Exportar previsiones». Pulsa «↩ Volver» y, al empezar, se enlaza a la jornada.</p></div>
     ${rec.length?`<h3 style="margin-top:20px">O sigue en una jornada reciente</h3>${rec.map(j=>`<button class="jo" type="button" data-cont="${esc(j.id)}"><div class="d"><b>${pd(j.fecha)?.getDate()??'?'}</b><span>${fF(j.fecha,{month:'short'})}</span></div><div class="b"><div class="p">${esc(j.lugar||'Sin lugar')}${mBadge(faltan(j,byR.get(j.id)).n)}</div><div class="m">${esc([j.momento,j.entorno].filter(Boolean).join(' · '))}</div></div></button>`).join('')}`:''}`;
     const f=$('form',v);hookJ(f);
     trHook();
-    $('#startJ').onclick=()=>{keepAlive();askNotif();const r=readJ(f);if(!r)return;{const tp=trGet();const lp=tp?.on&&tp.pts[tp.pts.length-1];if(lp&&r.lat==null){r.lat=lp[0];r.lon=lp[1]}}const wantTr=!!$('[name=track]',f)?.checked;
+    $('#startJ').onclick=async()=>{keepAlive();askNotif();const r=readJ(f);if(!r)return;{const tp=trGet();const lp=tp?.on&&tp.pts[tp.pts.length-1];if(lp&&r.lat==null){r.lat=lp[0];r.lon=lp[1]}}const wantTr=!!$('[name=track]',f)?.checked;
       const same=r.momento&&J().find(x=>x.fecha===r.fecha&&norm(x.lugar)===norm(r.lugar)&&x.momento===r.momento);
-      if(same){st.active=same.id;toast('Esa jornada ya existía: sigues en ella')}else{put('jornadas',r);st.active=r.id;fillJornada(r.id)}
+      let pv=null;if(!same||!same.pgPrev){if(r.lat==null){const p=await posNow();if(p){r.lat=p.lat;r.lon=p.lon}}pv=await pgPick(r);if(!pv)return}
+      if(pv?.ref)r.pgPrev=pv.ref;
+      if(same){st.active=same.id;if(pv?.ref&&!same.pgPrev)put('jornadas',{...same,pgPrev:pv.ref});toast('Esa jornada ya existía: sigues en ella')}else{put('jornadas',r);st.active=r.id;fillJornada(r.id)}
       if($('[name=track]',f))st.trackDef=wantTr;
       if(r.pescadores)st.lastPesc=r.pescadores;
       const t=trGet();if(t?.on){t.jid=st.active;t.sitios=[...new Set([...(t.sitios||[]),st.active])];if(t.viaje){const km=trSummary(t.pts,null).km.vehiculo;if(t.viaje.kmIda==null)t.viaje.kmIda=km;t.viaje.vuelta0=null}trSet(t);const x=jById(st.active);if(x&&t.salida)put('jornadas',{...x,salidaId:t.salida})}   // la salida sigue en este sitio
@@ -1746,7 +1808,7 @@ function stSpecies(R){const m=new Map();R.forEach(r=>{const o=m.get(r.c.pez)||{k
   const rec=x=>[x.w&&`<button type="button" class="lnk" data-goj="${esc(x.w.j.id)}" data-goc="${esc(x.w.c.id)}">${esc(fP(x.w.c.pesoG))}</button>`,x.l&&`<button type="button" class="lnk" data-goj="${esc(x.l.j.id)}" data-goc="${esc(x.l.c.id)}">${esc(fL(x.l.c.longitudCm))}</button>`].filter(Boolean).join(' · ')||'–';
   return`<section class="card st-card"><header><h3>Especies</h3><p>Piezas de cada especie y su mejor pieza (toca para abrirla)</p></header><table class="st-t"><thead><tr><th></th><th class="b"></th><th>Piezas</th><th>%</th><th>Récord</th></tr></thead><tbody>${g.slice(0,15).map(x=>`<tr data-d="pez" data-v="${esc(x.k)}"><td class="l">${esc(x.k)}</td><td class="b"><i style="width:${Math.max(2,Math.round(x.p/mx*100))}%"></i></td><td>${fN(x.p)}</td><td>${pct(x.p,tot)}</td><td class="rec">${rec(x)}</td></tr>`).join('')}</tbody></table></section>`}
 /* v32: Análisis en pestañas: Agrupar y cruzar · Resumen · Cuándo · Mar y tiempo · Cómo y dónde · Notas */
-const A_TABS=[['exp','🔎 Agrupar y cruzar'],['res','📋 Resumen'],['cuando','🕐 Horas y luz'],['fechas','📅 Fechas'],['mar','🌊 Mar y luna'],['tiempo','🌦️ Tiempo'],['como','🎣 Cómo y dónde'],['notas','⭐ Destacadas y notas']];
+const A_TABS=[['exp','🔎 Agrupar y cruzar'],['res','📋 Resumen'],['cuando','🕐 Horas y luz'],['fechas','📅 Fechas'],['mar','🌊 Mar y luna'],['tiempo','🌦️ Tiempo'],['como','🎣 Cómo y dónde'],['notas','⭐ Destacadas y notas'],['mapa','🗺️ Mapa']];
 function paintStats(tab){const v=$('#a-'+tab);if(!v)return;const{R,JS,pz,capF}=stBase();
   const out=tab==='res'?$('#a-hl'):v;
   if(!JS.length&&!R.length){out.innerHTML='<p class="empty">No hay jornadas con estos filtros.</p>';return}
@@ -2181,6 +2243,36 @@ function renderPeces(){const v=$('#mantB'),L=PZ(),u=new Map();
        return`<button type="button" class="mrow${p.retirado?' ret':''}" data-pz="${esc(p.id)}"><span class="mic">${p.foto?`<img class="mic-img" src="${p.foto}" alt="">`:'🐟'}</span><span class="mb"><b>${esc(p.nombre)}</b><small>${esc([tallaTxt(p)||'sin talla mínima',p.retirado&&'oculto'].filter(Boolean).join(' · '))}</small></span><span class="mu">${x?`<b>${fN(x.p)}</b> piezas · ${x.js.size} jornadas${x.max?`<small>mayor ${fP(x.max)}</small>`:''}`:'<small>sin capturas</small>'}</span></button>`}).join('')}</div>`:''}).join('')}`;
   $('#pzAdd',v).onclick=()=>pezEdit({});$$('[data-pz]',v).forEach(b=>b.onclick=()=>pezEdit(PZ().find(p=>p.id===b.dataset.pz)))}
 
+/* ---------- v44: Análisis › Mapa de las capturas ----------
+   Cada captura con la posición tomada al apuntarla. Usa los filtros de arriba (fechas, lugar, migas)
+   y los suyos: pez, quién, tamaño y si se ven las capturas sin posición (en el punto de la jornada). */
+const mf={pez:'',quien:'',tam:'',aprox:false};let mapA=null;
+const MAP_COL=['#E4572E','#1B998B','#2E86AB','#F3A712','#A23B72','#3B1F2B','#6A994E','#C73E1D','#5C80BC','#8C5383'];
+function paintMapa(){const v=$('#a-mapa');if(!v)return;const R=filtered();
+  const pzs=[...new Set(R.map(r=>r.c.pez).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));if(mf.pez&&!pzs.includes(mf.pez))mf.pez='';
+  const R2=R.filter(r=>(!mf.pez||r.c.pez===mf.pez)&&(!mf.quien||r.c.quien===mf.quien)&&(!mf.tam||r.c.tamano===mf.tam));
+  const con=R2.filter(r=>r.c.lat!=null),sin=R2.filter(r=>r.c.lat==null),aprox=mf.aprox?sin.filter(r=>r.j.lat!=null):[];
+  const pzN=r=>r.reduce((a,x)=>a+x.c.cantidad,0),cols=new Map();[...new Set(R2.map(r=>r.c.pez))].sort((a,b)=>pzN(R2.filter(r=>r.c.pez===b))-pzN(R2.filter(r=>r.c.pez===a))).forEach((p,i)=>cols.set(p,MAP_COL[i%MAP_COL.length]));
+  const chip=(k,val,l)=>`<button type="button" class="chip s" data-mf="${k}" data-v="${esc(val)}" aria-pressed="${mf[k]===val}">${l}</button>`;
+  v.innerHTML=`<div class="card"><div class="mf-row"><label class="small muted">Pez<select id="mfPez"><option value="">Todos los peces</option>${pzs.map(p=>`<option${p===mf.pez?' selected':''}>${esc(p)}</option>`).join('')}</select></label></div>
+    <div class="mf-row scrollx">${chip('quien','','Todos')}${QUIENES.map(q=>chip('quien',q,esc(q))).join('')}<span class="mf-sep"></span>${chip('tam','','Cualquier tamaño')}${TAM.map(t=>chip('tam',t,t)).join('')}</div>
+    <label class="trk-chk" style="margin-top:6px"><input type="checkbox" id="mfAprox" ${mf.aprox?'checked':''}><span>Ver también las capturas sin posición, en el punto de su jornada (aproximado, en gris)</span></label>
+    <p class="small muted" style="margin:8px 0 0"><b>${fN(pzN(con))}</b> piezas en ${con.length} ${con.length===1?'punto':'puntos'}${sin.length?` · ${fN(pzN(sin))} piezas sin posición (apuntadas antes de guardar la posición o sin señal de GPS)`:''}.</p></div>
+    <div class="card map-card"><div id="capMap" class="cap-map"></div><div class="map-leg">${[...cols].map(([p,c])=>`<span><i style="background:${c}"></i>${esc(p||'—')} (${fN(pzN(R2.filter(r=>r.c.pez===p&&(r.c.lat!=null||mf.aprox))))})</span>`).join('')}${aprox.length?'<span><i style="background:#9aa5ab"></i>Sin posición (aprox.)</span>':''}</div></div>`;
+  $('#mfPez',v).onchange=e=>{mf.pez=e.target.value;paintMapa()};$('#mfAprox',v).onchange=e=>{mf.aprox=e.target.checked;paintMapa()};
+  $$('[data-mf]',v).forEach(b=>b.onclick=()=>{mf[b.dataset.mf]=b.dataset.v;paintMapa()});
+  if(mapA){try{mapA.remove()}catch(e){}mapA=null}
+  const pts=[...con.map(r=>({r,ll:[r.c.lat,r.c.lon],col:cols.get(r.c.pez)})),...aprox.map(r=>({r,ll:[r.j.lat,r.j.lon],col:'#9aa5ab',ap:1}))];
+  if(!pts.length){$('#capMap',v).innerHTML='<p class="empty" style="padding:40px 12px">No hay capturas con posición con estos filtros.</p>';return}
+  loadLeaflet().then(()=>{const el=$('#capMap');if(!el||!el.isConnected)return;
+    mapA=L.map(el,{zoomControl:true,scrollWheelZoom:false});
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapA);
+    const B=[];pts.forEach(({r,ll,col,ap})=>{B.push(ll);const c=r.c,j=r.j,n=c.cantidad;
+      L.circleMarker(ll,{radius:Math.min(14,6+Math.sqrt(n)*2),color:'#fff',weight:2,fillColor:col,fillOpacity:ap?.55:.92}).addTo(mapA)
+       .bindPopup(`<b>${n>1?n+' × ':''}${esc(c.pez||'')}</b>${c.tamano?` · ${esc(c.tamano)}`:''}${c.pesoG?` · ${fP(c.pesoG)}`:''}${c.longitud?` · ${dec(c.longitud)} cm`:''}<br>${esc(fF(j.fecha,{day:'numeric',month:'short',year:'numeric'}))} · ${esc(j.lugar||'')}${c.quien?` · ${esc(c.quien)}`:''}${c.senuelo?`<br>🎣 ${esc(c.senuelo)}`:''}${ap?'<br><i>Posición aproximada (la de la jornada)</i>':''}<br><a href="#" data-goj="${esc(j.id)}">Ver la jornada</a>`)});
+    if(B.length===1)mapA.setView(B[0],15);else mapA.fitBounds(B,{padding:[24,24],maxZoom:16});
+    mapA.on('popupopen',e=>{const a=e.popup.getElement()?.querySelector('[data-goj]');if(a)a.onclick=ev=>{ev.preventDefault();goToJ(a.dataset.goj)}})}).catch(()=>{const el=$('#capMap');if(el)el.innerHTML='<p class="empty" style="padding:40px 12px">Hace falta conexión para cargar el mapa.</p>'})}
+
 /* ---------- v38: viajes sin GPS (km estimados desde casa) ----------
    Para jornadas sin ruta grabada: km de ida (se cuentan ida y vuelta), vehículo y desde dónde.
    Se guarda como un recorrido «estimado» con solo km en coche, igual que un viaje grabado. */
@@ -2357,6 +2449,7 @@ function renderAnalisis(){
     <div class="card" id="adt"></div></div>
    <div class="apanel" id="a-res"><div class="kpis" id="ak"></div><div id="a-hl"></div><div class="card ex-card" id="aexito"></div><div class="card ex-card" id="asitios"></div><div class="card ex-card" id="aviaje"></div></div>
    <div class="apanel" id="a-cuando"></div><div class="apanel" id="a-fechas"></div><div class="apanel" id="a-mar"></div><div class="apanel" id="a-tiempo"></div><div class="apanel" id="a-como"></div>
+   <div class="apanel" id="a-mapa"></div>
    <div class="apanel" id="a-notas"><div class="card star-card" id="astar"></div><div class="card" id="anotas"></div></div>`;
    $('#alug',v).addEventListener('change',e=>{an.lug=e.target.value;paintA()});
    $$('#aseg button',v).forEach(b=>b.onclick=()=>{an.tab=b.dataset.t;paintA();b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
@@ -2377,6 +2470,7 @@ function paintA(){
   $$('#acr .c',v).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;an.f=i<0?[]:an.f.slice(0,i);paintA()});
   if(an.tab==='res'){const ex=$('#aexito',v);ex.innerHTML=exitoHtml();bindGoj(ex);const b=stBase();$('#aviaje',v).innerHTML=viajesHtml(b.JS,b.pz);
     const si=$('#asitios',v);si.innerHTML=sitiosHtml(b.JS,b.pz);$$('[data-lug]',si).forEach(r=>r.onclick=()=>{an.lug=r.dataset.lug;$('#alug',v).value=an.lug;paintA();scrollTo({top:0,behavior:'smooth'})})}
+  if(an.tab==='mapa')paintMapa();
   $('#anotas',v).innerHTML=notasHtml();
   $('#astar',v).innerHTML=starHtml();const asf=$('#astarF',v);if(asf)asf.onclick=()=>{an.f=an.f.some(f=>f.d==='estrella')?an.f.filter(f=>f.d!=='estrella'):[...an.f,{d:'estrella',v:'★ Muy buena'}];paintA()};
   const best=rs.filter(r=>r.c.pesoG!=null).sort((a,b)=>b.c.pesoG-a.c.pesoG)[0];
@@ -2715,6 +2809,9 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'&&window.top===window
   navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
   let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});}
 }
+
+/* v44: al volver de Pesca Galicia tras «Hacer una nueva», enlazar la previsión nueva */
+setTimeout(()=>{try{pgReCheck()}catch(e){}},1500);
 </script>
 </body>
 </html>
