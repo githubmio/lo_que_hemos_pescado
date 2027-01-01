@@ -292,3 +292,8 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 
 - La captura nueva no sabía de qué jornada era y mostraba todos los peces: ahora se filtran por el tipo de lugar (agua salada: mar; agua dulce: río o embalse).
 - Se quita «Ver también los otros peces» y, al guardar, no se deja apuntar un pez de agua dulce en agua salada ni al revés (salvo que la captura ya lo tuviera).
+
+## Buscar y ordenar peces (versión 50)
+
+- Al apuntar una captura (y en Revisión), encima del desplegable de peces: **🔎 Buscar pez** (por el principio del nombre, de cualquier palabra o por iniciales: «lu» → Lubina, «bb» → Black bass) y orden **Más pescados** o **A-Z** (se recuerda). Si la búsqueda deja un solo pez, se elige solo.
+- Lo mismo en Maestros › Peces.

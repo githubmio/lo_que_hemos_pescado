@@ -253,7 +253,7 @@ nav.tabs .nb:empty{display:none}
 .sit-t .sit-g th{background:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding-top:10px}
 .sit-t .sit-r{cursor:pointer}.sit-t .sit-r:hover td{background:color-mix(in srgb,var(--sea) 8%,transparent)}
 .sit-b{height:4px;border-radius:3px;background:var(--line);margin-top:3px;overflow:hidden}.sit-b i{display:block;height:100%;background:var(--sea)}
-.pzsel{display:flex;gap:6px;align-items:stretch}.pzsel select{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:600;padding:11px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.pzsel{display:flex;flex-direction:column;gap:6px}.pz-row{display:flex;gap:6px;align-items:stretch}.pz-row select{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:600;padding:11px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}.pz-row .btn{flex:none;padding:8px 12px}.pz-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pz-q{flex:1;min-width:150px;font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.pz-ord{display:flex;gap:4px}.pz-mq{flex:1;min-width:150px;font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.pzsel select{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:600;padding:11px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .pzsel .btn{flex:none;padding:8px 12px}
 .pz-g{margin:14px 0 6px;font-size:15px}
 .vj-now{margin:0 0 6px;font-weight:600}
@@ -329,7 +329,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='49 (1 ene 2027)';   // mismo número que V en sw.js (lqhp-v49): cámbialos juntos
+const VERSION='50 (1 ene 2027)';   // mismo número que V en sw.js (lqhp-v50): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -2243,12 +2243,27 @@ function seedPeces(){if(!Array.isArray(db.peces))db.peces=[];let ch=0;const has=
   const ent=new Map();C().forEach(c=>{const n=(c.pez||'').trim();if(!n||has(n))return;const j=db.jornadas.find(x=>x.id===c.jornadaId),o=ent.get(norm(n))||{n,rio:0,mar:0};if(j&&['Río','Embalse'].includes(j.entorno))o.rio++;else o.mar++;ent.set(norm(n),o)});
   ent.forEach(o=>{if(has(o.n))return;db.peces.push({id:pezId(o.n),nombre:o.n,grupo:o.rio>o.mar?'Río y embalse':'Mar',updatedAt:1});ch++});return ch}
 /** Desplegable de peces del maestro (por grupo y, dentro, los más pescados primero) */
-function pezSelHtml(val,ent,todos){const cnt=new Map();C().forEach(c=>{const k=norm(c.pez||'');cnt.set(k,(cnt.get(k)||0)+c.cantidad)});
-  const z=todos?null:zonaDe(ent),cur=pezByName(val),L=PZ().filter(p=>(!p.retirado&&(!z||pezZonas(p).includes(z)))||p===cur),nOtros=z?PZ().filter(p=>!p.retirado&&!pezZonas(p).includes(z)).length:0,extra=val&&!cur?`<option value="${esc(val)}" selected>${esc(val)} (no está en Peces)</option>`:'';
-  const gs=[...PZ_GRUPOS,...new Set(L.map(p=>p.grupo).filter(g=>!PZ_GRUPOS.includes(g)))];
-  return`<div class="pzsel" data-ent="${esc(ent||'')}"${todos?' data-todos="1"':''}><select name="pez"><option value="">${z?`Elige el pez (${z==='Mar'?'de mar':z==='Río'?'de río':'de embalse'})…`:'Elige el pez…'}</option>${extra}${gs.map(g=>{const l=L.filter(p=>(p.grupo||'Mar')===g).sort((a,b)=>(cnt.get(norm(b.nombre))||0)-(cnt.get(norm(a.nombre))||0)||a.nombre.localeCompare(b.nombre,'es'));
-    return l.length?`<optgroup label="${esc(z&&gs.length>1?({Mar:'De mar',Río:'De río',Embalse:'De embalse'})[z]:g)}">${l.map(p=>`<option value="${esc(p.nombre)}"${cur===p?' selected':''}>${esc(p.nombre)}${cnt.get(norm(p.nombre))?` (${cnt.get(norm(p.nombre))})`:''}</option>`).join('')}</optgroup>`:''}).join('')}</select>
-   <button type="button" class="btn ghost" data-pznew title="Añadir un pez nuevo al maestro">＋ Nuevo</button></div><div class="pzinfo">${pezInfoHtml(cur)}</div>`}
+/* v50: el desplegable de peces se puede ordenar (más pescados / A-Z) y filtrar escribiendo las iniciales */
+function pezCnt(){const cnt=new Map();C().forEach(c=>{const k=norm(c.pez||'');cnt.set(k,(cnt.get(k)||0)+c.cantidad)});return cnt}
+const pezMatch=(n,q)=>{if(!q)return 1;const t=norm(n),w=t.split(/[\s/,()-]+/).filter(Boolean),qq=norm(q).trim();if(!qq)return 1;
+  if(t.startsWith(qq))return 3;if(w.some(x=>x.startsWith(qq)))return 2;const ini=w.map(x=>x[0]).join('');if(qq.length>1&&!qq.includes(' ')&&ini.startsWith(qq))return 2;return 0};
+function pezOptsHtml(val,ent,q){const cnt=pezCnt(),z=zonaDe(ent),cur=pezByName(val),orden=st.pezOrden||'n';
+  let L=PZ().filter(p=>(!p.retirado&&(!z||pezZonas(p).includes(z)))||p===cur).map(p=>({p,m:pezMatch(p.nombre,q),n:cnt.get(norm(p.nombre))||0})).filter(x=>x.m||x.p===cur);
+  L.sort((a,b)=>(q?b.m-a.m:0)||(orden==='n'?b.n-a.n:0)||a.p.nombre.localeCompare(b.p.nombre,'es'));
+  const extra=val&&!cur?`<option value="${esc(val)}" selected>${esc(val)} (no está en Peces)</option>`:'';
+  const ph=q?(L.length?`${L.length} ${L.length===1?'pez':'peces'} con «${esc(q)}»…`:`Ningún pez con «${esc(q)}»`):z?`Elige el pez (${z==='Mar'?'de mar':z==='Río'?'de río':'de embalse'})…`:'Elige el pez…';
+  return`<option value="">${ph}</option>${extra}${L.map(({p,n})=>`<option value="${esc(p.nombre)}"${cur===p?' selected':''}>${esc(p.nombre)}${n?` (${n})`:''}</option>`).join('')}`}
+function pezSelHtml(val,ent){const cur=pezByName(val),o=st.pezOrden||'n';
+  return`<div class="pzsel" data-ent="${esc(ent||'')}"><div class="pz-tools"><input type="search" class="pz-q" placeholder="🔎 Buscar pez" autocomplete="off" autocapitalize="off" enterkeyhint="done" aria-label="Buscar pez">
+     <div class="pz-ord" role="group" aria-label="Ordenar"><button type="button" class="chip s" data-pzord="n" aria-pressed="${o==='n'}" title="Los más pescados primero">Más pescados</button><button type="button" class="chip s" data-pzord="a" aria-pressed="${o==='a'}" title="Por orden alfabético">A-Z</button></div></div>
+   <div class="pz-row"><select name="pez">${pezOptsHtml(val,ent,'')}</select><button type="button" class="btn ghost" data-pznew title="Añadir un pez nuevo al maestro">＋ Nuevo</button></div></div><div class="pzinfo">${pezInfoHtml(cur)}</div>`}
+function pezRefill(box,keepVal){const sel=$('select[name=pez]',box),q=$('.pz-q',box)?.value||'';let v=keepVal??sel.value;if(keepVal==null&&q&&v&&!pezMatch(v,q))v='';sel.innerHTML=pezOptsHtml(v,box.dataset.ent,q);
+  // si el filtro deja un solo pez, se elige solo
+  const ops=[...sel.options].filter(o=>o.value);if(q&&ops.length===1&&sel.value!==ops[0].value){sel.value=ops[0].value;clearErr(sel);pezInfoUpd(sel.closest('form'))}}
+document.addEventListener('input',e=>{if(e.target.matches('.pz-q'))pezRefill(e.target.closest('.pzsel'))});
+document.addEventListener('keydown',e=>{if(e.target.matches('.pz-q')&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pzord]');if(!b)return;e.preventDefault();st.pezOrden=b.dataset.pzord;saveSt();
+  $$('.pzsel').forEach(box=>{$$('[data-pzord]',box).forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.pzord===st.pezOrden)));pezRefill(box)})});
 function pezInfoHtml(p,lenCm,pesoG){if(!p)return'';const t=tallaTxt(p),bL=p.talla!=null&&lenCm!=null?lenCm<p.talla:null,bP=p.pesoMin!=null&&pesoG!=null?pesoG<p.pesoMin:null;
   const bajo=p.oMin?(bL!==null||bP!==null)&&bL!==false&&bP!==false:!!(bL||bP);
   return`${p.foto?`<img class="pz-ph" src="${p.foto}" alt="">`:''}<span>${t?`<b>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</b>`:'Sin talla mínima en el maestro'}${p.norma?`<small>${esc(p.norma)}</small>`:''}${bajo?'<em>⚠️ Por debajo del mínimo: devuélvelo al agua.</em>':''}</span>`}
@@ -2256,9 +2271,8 @@ function pezInfoUpd(f){const box=f&&$('.pzinfo',f);if(!box)return;const p=pezByN
   const g=w==null||isNaN(w)?null:($('[name=unit]',f)?.value==='kg'||/[.,]/.test($('[name=peso]',f).value)?w*1000:w);box.innerHTML=pezInfoHtml(p,L==null||isNaN(L)?null:L,g)}
 document.addEventListener('input',e=>{if(e.target.name==='longitud'||e.target.name==='peso')pezInfoUpd(e.target.closest('form'))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pznew]');if(!b)return;e.preventDefault();const box=b.closest('.pzsel');
-  pezEdit({zonas:zonaDe(box.dataset.ent)?[zonaDe(box.dataset.ent)]:null},rec=>{const sel=$("select",box),v=rec.nombre;const tmp=document.createElement('div');tmp.innerHTML=pezSelHtml(v,box.dataset.ent,!!box.dataset.todos);sel.replaceWith($('select',tmp));clearErr(box);pezInfoUpd(box.closest('form'))})});
+  pezEdit({zonas:zonaDe(box.dataset.ent)?[zonaDe(box.dataset.ent)]:null},rec=>{const q=$('.pz-q',box);if(q)q.value='';pezRefill(box,rec.nombre);$('select[name=pez]',box).value=rec.nombre;clearErr(box);pezInfoUpd(box.closest('form'))})});
 document.addEventListener('change',e=>{if(e.target.matches('.pzsel select')){const sel=e.target,box=sel.closest('.pzsel');
-  if(sel.value==='__todos'){const tmp=document.createElement('div');tmp.innerHTML=pezSelHtml('',box.dataset.ent,true);box.dataset.todos='1';sel.replaceWith($('select',tmp));$('select',box).focus();return}
   clearErr(sel);pezInfoUpd(sel.closest('form'))}});
 function pezEdit(p={},onSaved){let foto=p.foto||null;const s=ovOpen(p.id?'Editar pez':'Nuevo pez',`<form class="senf" novalidate>
    <div class="senph">${foto?`<img src="${foto}" alt="">`:'<span>🐟</span>'}</div>
@@ -2281,14 +2295,19 @@ function pezEdit(p={},onSaved){let foto=p.foto||null;const s=ovOpen(p.id?'Editar
     const old=p.nombre,rec={...p,id:p.id||uid('p'),nombre:nm.charAt(0).toUpperCase()+nm.slice(1),grupo:zs.includes('Mar')?'Mar':'Río y embalse',zonas:zs,foto,talla:t,pesoMin:pm,oMin:!!d.oMin||null,norma:d.norma.trim()||null,notas:d.notas.trim()||null,retirado:!!d.retirado||null};put('peces',rec);
     if(old&&old!==rec.nombre){const L=C().filter(c=>!c.comp&&norm(c.pez||'')===norm(old));L.forEach(c=>put('capturas',{...c,pez:rec.nombre}));if(L.length)toast(`✓ ${L.length} capturas cambiadas a «${rec.nombre}»`)}
     sugCache=null;ovClose();toast('✓ Pez guardado');if(onSaved)onSaved(rec);else render()}}
-function renderPeces(){const v=$('#mantB'),L=PZ(),u=new Map();
+let pzQ='';
+function renderPeces(){const v=$('#mantB'),L=PZ().filter(p=>pezMatch(p.nombre,pzQ)),u=new Map(),o=st.pezOrden||'n';
   rowsAll().forEach(r=>{const k=norm(r.c.pez||'');const o=u.get(k)||{p:0,js:new Set(),max:0};o.p+=r.c.cantidad;o.js.add(r.j.id);if(r.c.pesoG>o.max)o.max=r.c.pesoG;u.set(k,o)});
   const gs=[...PZ_GRUPOS,...new Set(L.map(p=>p.grupo).filter(g=>!PZ_GRUPOS.includes(g)))];
   v.innerHTML=`<div class="sen-hd"><p class="small muted" style="margin:0">Solo se pueden apuntar capturas de los peces de esta lista. Al cambiar un nombre se cambian también sus capturas. Tallas de la tabla oficial de tamaños mínimos de Galicia; revisa las notas y los cambios de normativa.</p><button class="btn pri" type="button" id="pzAdd">➕ Añadir</button></div>
-   ${gs.map(g=>{const l=L.filter(p=>(p.grupo||'Mar')===g).sort((a,b)=>!!a.retirado-!!b.retirado||(u.get(norm(b.nombre))?.p||0)-(u.get(norm(a.nombre))?.p||0)||a.nombre.localeCompare(b.nombre,'es'));
+   <div class="pz-tools" style="margin:6px 0 4px"><input type="search" class="pz-mq" id="pzMq" value="${esc(pzQ)}" placeholder="🔎 Buscar pez" autocomplete="off" autocapitalize="off"><div class="pz-ord"><button type="button" class="chip s" data-pzord="n" aria-pressed="${o==='n'}">Más pescados</button><button type="button" class="chip s" data-pzord="a" aria-pressed="${o==='a'}">A-Z</button></div></div>
+   ${!L.length?`<p class="empty">Ningún pez con «${esc(pzQ)}».</p>`:''}
+   ${gs.map(g=>{const l=L.filter(p=>(p.grupo||'Mar')===g).sort((a,b)=>!!a.retirado-!!b.retirado||(pzQ?pezMatch(b.nombre,pzQ)-pezMatch(a.nombre,pzQ):0)||(o==='n'?(u.get(norm(b.nombre))?.p||0)-(u.get(norm(a.nombre))?.p||0):0)||a.nombre.localeCompare(b.nombre,'es'));
      return l.length?`<h3 class="pz-g">${esc(g)} <small class="muted">(${l.length})</small></h3><div class="mlist">${l.map(p=>{const x=u.get(norm(p.nombre));
        return`<button type="button" class="mrow${p.retirado?' ret':''}" data-pz="${esc(p.id)}"><span class="mic">${p.foto?`<img class="mic-img" src="${p.foto}" alt="">`:'🐟'}</span><span class="mb"><b>${esc(p.nombre)}</b><small>${esc([pezZonas(p).join(', '),tallaTxt(p)||'sin talla mínima',p.retirado&&'oculto'].filter(Boolean).join(' · '))}</small></span><span class="mu">${x?`<b>${fN(x.p)}</b> piezas · ${x.js.size} jornadas${x.max?`<small>mayor ${fP(x.max)}</small>`:''}`:'<small>sin capturas</small>'}</span></button>`}).join('')}</div>`:''}).join('')}`;
-  $('#pzAdd',v).onclick=()=>pezEdit({});$$('[data-pz]',v).forEach(b=>b.onclick=()=>pezEdit(PZ().find(p=>p.id===b.dataset.pz)))}
+  $('#pzAdd',v).onclick=()=>pezEdit({});$$('[data-pz]',v).forEach(b=>b.onclick=()=>pezEdit(PZ().find(p=>p.id===b.dataset.pz)));
+  const q=$('#pzMq',v);q.oninput=()=>{pzQ=q.value;const pos=q.selectionStart;renderPeces();const n=$('#pzMq');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+  $$('[data-pzord]',v).forEach(b=>b.onclick=e=>{e.stopPropagation();st.pezOrden=b.dataset.pzord;saveSt();renderPeces()})}
 
 /* ---------- v46: modo bolsillo ----------
    Un navegador no deja grabar el GPS con la pantalla bloqueada. Este modo deja la pantalla encendida
