@@ -272,3 +272,9 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - Jornadas con ruta del GPS empezada ya en el pesquero (sin el viaje en coche): ahora también reciben los km estimados del coche desde casa (tabla de la v38), sin tocar los km a pie de la ruta. Se guardan en `recorrido.viaje` (marcado `estimado`).
 - Editar jornada › «Viaje en coche (la ruta del GPS no lo grabó)»: km de ida, desde dónde y vehículo. Vacío = sin viaje (no se vuelve a poner).
 - Jornadas › ficha de la jornada: «🔁 Cambiar la previsión» (o «📄 Enlazar una previsión») solo el mismo día; otro día pone que queda fijada.
+
+## Mapa con todas las capturas, «quién fue» en Revisión y modo bolsillo (versión 46)
+
+- **Análisis › Mapa**: las capturas sin posición propia (las antiguas) se ven por defecto en el punto de su jornada o, si no lo tiene, en el de otras jornadas del mismo sitio, en los lugares y pesqueros guardados en Pesca Galicia o en el pueblo (aproximado). Se distinguen con borde discontinuo. Los sitios sin ninguna posición se pueden «Situar» tocando el mapa: se guarda en sus jornadas.
+- **Revisión**: una jornada sigue pendiente hasta que se marque quién fue (Solo Jose, Jose y Dani, Solo Dani), aunque se haya dado por revisada.
+- **Modo bolsillo** (🌙 en la barra del recorrido): el navegador no deja grabar el GPS con la pantalla bloqueada, así que este modo deja la pantalla encendida en negro, ignora los toques y sigue grabando. Para salir, mantener pulsado 2 segundos.

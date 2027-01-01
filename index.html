@@ -286,6 +286,12 @@ nav.tabs .nb:empty{display:none}
 .mf-sep{flex:none;width:1px;height:22px;background:var(--line);margin:0 4px}
 .cap-map{height:min(62vh,460px);border-radius:14px;overflow:hidden;background:var(--bg)}
 .map-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-top:8px}.map-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.map-leg i.ap{background:transparent;border:1.5px dashed #33414a;box-shadow:none}
+.map-nada{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.map-nada p{flex-basis:100%}
+.pocket{position:fixed;inset:0;z-index:99999;background:#000;color:#3a3a3a;display:grid;place-items:center;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.pk-in b{font-size:18px;color:#555}.pk-km{font-size:28px;font-weight:800;color:#4a4a4a;margin:10px 0}.pk-h{font-size:14px;line-height:1.5;color:#3a3a3a}
+.pk-ring{width:64px;height:64px;margin:18px auto 0;border-radius:50%;border:3px solid #222;position:relative;overflow:hidden}
+.pk-ring i{position:absolute;inset:0;background:#2b2b2b;transform:scaleY(0);transform-origin:bottom}.pk-ring.on i{transform:scaleY(1);transition:transform 2s linear}
 </style>
 </head>
 <body>
@@ -323,7 +329,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='45 (31 dic 2026)';   // mismo número que V en sw.js (lqhp-v45): cámbialos juntos
+const VERSION='46 (1 ene 2027)';   // mismo número que V en sw.js (lqhp-v46): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -1429,12 +1435,12 @@ function trBarHtml(a){const t=trGet();
     return`<div class="trk-bar on"><div class="trk-h"><b>🧭 Salida en curso</b><span>${kmF(kmTot(S.km))} km</span></div>
       <div class="trk-m">${Object.keys(MODOS).map(m=>`<span>${MODOS[m].ic} ${kmF(S.km[m])}</span>`).join('')}${S.kcal!=null?`<span>🔥 ${fN(S.kcal)} kcal</span>`:''}<span>${n} sitio${n===1?'':'s'}</span></div>
       <p class="hint">Sigue grabando mientras vas al siguiente sitio. Al llegar, pulsa «Empezar a apuntar capturas».</p>
-      <button class="btn" type="button" id="trkStop">Terminar salida</button></div>`}
+      <div class="btns"><button class="btn ghost" type="button" data-pocket>🌙 Modo bolsillo</button><button class="btn" type="button" id="trkStop">Terminar salida</button></div></div>`}
   if(t?.on&&t.jid===a.id){const S=trSummary(t.pts,st.peso||null),mv=Math.round(S.min.caminar+S.min.correr+S.min.vehiculo);
     return`<div class="trk-bar on"><div class="trk-h"><b>📍 Grabando recorrido</b><span>${kmF(kmTot(S.km))} km</span></div>
       <div class="trk-m">${Object.keys(MODOS).map(m=>`<span>${MODOS[m].ic} ${kmF(S.km[m])}</span>`).join('')}<span>⏱ ${mv} min</span>${S.kcal!=null?`<span>🔥 ${fN(S.kcal)} kcal</span>`:''}${t.viaje?`<span>💶 ${eur(costeDe(S.km.vehiculo,{...(vehById(t.viaje.veh)||{}),consumo:t.viaje.consumo??vehById(t.viaje.veh)?.consumo,precio:t.viaje.precio??vehById(t.viaje.veh)?.precio}))}</span>`:''}</div>
       <p class="hint">${TRK.err==='perm'?'⚠️ Sin permiso de ubicación: no se está grabando.':TRK.err==='gps'?'⚠️ Sin señal del GPS ahora mismo.':`GPS ±${t.acc??'?'} m · ${S.huecos?`${S.huecos} tramo${S.huecos>1?'s':''} con la pantalla apagada (en línea recta) · `:''}Mantén la app abierta mientras os desplazáis: la pantalla no se apagará.`}${st.peso?'':' Pon tu peso en Datos para calcular las calorías.'}</p>
-      <button class="btn" type="button" id="trkStop">Parar recorrido</button></div>`}
+      <div class="btns"><button class="btn ghost" type="button" data-pocket>🌙 Modo bolsillo</button><button class="btn" type="button" id="trkStop">Parar recorrido</button></div></div>`}
   if(a.recorrido)return`<div class="trk-bar"><div class="trk-h"><b>Recorrido</b><span>${kmF(kmTot(a.recorrido.km))} km</span></div><div class="trk-m"><span>${rcTxt(a.recorrido)}</span></div>${a.recorrido.ruta?`<button class="btn ghost" type="button" data-ruta="${esc(a.id)}">🗺️ Ver ruta</button>`:''}</div>`;
   return a.fecha===today()?`<button class="btn ghost wide trk-start" type="button" id="trkGo">📍 Registrar recorrido (km)</button>`:''}
 function trPaint(){const el=$('#trkBar');if(!el||cur!=='pescar')return;const a=st.active&&jById(st.active);el.innerHTML=trBarHtml(a||null);trHook()}
@@ -1582,7 +1588,7 @@ function paintJ(){
 
 /* ---------- Revisión: datos sin rellenar ---------- */
 // [clave, etiqueta, obligatorio]. Los opcionales se pueden dejar de contar desde Revisión (st.rvOff).
-const RVJ=[['fecha','Fecha',1],['lugar','Lugar',1],['entorno','Tipo de lugar',1],['momento','Momento',1],['tiempo','El tiempo',1],['luna','Luna',1],['temperatura','Temperatura'],['momentoMar','Momento del mar'],['viento','Dirección del viento'],['fuerzaViento','Fuerza del viento'],['vientoCosta','Viento respecto a la costa'],['tipoPesca','Tipo de pesca']];
+const RVJ=[['fecha','Fecha',1],['lugar','Lugar',1],['entorno','Tipo de lugar',1],['momento','Momento',1],['tiempo','El tiempo',1],['luna','Luna',1],['temperatura','Temperatura'],['momentoMar','Momento del mar'],['viento','Dirección del viento'],['fuerzaViento','Fuerza del viento'],['vientoCosta','Viento respecto a la costa'],['tipoPesca','Tipo de pesca'],['pescadores','Quién fue',1]];
 const RVC=[['quien','Quién',1],['pez','Pez',1],['tamano','Tamaño',1],['cana','Caña',1],['arte','Señuelo o cebo',1],['pesoG','Peso'],['longitudCm','Longitud']];
 const isE=v=>v==null||String(v).trim()==='';
 const rvOff=k=>(st.rvOff||[]).includes(k);
@@ -1595,7 +1601,7 @@ function missJ(j){return RVJ.filter(([k,,req])=>{if(!req&&rvOff('j.'+k))return f
   return isE(j[k])}).map(x=>x[0])}
 function missC(c){return RVC.filter(([k,,req])=>{if(!req&&rvOff('c.'+k))return false;return k==='arte'?isE(c.senuelo)&&isE(c.cebo):isE(c[k])}).map(x=>x[0])}
 function capsBy(){const m=new Map();C().forEach(c=>{(m.get(c.jornadaId)||m.set(c.jornadaId,[]).get(c.jornadaId)).push(c)});return m}
-function faltan(j,cs){if(j.revisado)return{n:0,j:[],c:[]};const mj=missJ(j),mc=(cs||[]).map(c=>({c,m:missC(c)})).filter(x=>x.m.length);
+function faltan(j,cs){if(j.revisado){const mj=isE(j.pescadores)?['pescadores']:[];return{n:mj.length,j:mj,c:[]}}   // v46: «quién fue» hace falta aunque esté revisadaconst mj=missJ(j),mc=(cs||[]).map(c=>({c,m:missC(c)})).filter(x=>x.m.length);
   return{n:mj.length+mc.reduce((s,x)=>s+x.m.length,0),j:mj,c:mc}}
 const mBadge=n=>n?`<span class="mb" title="${n} ${n===1?'dato':'datos'} sin rellenar · ver en Revisión">Faltan ${n}</span>`:'';
 function pendJ(){const by=capsBy();return J().map(j=>({j,f:faltan(j,by.get(j.id))})).filter(x=>x.f.n)}
@@ -1616,6 +1622,7 @@ function rvJField(k,j){const m=moon(j.fecha),O={opt:1};
    case 'viento':return field('viento','Dirección del viento',chips('viento',VIENTOS,'',O));
    case 'tipoPesca':return field('tipoPesca','Tipo de pesca (puedes marcar varios)',tiposChips(j.entorno,''));
    case 'fuerzaViento':return field('fuerzaViento','Fuerza del viento',chips('fuerzaViento',FUERZAS,'',O));
+   case 'pescadores':return field('pescadores','¿Quién fue? (Jose, Dani o los dos)',pescChips([],{opt:1}),{hint:'Sirve para las estadísticas, los viajes y las calorías.'});
   }return ''}
 function rvCField(k){
   switch(k){
@@ -1685,6 +1692,7 @@ function rvSave(el){const upd=[];let bad=false;
       else if(k==='peso'){let p=num(s);if(p==null)return;if(isNaN(p)||p<=0){e[k]='Escribe un número, p. ej. 5,5';return}if(d.unit==='kg'||/[.,]/.test(s))p*=1000;ch.pesoG=Math.round(p);n++}
       else if(k==='longitud'){const L=num(s);if(L==null)return;if(isNaN(L)||L<=0||L>400)e[k]='Longitud no válida';else{ch.longitudCm=L;n++}}
       else if(k==='luna'){const L=num(s);if(L==null)return;if(isNaN(L)||L<0||L>100)e[k]='Entre 0 y 100';else{ch.luna=Math.round(L);n++}}
+      else if(k==='pescadores'){const pv=pescVal(s);if(pv){ch.pescadores=pv;n++}}
       else if(k==='tipoPesca'){const base=db.jornadas.find(x=>x.id===f.dataset.id)||{},t=tiposVal(base.entorno,s);if(t){ch.tipoPesca=t;n++}}
       else if(k==='momentoMar'){if(!d.mareaRef)return;const base=db.jornadas.find(x=>x.id===f.dataset.id)||{};Object.assign(ch,readMar(d,base));n++}
       else if(s){if(k==='quien'&&!QUIENES.includes(s))e[k]='Elige Dani o Jose';else{ch[k]=s;n++}}});
@@ -2074,7 +2082,7 @@ function viajeBarHtml(t){const S=trSummary(t.pts,st.peso||null),v0=vehById(t.via
   return`<div class="trk-bar on viaje"><div class="trk-h"><b>${vuelta?'🏠 Volviendo a casa':'🚗 Ruta al pesquero'}</b><span>${kmF(km)} km</span></div>
     <div class="trk-m"><span>🚗 ${esc(v?.nombre||'')}</span><span>⛽ ${l1(litrosDe(km,v))} l</span><span>💶 ${eur(costeDe(km,v))}</span>${S.km.caminar+S.km.correr>=0.01?`<span>🚶 ${kmF(S.km.caminar+S.km.correr)} km</span>`:''}<span>⏱ ${mv} min</span></div>
     <p class="hint">${TRK.err==='perm'?'⚠️ Sin permiso de ubicación: no se está grabando.':TRK.err==='gps'?'⚠️ Sin señal del GPS ahora mismo.':vuelta?'Cuando llegues, pulsa «Llegar a casa». Si paras en otro pesquero, rellena abajo y pulsa «Empezar a apuntar capturas».':'Al llegar al pesquero, rellena abajo (el sitio se busca solo) y pulsa «Empezar a apuntar capturas».'}</p>
-    <div class="btns"><button class="btn sea" type="button" id="trkArr">📍 He llegado al pesquero</button>${vuelta?'<button class="btn pri" type="button" id="trkHome">🏠 Llegar a casa · finalizar viaje</button>':''}<button class="btn ghost" type="button" id="trkCancel">${vuelta?'Terminar sin vuelta':'Cancelar ruta'}</button></div></div>`}
+    <div class="btns"><button class="btn ghost" type="button" data-pocket>🌙 Modo bolsillo</button><button class="btn sea" type="button" id="trkArr">📍 He llegado al pesquero</button>${vuelta?'<button class="btn pri" type="button" id="trkHome">🏠 Llegar a casa · finalizar viaje</button>':''}<button class="btn ghost" type="button" id="trkCancel">${vuelta?'Terminar sin vuelta':'Cancelar ruta'}</button></div></div>`}
 function viajeCardHtml(){if(trGet()?.on)return'';const L=VH().filter(v=>!v.retirado);if(!L.length)return'';const sel=vehById(st.lastVeh)?st.lastVeh:L[0].id;
   return`<div class="card route-card"><div class="rc-h"><b>🚗 ¿Salís de casa?</b><span class="small muted">Opcional</span></div>
     <p class="small muted" style="margin:4px 0 8px">Graba con el GPS la ruta hasta el pesquero y la vuelta: km y gasto de combustible.</p>
@@ -2244,34 +2252,70 @@ function renderPeces(){const v=$('#mantB'),L=PZ(),u=new Map();
        return`<button type="button" class="mrow${p.retirado?' ret':''}" data-pz="${esc(p.id)}"><span class="mic">${p.foto?`<img class="mic-img" src="${p.foto}" alt="">`:'🐟'}</span><span class="mb"><b>${esc(p.nombre)}</b><small>${esc([tallaTxt(p)||'sin talla mínima',p.retirado&&'oculto'].filter(Boolean).join(' · '))}</small></span><span class="mu">${x?`<b>${fN(x.p)}</b> piezas · ${x.js.size} jornadas${x.max?`<small>mayor ${fP(x.max)}</small>`:''}`:'<small>sin capturas</small>'}</span></button>`}).join('')}</div>`:''}).join('')}`;
   $('#pzAdd',v).onclick=()=>pezEdit({});$$('[data-pz]',v).forEach(b=>b.onclick=()=>pezEdit(PZ().find(p=>p.id===b.dataset.pz)))}
 
+/* ---------- v46: modo bolsillo ----------
+   Un navegador no deja grabar el GPS con la pantalla bloqueada. Este modo deja la pantalla encendida
+   pero en negro (gasta muy poco en pantallas OLED), ignora los toques y sigue grabando.
+   Para salir: mantener pulsado 2 segundos. */
+let pocket=null;
+function pocketTxt(){const t=trGet();if(!t?.on)return'Sin recorrido en marcha';const S=trSummary(t.pts,st.peso||null),mv=Math.round((Date.now()-t.start)/60000);
+  return`${kmF(kmTot(S.km))} km · ${mv} min${TRK.err==='gps'?' · sin señal GPS':TRK.err==='perm'?' · sin permiso de ubicación':''}`}
+function pocketOn(){if(pocket)return;trLock();trWatch();
+  pocket=document.createElement('div');pocket.className='pocket';pocket.innerHTML=`<div class="pk-in"><b>🌙 Modo bolsillo</b><p class="pk-km">${esc(pocketTxt())}</p><p class="pk-h">Sigue grabando el recorrido con la pantalla en negro.<br>Mantén pulsado 2 segundos para salir.</p><div class="pk-ring"><i></i></div></div>`;
+  document.body.appendChild(pocket);try{document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{})}catch(e){}
+  let tmr=null;const ring=$('.pk-ring',pocket);
+  const down=e=>{e.preventDefault();ring.classList.add('on');tmr=setTimeout(pocketOff,2000)},up=()=>{ring.classList.remove('on');clearTimeout(tmr)};
+  pocket.addEventListener('pointerdown',down);pocket.addEventListener('pointerup',up);pocket.addEventListener('pointercancel',up);pocket.addEventListener('pointerleave',up);
+  pocket.addEventListener('contextmenu',e=>e.preventDefault());
+  pocket._iv=setInterval(()=>{const k=$('.pk-km',pocket);if(k)k.textContent=pocketTxt();if(document.visibilityState==='visible')trLock()},5000)}
+function pocketOff(){if(!pocket)return;clearInterval(pocket._iv);pocket.remove();pocket=null;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}trPaint();toast('Modo bolsillo apagado')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-pocket]')){e.preventDefault();pocketOn()}});
+
 /* ---------- v44: Análisis › Mapa de las capturas ----------
    Cada captura con la posición tomada al apuntarla. Usa los filtros de arriba (fechas, lugar, migas)
    y los suyos: pez, quién, tamaño y si se ven las capturas sin posición (en el punto de la jornada). */
-const mf={pez:'',quien:'',tam:'',aprox:false};let mapA=null;
+const mf={pez:'',quien:'',tam:'',aprox:true};let mapA=null,mapPick=null;
+/* v46: posición de respaldo cuando la captura no la tiene: jornada → otras jornadas o capturas del mismo sitio
+   → lugares y pesqueros guardados en Pesca Galicia → pueblo (aproximado). */
+const PUEBLOS={'portomarin':[42.8076,-7.6158],'ribadeo':[43.5367,-7.0406],'carino':[43.7405,-7.866],'celeiro':[43.6796,-7.5919],'burela':[43.6607,-7.3584],'foz':[43.5696,-7.2584],
+  'viveiro':[43.6626,-7.5944],'portosin':[42.763,-8.946],'louro':[42.753,-9.084],'muros':[42.7753,-9.0601]};
+function lugIdx(){const m=new Map(),add=(k,lat,lon)=>{if(!k||lat==null)return;const o=m.get(k)||{la:[],lo:[]};o.la.push(+lat);o.lo.push(+lon);m.set(k,o)};
+  J().forEach(j=>add(norm(j.lugar||''),j.lat,j.lon));C().forEach(c=>{const j=jById(c.jornadaId);if(j&&c.lat!=null)add(norm(j.lugar||''),c.lat,c.lon)});
+  const med=a=>{const b=[...a].sort((x,y)=>x-y);return b[Math.floor(b.length/2)]};const out=new Map();m.forEach((o,k)=>out.set(k,[med(o.la),med(o.lo)]));
+  try{const PL=JSON.parse(localStorage.getItem('pg.lugares')||'{}');Object.entries(PL).forEach(([k,v])=>{const kk=norm(String(k).split('|')[0]);if(v?.lat!=null&&!out.has(kk))out.set(kk,[+v.lat,+v.lon,'pg'])})}catch(e){}
+  try{JSON.parse(localStorage.getItem('pg.spots')||'[]').forEach(x=>{const kk=norm(x.name||'');if(kk&&!out.has(kk))out.set(kk,[+x.lat,+x.lon,'pg'])})}catch(e){}
+  return out}
+function posRow(r,idx){const c=r.c,j=r.j;if(c.lat!=null)return{ll:[c.lat,c.lon],src:'exacta'};if(j.lat!=null)return{ll:[+j.lat,+j.lon],src:'jornada'};
+  const k=norm(j.lugar||'');if(!k)return null;const p=idx.get(k);if(p)return{ll:[p[0],p[1]],src:p[2]==='pg'?'Pesca Galicia':'otras jornadas del sitio'};
+  const pu=Object.keys(PUEBLOS).find(x=>k.includes(x));return pu?{ll:PUEBLOS[pu],src:'pueblo (aproximado)'}:null}
 const MAP_COL=['#E4572E','#1B998B','#2E86AB','#F3A712','#A23B72','#3B1F2B','#6A994E','#C73E1D','#5C80BC','#8C5383'];
 function paintMapa(){const v=$('#a-mapa');if(!v)return;const R=filtered();
   const pzs=[...new Set(R.map(r=>r.c.pez).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));if(mf.pez&&!pzs.includes(mf.pez))mf.pez='';
   const R2=R.filter(r=>(!mf.pez||r.c.pez===mf.pez)&&(!mf.quien||r.c.quien===mf.quien)&&(!mf.tam||r.c.tamano===mf.tam));
-  const con=R2.filter(r=>r.c.lat!=null),sin=R2.filter(r=>r.c.lat==null),aprox=mf.aprox?sin.filter(r=>r.j.lat!=null):[];
+  const idx=lugIdx(),con=R2.filter(r=>r.c.lat!=null),sin=R2.filter(r=>r.c.lat==null),ap=sin.map(r=>({r,p:posRow(r,idx)})),aprox=mf.aprox?ap.filter(x=>x.p):[],nada=ap.filter(x=>!x.p);
+  const lugNada=[...new Map(nada.map(x=>[norm(x.r.j.lugar||''),x.r.j.lugar||''])).entries()].filter(([k])=>k).map(([k,n])=>({k,n,p:nada.filter(x=>norm(x.r.j.lugar||'')===k).reduce((a,x)=>a+x.r.c.cantidad,0)})).sort((a,b)=>b.p-a.p);
   const pzN=r=>r.reduce((a,x)=>a+x.c.cantidad,0),cols=new Map();[...new Set(R2.map(r=>r.c.pez))].sort((a,b)=>pzN(R2.filter(r=>r.c.pez===b))-pzN(R2.filter(r=>r.c.pez===a))).forEach((p,i)=>cols.set(p,MAP_COL[i%MAP_COL.length]));
   const chip=(k,val,l)=>`<button type="button" class="chip s" data-mf="${k}" data-v="${esc(val)}" aria-pressed="${mf[k]===val}">${l}</button>`;
   v.innerHTML=`<div class="card"><div class="mf-row"><label class="small muted">Pez<select id="mfPez"><option value="">Todos los peces</option>${pzs.map(p=>`<option${p===mf.pez?' selected':''}>${esc(p)}</option>`).join('')}</select></label></div>
     <div class="mf-row scrollx">${chip('quien','','Todos')}${QUIENES.map(q=>chip('quien',q,esc(q))).join('')}<span class="mf-sep"></span>${chip('tam','','Cualquier tamaño')}${TAM.map(t=>chip('tam',t,t)).join('')}</div>
-    <label class="trk-chk" style="margin-top:6px"><input type="checkbox" id="mfAprox" ${mf.aprox?'checked':''}><span>Ver también las capturas sin posición, en el punto de su jornada (aproximado, en gris)</span></label>
-    <p class="small muted" style="margin:8px 0 0"><b>${fN(pzN(con))}</b> piezas en ${con.length} ${con.length===1?'punto':'puntos'}${sin.length?` · ${fN(pzN(sin))} piezas sin posición (apuntadas antes de guardar la posición o sin señal de GPS)`:''}.</p></div>
-    <div class="card map-card"><div id="capMap" class="cap-map"></div><div class="map-leg">${[...cols].map(([p,c])=>`<span><i style="background:${c}"></i>${esc(p||'—')} (${fN(pzN(R2.filter(r=>r.c.pez===p&&(r.c.lat!=null||mf.aprox))))})</span>`).join('')}${aprox.length?'<span><i style="background:#9aa5ab"></i>Sin posición (aprox.)</span>':''}</div></div>`;
+    <label class="trk-chk" style="margin-top:6px"><input type="checkbox" id="mfAprox" ${mf.aprox?'checked':''}><span>Ver también las capturas antiguas sin posición propia, en el punto de su jornada o de su sitio (puntos con borde discontinuo)</span></label>
+    <p class="small muted" style="margin:8px 0 0"><b>${fN(pzN(con))}</b> piezas con su posición exacta${sin.length?` · <b>${fN(pzN(sin))}</b> sin posición propia (apuntadas antes de la versión que la guarda o sin señal de GPS)${mf.aprox?`: ${fN(aprox.reduce((a,x)=>a+x.r.c.cantidad,0))} se ven en el punto de su jornada o sitio`:''}`:''}.</p>
+    ${lugNada.length?`<div class="map-nada"><p class="small" style="margin:8px 0 4px"><b>Sitios sin ninguna posición</b> (${fN(lugNada.reduce((a,x)=>a+x.p,0))} piezas). Pulsa «Situar» y toca el mapa donde está el sitio: se guarda en sus jornadas.</p>${lugNada.map(x=>`<button type="button" class="chip s" data-mpick="${esc(x.k)}">📍 Situar «${esc(x.n)}» (${fN(x.p)})</button>`).join('')}</div>`:''}</div>
+    <div class="card map-card"><div id="capMap" class="cap-map"></div><div class="map-leg">${[...cols].map(([p,c])=>`<span><i style="background:${c}"></i>${esc(p||'—')} (${fN(pzN(R2.filter(r=>r.c.pez===p&&(r.c.lat!=null||mf.aprox))))})</span>`).join('')}${aprox.length?'<span><i class="ap"></i>Sin posición propia (aprox.)</span>':''}</div></div>`;
   $('#mfPez',v).onchange=e=>{mf.pez=e.target.value;paintMapa()};$('#mfAprox',v).onchange=e=>{mf.aprox=e.target.checked;paintMapa()};
   $$('[data-mf]',v).forEach(b=>b.onclick=()=>{mf[b.dataset.mf]=b.dataset.v;paintMapa()});
+  $$('[data-mpick]',v).forEach(b=>b.onclick=()=>{mapPick=b.dataset.mpick;$$('[data-mpick]',v).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));toast('Toca en el mapa el sitio donde pescasteis',5000);$('#capMap')?.scrollIntoView({behavior:'smooth',block:'center'})});
   if(mapA){try{mapA.remove()}catch(e){}mapA=null}
-  const pts=[...con.map(r=>({r,ll:[r.c.lat,r.c.lon],col:cols.get(r.c.pez)})),...aprox.map(r=>({r,ll:[r.j.lat,r.j.lon],col:'#9aa5ab',ap:1}))];
-  if(!pts.length){$('#capMap',v).innerHTML='<p class="empty" style="padding:40px 12px">No hay capturas con posición con estos filtros.</p>';return}
+  const pts=[...con.map(r=>({r,ll:[r.c.lat,r.c.lon],col:cols.get(r.c.pez)})),...aprox.map(x=>({r:x.r,ll:x.p.ll,col:cols.get(x.r.c.pez),ap:x.p.src}))];
+  if(!pts.length&&!lugNada.length){$('#capMap',v).innerHTML='<p class="empty" style="padding:40px 12px">No hay capturas con posición con estos filtros.</p>';return}
   loadLeaflet().then(()=>{const el=$('#capMap');if(!el||!el.isConnected)return;
     mapA=L.map(el,{zoomControl:true,scrollWheelZoom:false});
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapA);
     const B=[];pts.forEach(({r,ll,col,ap})=>{B.push(ll);const c=r.c,j=r.j,n=c.cantidad;
-      L.circleMarker(ll,{radius:Math.min(14,6+Math.sqrt(n)*2),color:'#fff',weight:2,fillColor:col,fillOpacity:ap?.55:.92}).addTo(mapA)
-       .bindPopup(`<b>${n>1?n+' × ':''}${esc(c.pez||'')}</b>${c.tamano?` · ${esc(c.tamano)}`:''}${c.pesoG?` · ${fP(c.pesoG)}`:''}${c.longitud?` · ${dec(c.longitud)} cm`:''}<br>${esc(fF(j.fecha,{day:'numeric',month:'short',year:'numeric'}))} · ${esc(j.lugar||'')}${c.quien?` · ${esc(c.quien)}`:''}${c.senuelo?`<br>🎣 ${esc(c.senuelo)}`:''}${ap?'<br><i>Posición aproximada (la de la jornada)</i>':''}<br><a href="#" data-goj="${esc(j.id)}">Ver la jornada</a>`)});
-    if(B.length===1)mapA.setView(B[0],15);else mapA.fitBounds(B,{padding:[24,24],maxZoom:16});
+      L.circleMarker(ll,{radius:Math.min(14,6+Math.sqrt(n)*2),color:ap?'#33414a':'#fff',weight:ap?1.5:2,dashArray:ap?'3 3':null,fillColor:col,fillOpacity:ap?.6:.92}).addTo(mapA)
+       .bindPopup(`<b>${n>1?n+' × ':''}${esc(c.pez||'')}</b>${c.tamano?` · ${esc(c.tamano)}`:''}${c.pesoG?` · ${fP(c.pesoG)}`:''}${c.longitud?` · ${dec(c.longitud)} cm`:''}<br>${esc(fF(j.fecha,{day:'numeric',month:'short',year:'numeric'}))} · ${esc(j.lugar||'')}${c.quien?` · ${esc(c.quien)}`:''}${c.senuelo?`<br>🎣 ${esc(c.senuelo)}`:''}${ap?`<br><i>Sin posición propia: se pone en ${esc(ap==='jornada'?'el punto de la jornada':ap)}</i>`:''}<br><a href="#" data-goj="${esc(j.id)}">Ver la jornada</a>`)});
+    if(!B.length)mapA.setView([42.85,-7.9],8);else if(B.length===1)mapA.setView(B[0],15);else mapA.fitBounds(B,{padding:[24,24],maxZoom:16});
+    mapA.on('click',e=>{if(!mapPick)return;const k=mapPick,lat=+e.latlng.lat.toFixed(6),lon=+e.latlng.lng.toFixed(6),L2=J().filter(j=>!j.comp&&j.lat==null&&norm(j.lugar||'')===k);mapPick=null;
+      L2.forEach(j=>put('jornadas',{...j,lat,lon}));toast(L2.length?`📍 Sitio situado en ${L2.length} ${L2.length===1?'jornada':'jornadas'}`:'Esas jornadas son de otro móvil: sitúalas desde el suyo',5000);paintMapa()});
     mapA.on('popupopen',e=>{const a=e.popup.getElement()?.querySelector('[data-goj]');if(a)a.onclick=ev=>{ev.preventDefault();goToJ(a.dataset.goj)}})}).catch(()=>{const el=$('#capMap');if(el)el.innerHTML='<p class="empty" style="padding:40px 12px">Hace falta conexión para cargar el mapa.</p>'})}
 
 /* ---------- v38: viajes sin GPS (km estimados desde casa) ----------
