@@ -329,7 +329,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='48 (1 ene 2027)';   // mismo número que V en sw.js (lqhp-v48): cámbialos juntos
+const VERSION='49 (1 ene 2027)';   // mismo número que V en sw.js (lqhp-v49): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -857,7 +857,8 @@ function cForm(c={},jid){
 function readC(form,base={}){
   const d=Object.fromEntries(new FormData(form)),e={};
   ['quien','pez','tamano','cana'].forEach(k=>{if(!d[k].trim())e[k]='Obligatorio'});if(d.quien&&!QUIENES.includes(d.quien))e.quien='Elige Dani o Jose';
-  if(d.pez&&!pezByName(d.pez)&&d.pez!==base.pez)e.pez='Elige un pez de la lista';if(d.tamano&&!TAM.includes(d.tamano))e.tamano='Elige pequeño, mediano o grande';
+  if(d.pez&&!pezByName(d.pez)&&d.pez!==base.pez)e.pez='Elige un pez de la lista';
+  {const jj=jById(base.jornadaId||st.active),z=zonaDe(jj?.entorno),pz=pezByName(d.pez);if(z&&pz&&!pezZonas(pz).includes(z)&&d.pez!==base.pez)e.pez=`${pz.nombre} no sale en ${z==='Mar'?'agua salada':z==='Río'?'un río':'un embalse'}: elige otro`}if(d.tamano&&!TAM.includes(d.tamano))e.tamano='Elige pequeño, mediano o grande';
   if(!canaById(d.canaId))e.cana='Elige una caña';
   const n=parseInt(d.cantidad);if(!(n>=1))e.cantidad='Mínimo 1';
   const a=(d.tipo==='cebo'?d.cebo:d.senuelo).trim();if(!a)e.arte=d.tipo==='cebo'?'Escribe el cebo':'Escribe el señuelo';
@@ -1542,7 +1543,7 @@ function renderPescar(){
    <p class="storm" id="stormBar" ${st.storm&&Date.now()-st.storm.at<3*3600e3?'':'hidden'}>${esc(st.storm?.msg||'')}</p>
    <div id="trkBar">${trBarHtml(a)}</div></div>
    <div class="card" id="pgCard">${pgCardHtml(a)}</div>
-   <div class="grid2"><div class="card"><h3>Nueva captura</h3>${cForm(draft)}<div class="btns cbtns"><button class="btn ghost" id="cancC" type="button">Cancelar</button><button class="btn pri" id="saveC" type="button">Guardar captura</button></div></div>
+   <div class="grid2"><div class="card"><h3>Nueva captura</h3>${cForm(draft,a.id)}<div class="btns cbtns"><button class="btn ghost" id="cancC" type="button">Cancelar</button><button class="btn pri" id="saveC" type="button">Guardar captura</button></div></div>
    <div class="card"><h3>Capturas de hoy <span class="muted small">· ${tot} piezas</span></h3>${capList(cs,{dup:1})}${tot?'':'<p class="hint">Si no pescáis nada, pulsa «Terminar jornada» igualmente: la salida sin capturas sirve para saber qué condiciones no funcionan.</p>'}</div></div>`;
   const f=$('.cform',v);wire(f);
   $('#saveC').onclick=()=>{keepAlive();const r=readC(f);if(!r)return;if(r.canaId){st.lastCana=r.canaId;saveSt()}r.jornadaId=a.id;r.createdAt=Date.now();put('capturas',r);capSnap(r.id);
@@ -2246,7 +2247,7 @@ function pezSelHtml(val,ent,todos){const cnt=new Map();C().forEach(c=>{const k=n
   const z=todos?null:zonaDe(ent),cur=pezByName(val),L=PZ().filter(p=>(!p.retirado&&(!z||pezZonas(p).includes(z)))||p===cur),nOtros=z?PZ().filter(p=>!p.retirado&&!pezZonas(p).includes(z)).length:0,extra=val&&!cur?`<option value="${esc(val)}" selected>${esc(val)} (no está en Peces)</option>`:'';
   const gs=[...PZ_GRUPOS,...new Set(L.map(p=>p.grupo).filter(g=>!PZ_GRUPOS.includes(g)))];
   return`<div class="pzsel" data-ent="${esc(ent||'')}"${todos?' data-todos="1"':''}><select name="pez"><option value="">${z?`Elige el pez (${z==='Mar'?'de mar':z==='Río'?'de río':'de embalse'})…`:'Elige el pez…'}</option>${extra}${gs.map(g=>{const l=L.filter(p=>(p.grupo||'Mar')===g).sort((a,b)=>(cnt.get(norm(b.nombre))||0)-(cnt.get(norm(a.nombre))||0)||a.nombre.localeCompare(b.nombre,'es'));
-    return l.length?`<optgroup label="${esc(z&&gs.length>1?({Mar:'De mar',Río:'De río',Embalse:'De embalse'})[z]:g)}">${l.map(p=>`<option value="${esc(p.nombre)}"${cur===p?' selected':''}>${esc(p.nombre)}${cnt.get(norm(p.nombre))?` (${cnt.get(norm(p.nombre))})`:''}</option>`).join('')}</optgroup>`:''}).join('')}${nOtros?`<option value="__todos">— Ver también los otros ${nOtros} peces —</option>`:''}</select>
+    return l.length?`<optgroup label="${esc(z&&gs.length>1?({Mar:'De mar',Río:'De río',Embalse:'De embalse'})[z]:g)}">${l.map(p=>`<option value="${esc(p.nombre)}"${cur===p?' selected':''}>${esc(p.nombre)}${cnt.get(norm(p.nombre))?` (${cnt.get(norm(p.nombre))})`:''}</option>`).join('')}</optgroup>`:''}).join('')}</select>
    <button type="button" class="btn ghost" data-pznew title="Añadir un pez nuevo al maestro">＋ Nuevo</button></div><div class="pzinfo">${pezInfoHtml(cur)}</div>`}
 function pezInfoHtml(p,lenCm,pesoG){if(!p)return'';const t=tallaTxt(p),bL=p.talla!=null&&lenCm!=null?lenCm<p.talla:null,bP=p.pesoMin!=null&&pesoG!=null?pesoG<p.pesoMin:null;
   const bajo=p.oMin?(bL!==null||bP!==null)&&bL!==false&&bP!==false:!!(bL||bP);

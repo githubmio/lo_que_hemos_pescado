@@ -287,3 +287,8 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 
 - **Jornadas del mismo día y lugar** se agrupan solas en una: se queda la primera (por momento y hora), recibe todas las capturas y completa sus datos con los de las otras (tipos de pesca, quién fue, notas, horas, momentos, viaje, previsión). Las otras se borran (`mergedInto`). Antes se guarda una copia en el móvil (`lqhp.merge48`). Al empezar otra vez el mismo día en el mismo sitio, se sigue en la jornada que ya había.
 - **Peces según el lugar**: al apuntar una captura solo salen los peces del tipo de lugar de la jornada: de mar (playa, espigón, rocas, puerto, embarcación, mar), de río o de embalse. Por defecto, en embalse: black bass, black bass mini, carpa y trucha; en río: trucha, bordallo/escalo, pez común de río y anguila. Se cambia en Maestros › Peces › «Dónde sale» (Mar, Río, Embalse). Al final del desplegable, «Ver también los otros peces».
+
+## Arreglo: peces según el lugar también en la captura nueva (versión 49)
+
+- La captura nueva no sabía de qué jornada era y mostraba todos los peces: ahora se filtran por el tipo de lugar (agua salada: mar; agua dulce: río o embalse).
+- Se quita «Ver también los otros peces» y, al guardar, no se deja apuntar un pez de agua dulce en agua salada ni al revés (salvo que la captura ya lo tuviera).
