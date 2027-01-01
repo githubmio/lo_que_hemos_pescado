@@ -297,3 +297,7 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 
 - Al apuntar una captura (y en Revisión), encima del desplegable de peces: **🔎 Buscar pez** (por el principio del nombre, de cualquier palabra o por iniciales: «lu» → Lubina, «bb» → Black bass) y orden **Más pescados** o **A-Z** (se recuerda). Si la búsqueda deja un solo pez, se elige solo.
 - Lo mismo en Maestros › Peces.
+
+## Elegir el pez en una ventana con buscador (versión 51)
+
+- El pez vuelve a ser un campo tipo desplegable («Elige el pez de mar… ▾»). Al tocarlo se abre una ventana con el buscador arriba (letras o iniciales), el orden **Más pescados / A-Z** y la lista con foto, talla y piezas. Al tocar un pez se elige y se cierra. Abajo, «＋ Añadir un pez nuevo».

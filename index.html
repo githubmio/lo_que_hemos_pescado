@@ -292,6 +292,23 @@ nav.tabs .nb:empty{display:none}
 .pk-in b{font-size:18px;color:#555}.pk-km{font-size:28px;font-weight:800;color:#4a4a4a;margin:10px 0}.pk-h{font-size:14px;line-height:1.5;color:#3a3a3a}
 .pk-ring{width:64px;height:64px;margin:18px auto 0;border-radius:50%;border:3px solid #222;position:relative;overflow:hidden}
 .pk-ring i{position:absolute;inset:0;background:#2b2b2b;transform:scaleY(0);transform-origin:bottom}.pk-ring.on i{transform:scaleY(1);transition:transform 2s linear}
+.pz-btn{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font:inherit;font-size:16px;font-weight:700;padding:12px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+.pz-btn .pz-bt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pz-btn small{font-weight:600;color:var(--mut)}.pz-btn i{font-style:normal;color:var(--mut)}
+.field.err .pz-btn,.err .pz-btn{border-color:#C0392B}
+.pzpick{position:fixed;inset:0;z-index:9000;background:rgba(10,22,32,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.pzpick{align-items:center}}
+.pzp-card{background:var(--card);width:100%;max-width:520px;height:min(86vh,680px);display:flex;flex-direction:column;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:askIn .22s ease-out}
+@media(min-width:700px){.pzp-card{border-radius:22px}}
+.pzp-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}.pzp-hd h3{margin:0;font-size:20px}.pzp-hd small{font-size:14px;color:var(--mut);font-weight:600}
+.pzp-tools{display:flex;flex-direction:column;gap:8px;padding:4px 16px 10px;border-bottom:1px solid var(--line)}
+.pzp-q{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}.pzp-q:focus{outline:none;border-color:var(--sea);background:var(--card)}
+.pzp-list{overflow:auto;padding:6px 10px;flex:1}
+.pzp-it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;padding:8px 8px;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}
+.pzp-it:hover,.pzp-it:focus-visible{background:var(--bg)}.pzp-it.on{background:color-mix(in srgb,var(--sea) 12%,transparent)}
+.pzp-it img,.pzp-ic{width:56px;height:42px;border-radius:8px;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--bg);font-size:22px}
+.pzp-b{flex:1;min-width:0;display:flex;flex-direction:column}.pzp-b b{font-size:17px}.pzp-b small{color:var(--mut);font-size:12px}
+.pzp-n{flex:none;text-align:right;font-weight:800;font-size:17px;display:flex;flex-direction:column;align-items:flex-end}.pzp-n small{font-size:11px;font-weight:600;color:var(--mut)}
+.pzp-ft{padding:8px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -329,7 +346,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='50 (1 ene 2027)';   // mismo número que V en sw.js (lqhp-v50): cámbialos juntos
+const VERSION='51 (1 ene 2027)';   // mismo número que V en sw.js (lqhp-v51): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -2253,10 +2270,36 @@ function pezOptsHtml(val,ent,q){const cnt=pezCnt(),z=zonaDe(ent),cur=pezByName(v
   const extra=val&&!cur?`<option value="${esc(val)}" selected>${esc(val)} (no está en Peces)</option>`:'';
   const ph=q?(L.length?`${L.length} ${L.length===1?'pez':'peces'} con «${esc(q)}»…`:`Ningún pez con «${esc(q)}»`):z?`Elige el pez (${z==='Mar'?'de mar':z==='Río'?'de río':'de embalse'})…`:'Elige el pez…';
   return`<option value="">${ph}</option>${extra}${L.map(({p,n})=>`<option value="${esc(p.nombre)}"${cur===p?' selected':''}>${esc(p.nombre)}${n?` (${n})`:''}</option>`).join('')}`}
-function pezSelHtml(val,ent){const cur=pezByName(val),o=st.pezOrden||'n';
-  return`<div class="pzsel" data-ent="${esc(ent||'')}"><div class="pz-tools"><input type="search" class="pz-q" placeholder="🔎 Buscar pez" autocomplete="off" autocapitalize="off" enterkeyhint="done" aria-label="Buscar pez">
-     <div class="pz-ord" role="group" aria-label="Ordenar"><button type="button" class="chip s" data-pzord="n" aria-pressed="${o==='n'}" title="Los más pescados primero">Más pescados</button><button type="button" class="chip s" data-pzord="a" aria-pressed="${o==='a'}" title="Por orden alfabético">A-Z</button></div></div>
-   <div class="pz-row"><select name="pez">${pezOptsHtml(val,ent,'')}</select><button type="button" class="btn ghost" data-pznew title="Añadir un pez nuevo al maestro">＋ Nuevo</button></div></div><div class="pzinfo">${pezInfoHtml(cur)}</div>`}
+/* v51: el pez se elige en un desplegable como antes; al tocarlo se abre una ventana con buscador y orden arriba */
+function pezSelHtml(val,ent){const cur=pezByName(val),n=cur?pezCnt().get(norm(cur.nombre))||0:0,z=zonaDe(ent);
+  return`<div class="pzsel" data-ent="${esc(ent||'')}"><select name="pez" hidden tabindex="-1" aria-hidden="true">${pezOptsHtml(val,ent,'')}</select>
+   <div class="pz-row"><button type="button" class="pz-btn" data-pzpick aria-haspopup="dialog"><span class="pz-bt">${cur?`${esc(cur.nombre)}${n?` <small>(${n})</small>`:''}`:val?esc(val):`<span class="muted">Elige el pez${z?` ${z==='Mar'?'de mar':z==='Río'?'de río':'de embalse'}`:''}…</span>`}</span><i aria-hidden="true">▾</i></button>
+   <button type="button" class="btn ghost" data-pznew title="Añadir un pez nuevo al maestro">＋ Nuevo</button></div></div><div class="pzinfo">${pezInfoHtml(cur)}</div>`}
+function pzBtnUpd(box){const sel=$('select[name=pez]',box),v=sel.value,cur=pezByName(v),n=cur?pezCnt().get(norm(cur.nombre))||0:0,z=zonaDe(box.dataset.ent);
+  $('.pz-bt',box).innerHTML=cur?`${esc(cur.nombre)}${n?` <small>(${n})</small>`:''}`:v?esc(v):`<span class="muted">Elige el pez${z?` ${z==='Mar'?'de mar':z==='Río'?'de río':'de embalse'}`:''}…</span>`}
+function pezSet(box,v){const sel=$('select[name=pez]',box);sel.innerHTML=pezOptsHtml(v,box.dataset.ent,'');sel.value=v;pzBtnUpd(box);clearErr(sel);pezInfoUpd(sel.closest('form'));sel.dispatchEvent(new Event('input',{bubbles:true}))}
+/** Ventana para elegir el pez: buscador y orden arriba, la lista debajo */
+function pezPicker(box){const ent=box.dataset.ent,z=zonaDe(ent),cur=$('select[name=pez]',box).value;let q='';
+  const ov=document.createElement('div');ov.className='pzpick';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML=`<div class="pzp-card"><div class="pzp-hd"><h3>Elige el pez${z?` <small>${z==='Mar'?'de mar':z==='Río'?'de río':'de embalse'}</small>`:''}</h3><button class="ib" type="button" data-pzx aria-label="Cerrar">✕</button></div>
+    <div class="pzp-tools"><input type="search" class="pzp-q" placeholder="🔎 Escribe unas letras: «lu», «bb»…" autocomplete="off" autocapitalize="off" enterkeyhint="search">
+      <div class="pz-ord"><button type="button" class="chip s" data-o="n">Más pescados</button><button type="button" class="chip s" data-o="a">A-Z</button></div></div>
+    <div class="pzp-list"></div><div class="pzp-ft"><button type="button" class="btn ghost wide" data-pzpnew>＋ Añadir un pez nuevo</button></div></div>`;
+  document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const close=()=>{ov.remove();if(!bg.classList.contains('on'))document.body.style.overflow=''};
+  const paint=()=>{const cnt=pezCnt(),o=st.pezOrden||'n';$$('[data-o]',ov).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o===o)));
+    const L=PZ().filter(p=>!p.retirado&&(!z||pezZonas(p).includes(z))).map(p=>({p,m:pezMatch(p.nombre,q),n:cnt.get(norm(p.nombre))||0})).filter(x=>x.m)
+      .sort((a,b)=>(q?b.m-a.m:0)||(o==='n'?b.n-a.n:0)||a.p.nombre.localeCompare(b.p.nombre,'es'));
+    $('.pzp-list',ov).innerHTML=L.length?L.map(({p,n})=>`<button type="button" class="pzp-it${p.nombre===cur?' on':''}" data-v="${esc(p.nombre)}">${p.foto?`<img src="${p.foto}" alt="">`:'<span class="pzp-ic">🐟</span>'}<span class="pzp-b"><b>${esc(p.nombre)}</b><small>${esc(tallaTxt(p)||'sin talla mínima')}</small></span><span class="pzp-n">${n?`${fN(n)}<small>piezas</small>`:''}</span></button>`).join('')
+      :`<p class="empty">Ningún pez${z?` ${z==='Mar'?'de mar':z==='Río'?'de río':'de embalse'}`:''} empieza por «${esc(q)}».</p>`};
+  paint();
+  const inp=$('.pzp-q',ov);inp.oninput=()=>{q=inp.value;paint()};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const f=$('.pzp-it',ov);if(f)f.click()}};
+  $$('[data-o]',ov).forEach(b=>b.onclick=()=>{st.pezOrden=b.dataset.o;saveSt();paint()});
+  $('.pzp-list',ov).onclick=e=>{const it=e.target.closest('.pzp-it');if(!it)return;pezSet(box,it.dataset.v);close()};
+  $('[data-pzx]',ov).onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  $('[data-pzpnew]',ov).onclick=()=>{close();$('[data-pznew]',box)?.click()};
+  setTimeout(()=>inp.focus({preventScroll:true}),60)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pzpick]');if(!b)return;e.preventDefault();pezPicker(b.closest('.pzsel'))});
 function pezRefill(box,keepVal){const sel=$('select[name=pez]',box),q=$('.pz-q',box)?.value||'';let v=keepVal??sel.value;if(keepVal==null&&q&&v&&!pezMatch(v,q))v='';sel.innerHTML=pezOptsHtml(v,box.dataset.ent,q);
   // si el filtro deja un solo pez, se elige solo
   const ops=[...sel.options].filter(o=>o.value);if(q&&ops.length===1&&sel.value!==ops[0].value){sel.value=ops[0].value;clearErr(sel);pezInfoUpd(sel.closest('form'))}}
@@ -2271,7 +2314,7 @@ function pezInfoUpd(f){const box=f&&$('.pzinfo',f);if(!box)return;const p=pezByN
   const g=w==null||isNaN(w)?null:($('[name=unit]',f)?.value==='kg'||/[.,]/.test($('[name=peso]',f).value)?w*1000:w);box.innerHTML=pezInfoHtml(p,L==null||isNaN(L)?null:L,g)}
 document.addEventListener('input',e=>{if(e.target.name==='longitud'||e.target.name==='peso')pezInfoUpd(e.target.closest('form'))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pznew]');if(!b)return;e.preventDefault();const box=b.closest('.pzsel');
-  pezEdit({zonas:zonaDe(box.dataset.ent)?[zonaDe(box.dataset.ent)]:null},rec=>{const q=$('.pz-q',box);if(q)q.value='';pezRefill(box,rec.nombre);$('select[name=pez]',box).value=rec.nombre;clearErr(box);pezInfoUpd(box.closest('form'))})});
+  pezEdit({zonas:zonaDe(box.dataset.ent)?[zonaDe(box.dataset.ent)]:null},rec=>{pezSet(box,rec.nombre)})});
 document.addEventListener('change',e=>{if(e.target.matches('.pzsel select')){const sel=e.target,box=sel.closest('.pzsel');
   clearErr(sel);pezInfoUpd(sel.closest('form'))}});
 function pezEdit(p={},onSaved){let foto=p.foto||null;const s=ovOpen(p.id?'Editar pez':'Nuevo pez',`<form class="senf" novalidate>
