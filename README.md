@@ -278,3 +278,7 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 - **Análisis › Mapa**: las capturas sin posición propia (las antiguas) se ven por defecto en el punto de su jornada o, si no lo tiene, en el de otras jornadas del mismo sitio, en los lugares y pesqueros guardados en Pesca Galicia o en el pueblo (aproximado). Se distinguen con borde discontinuo. Los sitios sin ninguna posición se pueden «Situar» tocando el mapa: se guarda en sus jornadas.
 - **Revisión**: una jornada sigue pendiente hasta que se marque quién fue (Solo Jose, Jose y Dani, Solo Dani), aunque se haya dado por revisada.
 - **Modo bolsillo** (🌙 en la barra del recorrido): el navegador no deja grabar el GPS con la pantalla bloqueada, así que este modo deja la pantalla encendida en negro, ignora los toques y sigue grabando. Para salir, mantener pulsado 2 segundos.
+
+## Arreglo: pantalla en blanco (versión 47)
+
+- En la v46 un comentario dejó sin efecto parte de la función que cuenta lo que falta por revisar (`faltan`), y con datos reales la pantalla de Pescar, Jornadas y Revisión se quedaba en blanco. Corregido y probado con datos reales.
