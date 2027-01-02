@@ -309,6 +309,9 @@ nav.tabs .nb:empty{display:none}
 .pzp-b{flex:1;min-width:0;display:flex;flex-direction:column}.pzp-b b{font-size:17px}.pzp-b small{color:var(--mut);font-size:12px}
 .pzp-n{flex:none;text-align:right;font-weight:800;font-size:17px;display:flex;flex-direction:column;align-items:flex-end}.pzp-n small{font-size:11px;font-weight:600;color:var(--mut)}
 .pzp-ft{padding:8px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+[data-perd][hidden]{display:none!important}
+.sen-lost{display:block;font-size:12px;font-weight:700;color:#C0392B;margin-top:2px}
+.ci-perd{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:8px 10px}.ci-perd summary{cursor:pointer}
 </style>
 </head>
 <body>
@@ -346,7 +349,7 @@ nav.tabs .nb:empty{display:none}
 const SEED = /*__SEED__*/null;   // desde la versión 17 los datos NO van en la página: se publican cifrados en datos.json
 /** Registros que iban dentro de la página hasta la versión 16: quien no tenga permiso para ver lo pescado los pierde */
 const OLD_SEED_IDS=["j001","j002","j003","j004","j005","j006","j007","j008","j009","j010","j011","j012","j013","j014","j015","j016","j017","j018","j019","j020","j021","j022","j023","j024","j025","j026","j027","j028","j029","j030","j031","j032","j033","j034","j035","j036","j037","j038","j039","j040","j041","j042","j043","j044","j045","j046","j047","j048","j049","j050","j051","c001","c002","c003","c004","c005","c006","c007","c008","c009","c010","c011","c012","c013","c014","c015","c016","c017","c018","c019","c020","c021","c022","c023","c024","c025","c026","c027","c028","c029","c030","c031","c032","c033","c034","c035","c036","c037","c038","c039","c040","c041","c042","c043","c044","c045","c046","c047","c048","c049","c050","c051","c052","c053","c054","c055","c056","c057","c058","c059","c060","c061","c062","c063","c064","c065","c066","c067","c068","c069","c070","c071","c072","c073","c074","c075","c076","c077","c078","c079","c080","c081","c082","c083","c084","c085","c086","c087","c088","c089","c090","c091","c092","c093","c094","c095","c096","c097","c098","c099","c100","c101","c102","c103","c104","c105","c106","c107","c108","c109","c110","c111","c112","c113","c114","c115","c116","c117","c118","c119","c120","c121","c122","c123","c124","c125","c126","c127","c128","c129","c130","c131","c132","c133","c134","c135","c136","c137","c138","c139","c140","c141"];
-const VERSION='51 (1 ene 2027)';   // mismo número que V en sw.js (lqhp-v51): cámbialos juntos
+const VERSION='52 (2 ene 2027)';   // mismo número que V en sw.js (lqhp-v52): cámbialos juntos
 const K='lqhp.v1', KS='lqhp.settings', KT='lqhp.tok';
 const MOMENTOS=['Amanecer','Mañana','Mediodía','Tarde','Anochecer','Noche'];
 const MOMENTOS_OLD={'Media mañana':'Mañana','Media tarde':'Tarde','Noche 1ª parte':'Noche','Noche 2ª parte':'Noche'};   // conversión de los datos antiguos
@@ -1146,15 +1149,18 @@ function cierreSheet(j,{titulo='Cerrar este sitio'}={}){return new Promise(res=>
   const s=openSheet(esc(titulo),`<p style="margin-top:0"><b>¿Qué tipos de pesca habéis hecho${j.lugar?` en ${esc(j.lugar)}`:''}?</b><br><span class="small muted">Marca todos los que probasteis, también los que no dieron nada. Es obligatorio.</span></p>
    <div class="chips" data-name="cierreTipos" data-multi="1"><input type="hidden" value="${esc(sel.join('|'))}">${ops.map(v=>`<button type="button" class="chip" aria-pressed="${sel.includes(v)}" data-v="${esc(v)}"><span>${esc(v)}</span></button>`).join('')}</div>
    <p class="ci-err small" id="ciErr" hidden>Elige al menos un tipo de pesca.</p>
-   ${(()=>{const L=S().filter(l=>!l.retirado);if(!L.length)return'';const usados=new Set([...(j.senuelos||[]),...C().filter(c=>c.jornadaId===j.id&&c.senueloId).map(c=>c.senueloId)]);
+   ${(()=>{const L=S().filter(senActivo);if(!L.length)return'';const usados=new Set([...(j.senuelos||[]),...C().filter(c=>c.jornadaId===j.id&&c.senueloId).map(c=>c.senueloId)]);
      return`<p style="margin:14px 0 6px"><b>¿Qué señuelos usaste?</b> <span class="small muted">Opcional: también los que no dieron nada.</span></p>
-     <div class="chips sen-chips" data-name="cierreSen" data-multi="1" data-opt="1"><input type="hidden" value="${esc([...usados].filter(id=>senById(id)).join('|'))}">${L.sort((a,b)=>usados.has(b.id)-usados.has(a.id)||a.nombre.localeCompare(b.nombre,'es')).map(l=>`<button type="button" class="chip" aria-pressed="${usados.has(l.id)}" data-v="${esc(l.id)}">${senImg(l,'chip-img')}<span>${esc(l.nombre)}</span></button>`).join('')}</div>`})()}
+     <div class="chips sen-chips" data-name="cierreSen" data-multi="1" data-opt="1"><input type="hidden" value="${esc([...usados].filter(id=>senById(id)).join('|'))}">${L.sort((a,b)=>usados.has(b.id)-usados.has(a.id)||a.nombre.localeCompare(b.nombre,'es')).map(l=>`<button type="button" class="chip" aria-pressed="${usados.has(l.id)}" data-v="${esc(l.id)}">${senImg(l,'chip-img')}<span>${esc(l.nombre)}</span></button>`).join('')}</div>
+     <details class="ci-perd"><summary><b>¿Se perdió algún señuelo?</b> <span class="small muted">Toca para marcarlo</span></summary>
+     <div class="chips sen-chips" data-name="cierrePerd" data-multi="1" data-opt="1"><input type="hidden" value="">${L.map(l=>`<button type="button" class="chip" aria-pressed="false" data-v="${esc(l.id)}">${senImg(l,'chip-img')}<span>${esc(l.nombre)}</span></button>`).join('')}</div>
+     <p class="hint">Queda guardado como perdido (con la fecha y el sitio) y deja de salir para elegir; sus estadísticas se conservan.</p></details>`})()}
    <label class="mini" style="margin-top:14px">Notas: ¿por qué crees que se pescó o no se pescó?<textarea id="ciNotas" rows="3" placeholder="Ej.: hubo temporal fuerte hace 3 días y el agua seguía tomada y removida">${esc(j.notas||'')}</textarea></label>
    <p class="hint">Opcional. En el Análisis se buscan temas como temporal, agua tomada, algas, lluvia, viento, gente o picadas sin clavar.</p>
    <div class="btns"><button class="btn ghost" data-close type="button">Cancelar</button><button class="btn pri" id="ciOk" type="button">Guardar y cerrar</button></div>`,'cierre');
   $('#ciOk',s).onclick=()=>{const v=$('[data-name="cierreTipos"] input',s).value.split('|').filter(Boolean);
     if(!v.length){$('#ciErr',s).hidden=false;return}
-    const sv=$('[data-name="cierreSen"] input',s);done=true;closeSheet();res({tipos:ops.filter(t=>v.includes(t)),notas:$('#ciNotas',s).value.trim()||null,sen:sv?sv.value.split('|').filter(Boolean):(j.senuelos||null)})};
+    const sv=$('[data-name="cierreSen"] input',s),pv=$('[data-name="cierrePerd"] input',s);senPerder(pv?pv.value.split('|').filter(Boolean):[],j);done=true;closeSheet();res({tipos:ops.filter(t=>v.includes(t)),notas:$('#ciNotas',s).value.trim()||null,sen:sv?sv.value.split('|').filter(Boolean):(j.senuelos||null)})};
   const obs=new MutationObserver(()=>{if(!bg.classList.contains('on')){obs.disconnect();if(!done)res(null)}});obs.observe(bg,{attributes:true,attributeFilter:['class']});
 })}
 
@@ -1964,6 +1970,10 @@ function bindGoj(el){$$('[data-goj]',el).forEach(b=>b.onclick=e=>{e.stopPropagat
    (jornada.senuelos), aunque no pescaran: así se sabe cuáles rinden de verdad. */
 const SEN_TIPOS=['Minnow','Vinilo','Paseante (stickbait)','Popper','Jig / metálico','Cucharilla','Jibionera (eging)','Potera','Crankbait','Spinnerbait','Pez de plomo','Mosca','Otro'];
 const S=()=>(db.senuelos||[]).filter(x=>!x.deleted);
+/* v52: un señuelo puede estar en uso, perdido (con fecha y sitio) o retirado; los dos últimos no salen para elegir */
+const senActivo=l=>!l.retirado&&!l.perdido;
+function senPerder(ids,j){const now=Date.now();(ids||[]).forEach(id=>{const l=senById(id);if(l&&!l.perdido)put('senuelos',{...l,perdido:{fecha:j?.fecha||today(),lugar:j?.lugar||null,jornadaId:j?.id||null},updatedAt:now})});
+  if(ids?.length)toast(`❌ ${ids.length===1?'Señuelo marcado como perdido':ids.length+' señuelos marcados como perdidos'}: ya no saldrá para elegir`,5000)}
 const senById=id=>id&&(db.senuelos||[]).find(x=>x.id===id&&!x.deleted)||null;
 const senTxt=l=>[l.tipo,l.tamCm!=null&&`${dec(l.tamCm)} cm`,l.pesoG!=null&&`${dec(l.pesoG)} g`,l.color].filter(Boolean).join(' · ');
 const senImg=(l,cls='lth')=>l?.foto?`<img class="${cls}" src="${l.foto}" alt="" loading="lazy">`:`<span class="${cls} noimg" aria-hidden="true">🎣</span>`;
@@ -2002,15 +2012,17 @@ function senEdit(l={},onSaved){
    <div class="row3">${field('tamCm','Tamaño (cm)',`<input type="text" name="tamCm" inputmode="decimal" value="${esc(dec(l.tamCm))}">`,{opt:1})}${field('pesoG','Peso (g)',`<input type="text" name="pesoG" inputmode="decimal" value="${esc(dec(l.pesoG))}">`,{opt:1})}${field('color','Color',`<input type="text" name="color" value="${esc(l.color||'')}" placeholder="Sardina, blanco…">`,{opt:1})}</div>
    ${field('marca','Marca',`<input type="text" name="marca" value="${esc(l.marca||'')}" placeholder="Rapala, Xorus, DUO…">`,{opt:1})}
    ${field('notas','Notas',`<textarea name="notas" placeholder="Cómo nada, para qué lo usas…">${esc(l.notas||'')}</textarea>`,{opt:1})}
-   ${l.id?`<label class="trk-chk"><input type="checkbox" name="retirado" ${l.retirado?'checked':''}><span><b>Retirado</b> (perdido o ya no lo usas): deja de salir para elegir, pero conserva sus estadísticas.</span></label>`:''}
+   ${l.id?`${field('estado','Estado',chips('estado',['En uso','Perdido','Retirado'],l.perdido?'Perdido':l.retirado?'Retirado':'En uso'),{hint:'Perdido o retirado: deja de salir para elegir, pero conserva sus estadísticas.'})}
+   <div class="row" data-perd ${l.perdido?'':'hidden'}>${field('perdFecha','Se perdió el',`<input type="date" name="perdFecha" value="${esc(l.perdido?.fecha||today())}" max="${today()}">`,{opt:1})}${field('perdLugar','Dónde',`<input type="text" name="perdLugar" value="${esc(l.perdido?.lugar||'')}" placeholder="Ej.: Ribadeo, enganchado en rocas">`,{opt:1})}</div>`:''}
    ${old?`<p class="hint">Hay ${old} ${old===1?'captura antigua':'capturas antiguas'} con «${esc(l.nombre)}» escrito a mano: se vinculan a este señuelo al guardar.</p>`:''}
    <div class="btns">${l.id?'<button class="btn ghost danger" type="button" id="senDel">Borrar</button>':''}<button class="btn ghost" type="button" data-ovclose>Cancelar</button><button class="btn pri" type="button" id="senOk">Guardar</button></div></form>`,'senov');
+  s.addEventListener('click',e=>{if(e.target.closest('[data-name=estado]'))setTimeout(()=>{const pd=$('[data-perd]',s),ch=$('[data-name=estado] .chip[aria-pressed=true]',s);if(pd)pd.hidden=(ch?.dataset.v||$('[name=estado]',s)?.value)!=='Perdido'},40)},true);
   const f=$('form',s),paintPh=()=>{$('.senph',s).innerHTML=foto?`<img src="${foto}" alt="">`:'<span>📷</span>'};
   $('#senFile',s).onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{foto=await fotoDe(fl);paintPh()}catch(x){toast('No se pudo leer la foto')}};
   const nf=$('#senNoFoto',s);if(nf)nf.onclick=()=>{foto=null;paintPh()};
   $('#senOk',s).onclick=()=>{const d=Object.fromEntries(new FormData(f)),e={};if(!d.nombre.trim())e.nombre='Obligatorio';if(!d.tipo)e.tipo='Elige el tipo';
     const tc=num(d.tamCm),pg=num(d.pesoG);if(tc!=null&&(isNaN(tc)||tc<=0))e.tamCm='Número';if(pg!=null&&(isNaN(pg)||pg<=0))e.pesoG='Número';if(!setErr(f,e))return;
-    const rec={...l,id:l.id||uid('s'),nombre:d.nombre.trim(),tipo:d.tipo,tamCm:tc,pesoG:pg,color:d.color.trim()||null,marca:d.marca.trim()||null,notas:d.notas.trim()||null,foto,retirado:!!d.retirado||null};
+    const rec={...l,id:l.id||uid('s'),nombre:d.nombre.trim(),tipo:d.tipo,tamCm:tc,pesoG:pg,color:d.color.trim()||null,marca:d.marca.trim()||null,notas:d.notas.trim()||null,foto,retirado:d.estado==='Retirado'||null,perdido:d.estado==='Perdido'?{fecha:d.perdFecha||today(),lugar:(d.perdLugar||'').trim()||null,jornadaId:l.perdido?.jornadaId||null}:null};
     db.senuelos=db.senuelos||[];put('senuelos',rec);
     // capturas antiguas con el mismo nombre escrito a mano
     const ant=C().filter(c=>!c.senueloId&&c.senuelo&&norm(c.senuelo)===norm(rec.nombre));ant.forEach(c=>put('capturas',{...c,senueloId:rec.id}));
@@ -2020,7 +2032,7 @@ function senEdit(l={},onSaved){
     put('senuelos',{...l,deleted:true});ovClose();if(cur==='senuelos')render();toast('Señuelo borrado')}}
 
 /** Selector de señuelos (con foto) para una captura */
-function senPick(form){const L=S().filter(l=>!l.retirado),uso=new Map();C().forEach(c=>c.senueloId&&uso.set(c.senueloId,(uso.get(c.senueloId)||0)+c.cantidad));
+function senPick(form){const L=S().filter(senActivo),uso=new Map();C().forEach(c=>c.senueloId&&uso.set(c.senueloId,(uso.get(c.senueloId)||0)+c.cantidad));
   const body=()=>{const q=norm($('#spq',s)?.value||''),M=L.filter(l=>!q||norm([l.nombre,l.tipo,l.color,l.marca].join(' ')).includes(q));
     return M.length?SEN_TIPOS.filter(t=>M.some(l=>l.tipo===t)).map(t=>`<h4 class="sp-t">${esc(t)}</h4><div class="sp-g">${M.filter(l=>l.tipo===t).sort((a,b)=>(uso.get(b.id)||0)-(uso.get(a.id)||0)||a.nombre.localeCompare(b.nombre,'es')).map(l=>`<button type="button" class="sp-i" data-sid="${esc(l.id)}">${senImg(l,'sp-img')}<b>${esc(l.nombre)}</b><small>${esc(senTxt(l).replace(l.tipo,'').replace(/^ · /,''))}${uso.get(l.id)?` · ${uso.get(l.id)} piezas`:''}</small></button>`).join('')}</div>`).join('')
       :`<p class="empty">${L.length?'Ninguno coincide.':'Aún no tienes señuelos guardados.'}</p>`};
@@ -2034,7 +2046,7 @@ function senSet(form,id){const l=senById(id),h=$('[name=senueloId]',form),t=$('[
 function lselHtml(id){const l=senById(id);
   if(l)return`<div class="lsel-on">${senImg(l,'lsel-img')}<div><b>${esc(l.nombre)}</b><small>${esc(senTxt(l))}</small></div><button type="button" class="btn ghost sm" data-lpick>Cambiar</button><button type="button" class="ib" data-lclr aria-label="Quitar">✕</button></div>`;
   const uso=new Map();C().forEach(c=>c.senueloId&&uso.set(c.senueloId,(uso.get(c.senueloId)||0)+1));
-  const top=S().filter(x=>!x.retirado).sort((a,b)=>(uso.get(b.id)||0)-(uso.get(a.id)||0)||(b.updatedAt||0)-(a.updatedAt||0)).slice(0,8);
+  const top=S().filter(senActivo).sort((a,b)=>(uso.get(b.id)||0)-(uso.get(a.id)||0)||(b.updatedAt||0)-(a.updatedAt||0)).slice(0,8);
   return`<div class="lsel-q">${top.map(x=>`<button type="button" class="lq" data-lq="${esc(x.id)}" title="${esc(x.nombre)}">${senImg(x,'lq-img')}<span>${esc(x.nombre)}</span></button>`).join('')}<button type="button" class="lq lq-all" data-lpick><span class="lq-img noimg">📷</span><span>${S().length?'Mis señuelos':'Añadir mis señuelos'}</span></button></div>`}
 document.addEventListener('click',e=>{const f=e.target.closest('form.cform');if(!f)return;
   if(e.target.closest('[data-lpick]')){e.preventDefault();senPick(f)}
@@ -2044,21 +2056,22 @@ document.addEventListener('input',e=>{if(e.target.name!=='senuelo')return;const 
   const l=senById(h.value);if(!l||e.target.value.trim()!==l.nombre){h.value='';const box=$('.lsel',f);if(box)box.innerHTML=lselHtml(null)}});
 
 /** Pantalla «Señuelos»: mantenimiento con foto y lo que ha pescado cada uno */
-let senQ='',senT='',senRet=false;
+let senQ='',senT='',senRet=false,senVer='';
 function renderSenuelos(){const v=$('#mantB'),all=S(),uso=senUso(J(),rowsAll());
   if(!$('#senq',v)){v.innerHTML=`<div class="sen-hd"><h3 style="margin:0">Mis señuelos</h3><button class="btn pri" type="button" id="senAdd">➕ Añadir</button></div>
     <p class="small muted" style="margin:4px 0 10px">Guarda cada señuelo con su foto. Al apuntar una captura lo eliges tocando su foto, y al cerrar cada sitio marcas los que usaste: así sabrás cuáles dan mejor resultado (Análisis › Cómo y dónde).</p>
     <input type="search" id="senq" placeholder="Buscar: nombre, color, marca…" autocomplete="off"><div class="scrollx" id="senf" style="margin:10px 0"></div><div id="senl"></div>`;
     $('#senAdd',v).onclick=()=>senEdit({});$('#senq',v).oninput=e=>{senQ=e.target.value;renderSenuelos()}}
   $('#senf',v).innerHTML=['',...SEN_TIPOS.filter(t=>all.some(l=>l.tipo===t))].map(t=>`<button type="button" class="chip s" aria-pressed="${senT===t}" data-t="${esc(t)}">${t?esc(t):'Todos'} <small>${t?all.filter(l=>l.tipo===t).length:all.length}</small></button>`).join('')+
-    (all.some(l=>l.retirado)?`<button type="button" class="chip s" aria-pressed="${senRet}" data-ret>Retirados</button>`:'');
-  $$('#senf [data-t]',v).forEach(b=>b.onclick=()=>{senT=b.dataset.t;renderSenuelos()});const rb=$('#senf [data-ret]',v);if(rb)rb.onclick=()=>{senRet=!senRet;renderSenuelos()};
-  const q=norm(senQ),L=all.filter(l=>(!senT||l.tipo===senT)&&(!q||norm([l.nombre,l.tipo,l.color,l.marca,l.notas].join(' ')).includes(q))&&(senRet?l.retirado:!l.retirado))
+    (all.some(l=>l.perdido)?`<button type="button" class="chip s" aria-pressed="${senVer==='perd'}" data-ver="perd">❌ Perdidos <small>${all.filter(l=>l.perdido).length}</small></button>`:'')+
+    (all.some(l=>l.retirado&&!l.perdido)?`<button type="button" class="chip s" aria-pressed="${senVer==='ret'}" data-ver="ret">Retirados <small>${all.filter(l=>l.retirado&&!l.perdido).length}</small></button>`:'');
+  $$('#senf [data-t]',v).forEach(b=>b.onclick=()=>{senT=b.dataset.t;renderSenuelos()});$$('#senf [data-ver]',v).forEach(b=>b.onclick=()=>{senVer=senVer===b.dataset.ver?'':b.dataset.ver;senRet=!!senVer;renderSenuelos()});
+  const q=norm(senQ),L=all.filter(l=>(!senT||l.tipo===senT)&&(!q||norm([l.nombre,l.tipo,l.color,l.marca,l.notas].join(' ')).includes(q))&&(senVer==='perd'?!!l.perdido:senVer==='ret'?(l.retirado&&!l.perdido):senActivo(l)))
     .sort((a,b)=>(uso.get(b.id)?.p||0)-(uso.get(a.id)?.p||0)||a.nombre.localeCompare(b.nombre,'es'));
   const sinCat=C().filter(c=>c.senuelo&&!c.senueloId),libres=new Map();sinCat.forEach(c=>{const k=norm(c.senuelo);const o=libres.get(k)||{n:c.senuelo,p:0};o.p+=c.cantidad;libres.set(k,o)});
-  $('#senl',v).innerHTML=(L.length?`<div class="sen-grid">${L.map(l=>{const u=uso.get(l.id);return`<button type="button" class="sen-card${l.retirado?' ret':''}" data-sen="${esc(l.id)}">${senImg(l,'sen-img')}<div class="sen-b"><b>${esc(l.nombre)}</b><small>${esc(senTxt(l))}</small>
+  $('#senl',v).innerHTML=(L.length?`<div class="sen-grid">${L.map(l=>{const u=uso.get(l.id);return`<button type="button" class="sen-card${l.retirado||l.perdido?' ret':''}" data-sen="${esc(l.id)}">${senImg(l,'sen-img')}<div class="sen-b"><b>${esc(l.nombre)}</b><small>${esc(senTxt(l))}</small>${l.perdido?`<span class="sen-lost">❌ Perdido el ${esc(fF(l.perdido.fecha,{day:'numeric',month:'short',year:'numeric'}))}${l.perdido.lugar?` · ${esc(l.perdido.lugar)}`:''}</span>`:''}
       <span class="sen-u">${u?`🐟 ${fN(u.p)} ${u.p===1?'pieza':'piezas'} · ${u.used.size} ${u.used.size===1?'jornada':'jornadas'}${u.used.size?` · ${Math.round(u.con.size/u.used.size*100)} % con capturas`:''}`:'Sin usar todavía'}</span></div></button>`}).join('')}</div>`
-    :`<p class="empty">${all.length?'Ningún señuelo con este filtro.':'Aún no hay señuelos. Pulsa «Añadir» y hazle una foto a cada uno.'}</p>`)+
+    :`<p class="empty">${senVer==='perd'?'No hay señuelos perdidos.':all.length?'Ningún señuelo con este filtro.':'Aún no hay señuelos. Pulsa «Añadir» y hazle una foto a cada uno.'}</p>`)+
     (libres.size&&!senRet?`<details class="card" style="margin-top:14px" ${all.length<3?'open':''}><summary><b>Señuelos escritos a mano en capturas antiguas</b> <span class="muted small">(${libres.size})</span></summary>
       <p class="small muted">Toca uno para darlo de alta en tus señuelos con su foto; sus capturas antiguas se vinculan solas.</p><div class="sen-alta">${[...libres.values()].sort((a,b)=>b.p-a.p).slice(0,40).map(o=>`<button type="button" class="chip s" data-alta="${esc(o.n)}">${esc(o.n)} <small>${o.p}</small></button>`).join('')}</div></details>`:'');
   $$('[data-sen]',v).forEach(b=>b.onclick=()=>senEdit(senById(b.dataset.sen)));

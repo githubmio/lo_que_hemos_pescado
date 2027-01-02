@@ -301,3 +301,9 @@ Al empezar a apuntar capturas (solo jornadas de hoy) hay una casilla **«Registr
 ## Elegir el pez en una ventana con buscador (versión 51)
 
 - El pez vuelve a ser un campo tipo desplegable («Elige el pez de mar… ▾»). Al tocarlo se abre una ventana con el buscador arriba (letras o iniciales), el orden **Más pescados / A-Z** y la lista con foto, talla y piezas. Al tocar un pez se elige y se cierra. Abajo, «＋ Añadir un pez nuevo».
+
+## Señuelos perdidos (versión 52)
+
+- Cada señuelo tiene **Estado**: En uso, Perdido (con fecha y dónde) o Retirado. Perdidos y retirados no salen para elegir, pero conservan sus estadísticas. Se puede volver a poner «En uso» si aparece.
+- Al cerrar un sitio o terminar la jornada: «¿Se perdió algún señuelo?» para marcarlo en el momento (guarda la fecha y el sitio de la jornada).
+- Maestros › Señuelos: filtros **❌ Perdidos** y **Retirados**; las fichas de los perdidos dicen cuándo y dónde.
